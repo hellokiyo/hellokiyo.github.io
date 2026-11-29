@@ -134,7 +134,7 @@
       else a.removeAttribute("aria-current");
     });
     ({
-      lab: () => practicalLabPage.render(),
+      lab: () => practicalLabPage.render(id),
       practical: () => practicalPage.render(),
       practicalnotes: () => practicalNotesPage.render(id),
       sources: () =>
@@ -277,10 +277,11 @@
       return;
     }
     if (target.dataset.studyStage) {
-      if (studyStage.select(target.dataset.studyStage)) {
-        if (location.hash === "#dashboard") route();
-        else navigation.go("#dashboard");
-      }
+      studyStage.open(target.dataset.studyStage, {
+        go: navigation.go,
+        refresh: route,
+        hash: location.hash,
+      });
       return;
     }
     if (target.dataset.filter !== undefined) {
@@ -360,6 +361,7 @@
     }
   });
   document.addEventListener("input", (event) => {
+    if (currentView === "practicalnotes") practicalNotesPage.handleInput(event);
     quizPage.handleInput(event);
     if (event.target.id === "search") {
       query = event.target.value;

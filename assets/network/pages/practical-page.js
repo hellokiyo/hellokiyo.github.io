@@ -5,7 +5,8 @@
   function create({ data, main, getState, persist, esc, C, enabled = true }) {
     let currentTask = null,
       index = 0,
-      passed = new Set();
+      passed = new Set(),
+      drafts = new Map();
     const progress = () => data.clean(getState().practicalStudy);
     const link = (source) =>
       `<a class="text-button" href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)} ↗</a>`;
@@ -18,22 +19,30 @@
       }
       const saved = progress(),
         days = C.daysUntil(saved.examDate);
-      main.innerHTML = `<div class="page-heading"><div><h1>네트워크관리사 2급 실기 준비</h1><p>어떤 프로그램인지부터, 한 단계씩 직접 따라가요.</p></div><span class="quiz-status">${days > 0 ? `D−${days}` : days === 0 ? "시험 당일" : "일정 다시 확인"}</span></div><section class="panel"><span class="label-tag">직접 조작하기</span><h2>가상 실기 실험실</h2><p>Windows 설정창·라우터 콘솔·케이블 작업대를 직접 조작하고 실습 테스트로 확인해요.</p><a href="#lab" class="button primary">가상 실험실 열기 →</a></section><section class="panel"><h2>조건을 어디에 넣는지 막혔나요?</h2><p>웹·FTP·DNS SOA·DHCP·보안 정책·사용자·서비스·라우터 세부 조건을 확인하세요.</p><a href="#practicalnotes" class="button secondary">실기 풀이 사전 →</a></section><section class="panel practical-coverage"><h2>이 사이트로 연습할 수 있는 범위</h2><ul><li><strong>직접 조작:</strong> IPv4 속성, 일부 라우터 명령, 케이블 색 배치</li><li><strong>따라하기 설명:</strong> DNS·DHCP·IIS 등. 실제 설정 조작은 공식 도구에서 연습하세요.</li><li><strong>별도 연습 필수:</strong> 실물 압착·테스터, 계정·권한·서비스 등 전체 NOS, 공식 도구의 제출 흐름</li></ul><p>실험실 6조건 통과는 공식 실기 점수나 준비 완료를 뜻하지 않습니다. 공식 실기는 80분의 작업·서술·선택형입니다.</p>${link(data.sources.exam)}</section><section class="panel practical-intro"><span class="label-tag">처음이라면 여기부터</span><h2>마우스 설정과 라우터 명령을 나누어 연습해요</h2><p><strong>Windows 설정은 실습용 에뮬레이터</strong>, <strong>라우터 명령은 Router Emulator</strong>에서 연습합니다. 케이블은 실제 도구로 손에 익혀야 해요.</p><p>아래는 자체 제작한 따라하기입니다. 실제 시험 화면·전체 에뮬레이터·공식 기출이 아닙니다. 이 페이지에서 PC 설정은 바뀌지 않아요.</p><div class="score-actions">${link(data.sources.gui)}${link(data.sources.router)}</div><p class="fine-print">공식 안내는 Windows Server 2022 출제기준과 기존 실기 에뮬레이터 방식 유지를 설명합니다. 실제 문제·메뉴·저장 지시를 우선하세요. ${link(data.sources.standard)}</p></section><section class="panel"><div class="section-heading"><h2>실기까지의 로드맵</h2><span>${saved.completed.length} / ${data.tasks.length} 예제 자가체크</span></div><form id="practical-date-form" class="practical-date"><label for="practical-date">내 실기 응시일<input id="practical-date" type="date" required value="${esc(saved.examDate)}"></label><button class="button secondary" type="submit">일정 저장</button></form><p class="fine-print">사용자가 알려 준 응시일 기준입니다. 공식 정기시험 일정이라고 표시하지 않습니다. 내 응시일을 기준으로 마지막 26일의 학습 구간을 다시 계산해요. 수험표 일정이 우선입니다.</p><div class="practical-roadmap">${data
+      main.innerHTML = `<div class="page-heading"><div><h1>실기, 하나씩 해봐요</h1><p>설명을 읽는 것보다, 한 번 직접 해보는 것부터.</p></div><span class="quiz-status">${days > 0 ? `D−${days}` : "시험일 확인"}</span></div>
+<section class="panel practical-start"><div><span class="label-tag">처음이라면 · 약 5분</span><h2>IP 주소 입력 연습</h2><p>어디를 누르는지 보고 → 값을 넣고 → 확인해요.</p><button class="button primary" data-practical-task="ipv4">첫 실습 시작 →</button></div><div class="practical-preview" role="img" aria-label="이더넷에서 IPv4 속성을 열어 IP 주소를 입력하는 순서"><div class="preview-bar">네트워크 설정 · 연습 화면</div><div class="preview-row"><span>이더넷</span><b>속성 →</b></div><div class="preview-row"><span>IPv4</span><b>선택 ✓</b></div><div class="preview-row"><span>IP 주소</span><code>192.168.10.10</code></div><div class="preview-apply">확인</div></div></section>
+<div class="section-heading"><h2>무엇을 연습할까요?</h2></div><div class="practical-choice-grid">${[
+        ["ipv4", "▣", "Windows 설정", "마우스로 설정창을 눌러요", "주소·DNS·DHCP"],
+        ["router-ip", ">_", "라우터 명령", "명령을 쓰고 결과를 봐요", "IP 입력·포트 켜기·저장"],
+        ["cable", "▥", "케이블 결선", "8가닥 색 순서를 맞춰요", "핀 방향·T568B·손작업"],
+      ]
+        .map(
+          ([id, icon, title, description, detail]) =>
+            `<button class="panel practical-choice" data-practical-task="${id}"><span class="practical-choice-icon" aria-hidden="true">${icon}</span><strong>${title}</strong><span>${description}</span><small>${detail}</small><b>따라 해보기 →</b></button>`,
+        )
+        .join("")}</div>
+<section class="practical-next-links"><a href="#lab"><strong>설명 없이 직접 해볼래요 →</strong><span>가상 실험실 · Windows / 콘솔 / 결선</span></a><a href="#practicalnotes"><strong>헷갈리는 설정 찾아볼래요 →</strong><span>실기 풀이 사전 · 조건과 설정 위치</span></a></section>
+<details class="panel practical-details"><summary>전체 따라하기 예제 <small>${data.tasks.length}개</small></summary><div class="practical-tasks">${data.tasks.map((task) => `<button class="practical-task-row" data-practical-task="${task.id}"><span>${esc(task.title)}</span><small>${saved.completed.includes(task.id) ? "✓ 복습 완료" : `약 ${task.minutes}분`} →</small></button>`).join("")}</div></details>
+<details class="panel practical-details"><summary>시험일까지 계획 세우기</summary><form id="practical-date-form" class="practical-date"><label for="practical-date">내 시험일<input id="practical-date" type="date" required value="${esc(saved.examDate)}"></label><button class="button secondary" type="submit">저장</button></form><div class="practical-roadmap">${data
         .roadmapFor(saved.examDate)
         .map(
           (phase) =>
-            `<article class="practical-phase ${C.localDate() >= phase.from && C.localDate() <= phase.to ? "is-current" : ""}"><small>${phase.from.slice(5)} ~ ${phase.to.slice(5)}</small><h3>${esc(phase.title)}</h3><p>${esc(phase.goal)}</p><div>${phase.taskIds
-              .slice(0, 3)
-              .map(
-                (id) =>
-                  `<button type="button" class="text-button" data-practical-task="${id}">${esc(data.tasks.find((t) => t.id === id).title)} →</button>`,
-              )
-              .join("")}</div></article>`,
+            `<article class="practical-phase"><small>${phase.from.slice(5)} ~ ${phase.to.slice(5)}</small><h3>${esc(phase.title)}</h3><p>${esc(phase.goal)}</p></article>`,
         )
-        .join(
-          "",
-        )}</div></section><div class="section-heading"><h2>따라하기 예제</h2><span>하루 한두 개씩 반복</span></div><div class="practical-tasks">${data.tasks.map((task) => `<article class="panel"><span class="label-tag">${task.kind === "cli" ? "명령 직접 입력" : task.kind === "fields" ? "설정 칸 직접 입력" : task.kind === "answers" ? "단답 직접 입력" : "그림·순서 안내"} · 약 ${task.minutes}분</span><h3>${esc(task.title)}</h3><p>${esc(task.goal)}</p><p class="fine-print">${saved.completed.includes(task.id) ? "✓ 예제 복습 완료 · 실제 도구에서 다시 연습해요" : "미완료 · 화면 안내부터 시작해요"}</p><button type="button" class="button ${saved.completed.includes(task.id) ? "secondary" : "primary"}" data-practical-task="${task.id}">따라하기 ${saved.completed.includes(task.id) ? "다시 시작" : "시작"} →</button></article>`).join("")}</div><section class="panel"><h2>매일 60분이라면</h2><p>10분: 어제 막힌 순서 → 30분: 실제 도구로 오늘 예제 → 10분: 화면을 덮고 재현 → 10분: 케이블·단답·서브넷.</p><p>마지막 주에는 공식 도구로 80분 시간을 재고 연습하세요. 이 사이트의 완료 표시는 실기 점수나 합격 예상치가 아닙니다. 계정·서비스·보안 설정 등 여기에 없는 항목도 공식 연습 자료로 보충해야 합니다.</p><a class="text-button" href="#theory/10">기존 실기 명령·체크리스트 보기 →</a> ${link(data.sources.exam)}</section>`;
+        .join("")}</div></details>
+<details class="panel practical-details"><summary>실제 시험 준비물과 공식 연습 도구</summary><table class="practical-compare"><thead><tr><th>연습</th><th>이 사이트</th><th>마지막 확인</th></tr></thead><tbody><tr><th>Windows</th><td>IPv4 모형·설정 안내</td><td>공식 실습 프로그램</td></tr><tr><th>라우터</th><td>일부 명령·가상 저장</td><td>Router Emulator</td></tr><tr><th>케이블</th><td>색 순서·핀 배치</td><td>실물 압착·과제 조건</td></tr></tbody></table><p class="fine-print">PC 설정은 바뀌지 않는 연습 화면입니다. 실제 도구와 실물 연습도 필요해요. 자체 실습 결과는 공식 시험 점수가 아닙니다. 공식 실기 제한시간은80분이며 지문·허용 도구 안내가 우선입니다.</p><div class="score-actions">${link(data.sources.gui)}${link(data.sources.router)}${link(data.sources.exam)}</div></details>`;
     }
+
     function cableDiagram() {
       const pins = [
         ["흰/주", "#ef9c49"],
@@ -49,11 +58,39 @@
     }
     function renderStep() {
       const task = currentTask,
-        step = task.steps[index],
-        needsCheck = Boolean(step.command || step.fields),
-        ready = !needsCheck || passed.has(index);
-      const stepsOverview = `<ol class="practical-step-map" aria-label="따라하기 전체 순서">${task.steps.map((item, position) => `<li ${position === index ? 'aria-current="step"' : ""} class="${position < index ? "is-earlier" : ""}"><span>${position + 1}</span>${esc(item.title)}</li>`).join("")}</ol>`;
-      main.innerHTML = `<div class="page-heading"><div><h1>${esc(task.title)}</h1><p>${esc(task.goal)}</p></div><span class="quiz-status">${index + 1} / ${task.steps.length}단계</span></div>${stepsOverview}<section class="question-box practical-step"><span class="label-tag">사이트 안의 자체 따라하기 · 실제 설정 실행 아님</span><h2>${index + 1}. ${esc(step.title)}</h2><p>${esc(step.action)}</p>${step.why ? `<div class="practical-meaning"><h3>왜 이걸 하나요?</h3><p>${esc(step.why)}</p>${step.term ? `<p class="fine-print">${esc(step.term)}</p>` : ""}</div>` : ""}${step.command ? `<div class="practical-terminal"><div>이번에 입력할 명령 · 화면 예시</div><pre>${esc(step.prompt)} <strong>${esc(step.command)}</strong></pre>${step.after ? `<div class="practical-output-label">입력 뒤 보이는 모습 · 예시</div><pre class="practical-output">${esc(step.after)}</pre>` : ""}</div>${step.notice ? `<p class="practical-observe"><strong>여기를 보세요</strong> ${esc(step.notice)}</p>` : ""}<form id="practical-command-form"><label for="practical-command">연습 입력 · 프롬프트를 빼고 명령만 적으세요</label><input id="practical-command" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="180" placeholder="위 명령을 직접 입력" required><button class="button secondary" type="submit">명령 확인</button></form>` : ""}${step.fields ? `<form id="practical-fields-form" class="practical-window"><div class="practical-window-title">${task.id === "ipv4" ? "인터넷 프로토콜 버전 4 속성 · 학습용 모형" : "요구 조건 옮겨 쓰기 · 실제 관리창 아님"}</div><p>${task.id === "ipv4" ? "다음 IP 주소 및 DNS 서버 주소 사용" : "문제에서 읽은 값을 항목별로 구분해 입력하세요."}</p>${step.fields.map((field, i) => `<label for="practical-field-${i}">${esc(field.label)}<input id="practical-field-${i}" type="text" inputmode="${task.id === "ipv4" ? "decimal" : "text"}" autocomplete="off" required maxlength="80" placeholder="${esc(field.label)}"></label>`).join("")}<button type="submit" class="button secondary">예제 값 확인</button></form>` : ""}${step.cable ? cableDiagram() : ""}<p id="practical-feedback" class="practical-feedback" role="status">${passed.has(index) ? "✓ 이 단계의 예제 입력을 확인했어요." : ""}</p><aside class="practical-check"><strong>다음으로 가기 전 확인</strong><p>${esc(step.check)}</p></aside><div class="quiz-controls"><button type="button" class="button secondary" data-practical-step="${index - 1}" ${index === 0 ? "disabled" : ""}>← 이전</button>${index < task.steps.length - 1 ? `<button type="button" class="button primary" id="practical-next" data-practical-step="${index + 1}" ${ready ? "" : "disabled"}>다음 단계 →</button>` : `<button type="button" class="button primary" id="practical-complete" ${ready ? "" : "disabled"}>예제 복습 완료 ✓</button>`}</div>${step.command ? '<p class="fine-print">출력은 설명용 예시이며 이 입력칸은 명령 확인용입니다. <a href="#lab">실험실 콘솔에서 직접 실행하기 →</a></p>' : ""}<p class="fine-print">완료는 자가체크예요. 실제 공식 도구에서 같은 순서를 한 번 더 해 보세요.</p><button type="button" class="text-button" data-practical-home>로드맵으로</button><div>${link(data.sources[task.source])}${task.kind === "cli" ? link(data.sources.ios) : ""}</div></section>`;
+        step = task.steps[index];
+      const needsCheck = Boolean(step.command || step.fields);
+      const last = index === task.steps.length - 1;
+      const formId = step.command ? "practical-command-form" : "practical-fields-form";
+      const values = drafts.get(index) || [];
+      const action = needsCheck
+        ? `<button type="submit" form="${formId}" class="button primary" id="${last ? "practical-complete" : "practical-next"}" data-practical-advance="true">${last ? "확인하고 복습 완료 ✓" : "확인하고 다음 →"}</button>`
+        : last
+          ? '<button type="button" class="button primary" id="practical-complete">예제 복습 완료 ✓</button>'
+          : `<button type="button" class="button primary" id="practical-next" data-practical-step="${index + 1}">다음 단계 →</button>`;
+      const overview = `<details class="practical-step-overview"><summary>전체 순서 보기 · ${index + 1}/${task.steps.length}단계</summary><ol class="practical-step-map">${task.steps.map((item, position) => `<li ${position === index ? 'aria-current="step"' : ""}><span>${position + 1}</span>${esc(item.title)}</li>`).join("")}</ol></details>`;
+      main.innerHTML = `<div class="page-heading"><div><h1>${esc(task.title)}</h1><p>${esc(task.goal)}</p></div><span class="quiz-status">${index + 1} / ${task.steps.length}단계</span></div>${overview}
+<section class="question-box practical-step"><span class="label-tag">단계별 따라하기 · 실제 PC 설정은 바뀌지 않아요</span><h2>${index + 1}. ${esc(step.title)}</h2><p class="practical-task-action">${esc(step.action)}</p>
+${step.command ? `<div class="practical-terminal"><div>입력할 명령 · ${esc(step.prompt)}는 빼고 입력</div><pre><strong>${esc(step.command)}</strong></pre></div>` : ""}
+${step.fields ? `<form id="practical-fields-form" class="practical-window"><div class="practical-window-title">${task.id === "ipv4" ? "IPv4 속성 · 연습 화면" : "문제 조건 입력 · 연습 화면"}</div>${step.fields.map((field, i) => `<label for="practical-field-${i}"><span>${esc(field.label)}${task.kind === "fields" ? `<small class="practical-field-target">조건: ${esc(field.value)}</small>` : ""}</span><input id="practical-field-${i}" type="text" value="${esc(values[i] || "")}" inputmode="${task.id === "ipv4" ? "decimal" : "text"}" autocomplete="off" required maxlength="80" aria-describedby="practical-feedback"></label>`).join("")}</form>` : ""}
+${step.command ? `<form id="practical-command-form"><label for="practical-command">내가 입력할 명령</label><input id="practical-command" type="text" value="${esc(values[0] || "")}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="180" placeholder="위 명령을 직접 입력" required aria-describedby="practical-feedback"></form>` : ""}
+${step.cable ? cableDiagram() : ""}<p id="practical-feedback" class="practical-feedback" role="status">${needsCheck ? "입력한 뒤 ‘확인하고 다음’을 누르세요. Enter로도 가능해요." : "확인했으면 다음 단계로 넘어가세요."}</p>
+${step.after ? `<div class="practical-terminal"><div class="practical-output-label">입력 뒤 보이는 모습 · 예시</div><pre class="practical-output">${esc(step.after)}</pre></div>` : ""}
+${step.notice ? `<p class="practical-observe"><strong>확인할 곳</strong> ${esc(step.notice)}</p>` : ""}
+<aside class="practical-check"><strong>이것만 확인해요</strong><p>${esc(step.check)}</p></aside>
+${step.why ? `<details class="practical-meaning"><summary>왜 이 작업을 하나요?</summary><p>${esc(step.why)}</p>${step.term ? `<p>${esc(step.term)}</p>` : ""}</details>` : ""}
+<div class="quiz-controls practical-step-controls"><button type="button" class="button secondary" data-practical-step="${index - 1}" ${index === 0 ? "disabled" : ""}>← 이전</button>${action}</div>
+<p class="fine-print">${needsCheck ? "정답일 때만 넘어가요. 입력은 이 예제를 나가기 전까지 유지돼요." : "완료 표시는 자가체크예요. 실제 도구에서도 다시 연습하세요."}</p><button type="button" class="text-button" data-practical-home>← 실습 목록</button><details class="practical-step-sources"><summary>공식 자료·자유 실습</summary>${link(data.sources[task.source])}${task.kind === "cli" ? `${link(data.sources.ios)}<a class="text-button" href="#lab/router">자유 콘솔 열기 →</a>` : ""}</details></section>`;
+    }
+    function captureDraft() {
+      if (!currentTask || !main.querySelector) return;
+      const step = currentTask.steps[index];
+      if (step.command) drafts.set(index, [main.querySelector("#practical-command").value]);
+      else if (step.fields)
+        drafts.set(
+          index,
+          step.fields.map((_, i) => main.querySelector(`#practical-field-${i}`).value),
+        );
     }
     function handleClick(target) {
       if (!enabled) return false;
@@ -62,6 +99,7 @@
         if (currentTask) {
           index = 0;
           passed = new Set();
+          drafts = new Map();
           renderStep();
           root.PageUI?.focusQuestion?.(main);
         }
@@ -71,6 +109,7 @@
         landing();
         return true;
       }
+      if (target.dataset.practicalAdvance) return false;
       if (target.dataset.practicalStep !== undefined && currentTask) {
         const next = Number(target.dataset.practicalStep),
           step = currentTask.steps[index];
@@ -81,6 +120,7 @@
           next <= index + 1 &&
           (next <= index || (!step.command && !step.fields) || passed.has(index))
         ) {
+          captureDraft();
           index = next;
           renderStep();
           root.PageUI?.focusQuestion?.(main);
@@ -120,6 +160,7 @@
         return false;
       event.preventDefault();
       const step = currentTask.steps[index];
+      captureDraft();
       const correct =
         id === "practical-command-form"
           ? data.commandMatches(main.querySelector("#practical-command").value, step)
@@ -129,12 +170,34 @@
       main.querySelector("#practical-feedback").textContent = correct
         ? "✓ 이 단계의 예제 입력을 확인했어요. 다음으로 넘어가세요."
         : "다시 확인해요. 위 예제와 입력 순서·숫자를 비교해 보세요.";
+      step.fields?.forEach((field, i) => {
+        const input = main.querySelector(`#practical-field-${i}`);
+        input.setAttribute?.("aria-invalid", String(!data.fieldMatches(input.value, field)));
+      });
       if (!correct) {
         passed.delete(index);
-        main.querySelector("#practical-next, #practical-complete").disabled = true;
+        const wrongFields =
+          step.fields
+            ?.map((field, i) => ({ field, i, node: main.querySelector(`#practical-field-${i}`) }))
+            .filter((item) => !data.fieldMatches(item.node.value, item.field)) || [];
+        main.querySelector("#practical-feedback").textContent = wrongFields.length
+          ? `다시 확인할 칸: ${wrongFields.map((item) => item.field.label).join(" · ")}`
+          : "명령을 다시 확인해요. 프롬프트는 빼고 철자와 순서를 비교하세요.";
+        (wrongFields[0]?.node || main.querySelector("#practical-command"))?.focus?.();
       }
       if (correct) {
         passed.add(index);
+        if (event.submitter?.dataset.practicalAdvance) {
+          if (index < currentTask.steps.length - 1) {
+            index++;
+            renderStep();
+            root.PageUI?.focusQuestion?.(main);
+            main
+              .querySelector("#practical-command, #practical-field-0")
+              ?.focus?.({ preventScroll: true });
+          } else handleClick({ id: "practical-complete", dataset: {} });
+          return true;
+        }
         const next = main.querySelector("#practical-next, #practical-complete");
         next.disabled = false;
         next.focus({ preventScroll: true });

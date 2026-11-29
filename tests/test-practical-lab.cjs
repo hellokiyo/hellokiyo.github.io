@@ -108,7 +108,18 @@ test("실험실 UI는 적용 전후 값을 구분하고 입력을 이스케이�
   assert.ok(!main.innerHTML.includes("<img src=x"));
   click("lab-reset");
   click("lab-test");
+  assert.ok(main.innerHTML.includes("1 / 6"));
+  click("lab-reset-cancel");
+  click("lab-test");
+  assert.ok(main.innerHTML.includes("1 / 6"));
+  click("lab-reset");
+  click("lab-reset");
+  click("lab-test");
   assert.ok(main.innerHTML.includes("0 / 6"));
+  page.render("router");
+  assert.ok(main.innerHTML.includes('id="lab-command"'));
+  page.render("cable");
+  assert.ok(main.innerHTML.includes('data-lab-pin="0"'));
 });
 test("실기 완료·응시일은 백업에서 정제되고 다른 시험의 필드로 섞이지 않는다", () => {
   const base = { keywords: [], sections: [], plan: [] };

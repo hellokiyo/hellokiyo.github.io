@@ -79,3 +79,30 @@ test("저장소 실패·잘못된 값·다른 시험은 학습 기록에 영향�
   assert.equal(other.state.select("practical"), false);
   assert.equal(other.mobile.innerHTML, "written navigation");
 });
+
+test("필기↔실기 반복 전환은 이전 홈으로 돌아가지 않고 해당 화면을 렌더링한다", () => {
+  const f = fixture("practical");
+  let hash = "#practicalnotes/router-vty",
+    renders = 0;
+  const render = () => {
+    renders++;
+    f.state.sync(hash.slice(1).split("/")[0]);
+  };
+  const go = (destination) => {
+    hash = destination;
+    render();
+  };
+  for (let count = 0; count < 10; count++) {
+    assert.equal(f.state.open("written", { go, refresh: render, hash }), true);
+    assert.equal(hash, "#quiz");
+    assert.equal(f.state.get(), "written");
+    assert.equal(f.state.open("practical", { go, refresh: render, hash }), true);
+    assert.equal(hash, "#practical");
+    assert.equal(f.state.get(), "practical");
+    assert.equal(f.links.find((link) => link.dataset.view === "practical").hidden, false);
+  }
+  f.state.open("practical", { go, refresh: render, hash });
+  assert.equal(renders, 21);
+  assert.equal(f.state.open("unknown", { go, refresh: render, hash }), false);
+  assert.equal(renders, 21);
+});

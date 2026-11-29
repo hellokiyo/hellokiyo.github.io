@@ -191,3 +191,9 @@ platform/study-stage.js의 StudyStage는 네트워크 전용 필기/실기 선�
 
 ## v40 실기 설명 책임
 `data/practical-notes.js`는 자체 설명·공식 출처 원본, `pages/practical-notes-page.js`는 읽기 전용 렌더링을 맡는다. `domain/practical-lab.js`는 Serial 보조 IP와 VTY 상태/저장 비교를 맡는다. 실제 장비 연결·인증 기능은 없다.
+
+## v41 구분 전환 책임
+StudyStage.open이 구분 저장과 목적 경로 선택을 함께 처리한다. app.js는 navigation.go/route/hash만 전달한다. 구분 변경을 브라우저 뒤로가기로 구현하지 않는다. practical-page.js는 실습 선택/그림, practical-notes-page.js는 유형별 순서와 접는 설명을 담당한다.
+
+## v43 따라하기 폼
+PracticalPage는 단계 초안 Map과 통과 Set을 화면 인스턴스에서 소유한다. form 속성의 하단 submit은 원래 폼 검증을 사용하고 submitter의 진행 요청을 구별한다. 오답이면 전이하지 않으며 완료 저장은 기존 최종 단계 판정을 재사용한다. 이 초안은 장기 저장/백업 도메인으로 확장하지 않는다.

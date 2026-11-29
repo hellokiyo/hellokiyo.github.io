@@ -101,7 +101,7 @@ test("round05 따라하기 재입력 오답은 이전 통과를 취소한다", (
   submit("en");
   assert.equal(main.querySelector("#practical-next, #practical-complete").disabled, false);
   submit("end");
-  assert.equal(main.querySelector("#practical-next, #practical-complete").disabled, true);
+  assert.match(main.querySelector("#practical-feedback").textContent, /다시 확인/);
   page.handleClick({ dataset: { practicalStep: "1" } });
   assert.match(main.innerHTML, /1 \/ 8/);
   assert.equal(

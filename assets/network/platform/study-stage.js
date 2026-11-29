@@ -65,7 +65,15 @@
           ? " · 실기"
           : " · 필기";
     }
-    return { get: () => (enabled ? stage : "written"), select, sync };
+    function open(value, { go, refresh, hash }) {
+      if (!select(value)) return false;
+      // 홈으로 뒤로가면 이전 경로가 선택을 다시 덮어쓸 수 있으므로 목적지를 명시합니다.
+      const destination = value === "practical" ? "#practical" : "#quiz";
+      if (hash === destination) refresh();
+      else go(destination);
+      return true;
+    }
+    return { get: () => (enabled ? stage : "written"), select, sync, open };
   }
   const api = { create, classify };
   root.StudyStage = api;

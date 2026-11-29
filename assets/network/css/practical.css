@@ -126,6 +126,19 @@
 }
 .practical-step .quiz-controls {
   flex-wrap: wrap;
+  position: sticky;
+  bottom: 12px;
+  z-index: 3;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 4px 18px #0000000a;
+}
+@media (max-width: 760px) {
+  .practical-step .quiz-controls {
+    bottom: calc(78px + env(safe-area-inset-bottom));
+  }
 }
 .practical-step > div:last-child {
   display: flex;
@@ -526,4 +539,326 @@
 }
 .practical-note-link:is(:hover, :focus-visible) {
   border-color: var(--green);
+}
+
+/* 첫 방문에는 행동 하나와 그림을 우선하고, 계획/상세 설명은 펼쳐 봅니다. */
+.practical-start {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 28px;
+  padding: 28px;
+}
+.practical-start h2 {
+  font-size: clamp(22px, 3vw, 30px);
+  margin: 12px 0;
+}
+.practical-start p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+.practical-preview {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 8px 24px #00000008;
+  font-size: 13px;
+}
+.preview-bar {
+  padding: 12px 16px;
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+}
+.preview-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.preview-row b {
+  color: var(--green);
+}
+.preview-apply {
+  width: 70px;
+  text-align: center;
+  margin: 12px 16px 12px auto;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.practical-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.practical-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 9px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+}
+.practical-choice-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--green);
+  font-size: 22px;
+}
+.practical-choice strong {
+  font-size: 18px;
+}
+.practical-choice span:not(.practical-choice-icon),
+.practical-choice small {
+  color: var(--muted);
+}
+.practical-choice b {
+  color: var(--green);
+  margin-top: 10px;
+  font-size: 13px;
+}
+.practical-choice:is(:hover, :focus-visible) {
+  border-color: var(--green);
+}
+.practical-next-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 20px 0;
+}
+.practical-next-links a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+}
+.practical-next-links span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.practical-details summary,
+.practical-instructions summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 8px 0;
+}
+.practical-details[open] summary {
+  margin-bottom: 18px;
+}
+.practical-task-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.practical-task-row small {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.practical-compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  table-layout: fixed;
+}
+.practical-compare th,
+.practical-compare td {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 8px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.practical-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  padding: 0 !important;
+  gap: 12px;
+}
+.practical-flow li {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  margin: 0 !important;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  line-height: 1.5;
+}
+.practical-flow b {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--paper);
+}
+.practical-instructions {
+  margin: 20px 0;
+}
+@media (max-width: 700px) {
+  .practical-start {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 20px;
+  }
+  .practical-choice-grid,
+  .practical-next-links {
+    grid-template-columns: 1fr;
+  }
+  .practical-choice {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 14px;
+  }
+  .practical-choice-icon {
+    grid-row: span 4;
+  }
+  .practical-choice b {
+    margin-top: 0;
+  }
+  .practical-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .practical-tasks {
+    grid-template-columns: 1fr;
+  }
+}
+
+.practical-note-search {
+  display: block;
+  max-width: 580px;
+  font-weight: 700;
+  margin: 20px 0 12px;
+}
+.practical-note-search input {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+.practical-note-link[hidden],
+#practical-note-empty[hidden] {
+  display: none;
+}
+.lab-quick-help {
+  margin: 14px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.lab-quick-help summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.lab-quick-help p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.lab-reset-notice {
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 10px;
+  line-height: 1.7;
+}
+
+/* 단계 화면의 우선순위: 요구 조건·입력·피드백·한 가지 주 행동. */
+.practical-step-overview {
+  margin: 0 0 18px;
+}
+.practical-step-overview summary,
+.practical-meaning summary,
+.practical-step-sources summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 10px 0;
+}
+.practical-step .practical-task-action {
+  font-size: 16px;
+  line-height: 1.8;
+}
+.practical-step #practical-command {
+  width: 100%;
+  font-size: 16px;
+  margin-top: 10px;
+}
+.practical-step .practical-output {
+  max-height: 180px;
+  overflow: auto;
+}
+.practical-step-controls {
+  justify-content: space-between;
+  gap: 12px;
+}
+.practical-step-controls .primary {
+  min-width: 170px;
+  min-height: 44px;
+}
+.practical-step-controls .secondary {
+  min-height: 44px;
+}
+.practical-step .practical-feedback {
+  margin: 12px 0;
+}
+.practical-step-sources {
+  margin-top: 12px;
+}
+.practical-step-sources[open] a {
+  display: block;
+  margin: 12px 0;
+}
+@media (max-width: 600px) {
+  .practical-window label {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .practical-window input {
+    font-size: 16px;
+  }
+  .practical-step-controls {
+    padding: 10px;
+    flex-wrap: nowrap !important;
+  }
+  .practical-step-controls .primary {
+    min-width: 0;
+    flex: 1;
+  }
+  .practical-step-controls .secondary {
+    flex-shrink: 0;
+  }
+}
+
+.practical-field-target {
+  display: block;
+  color: var(--muted);
+  margin-top: 6px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.practical-window input[aria-invalid="true"] {
+  border-color: #b0443d;
+  box-shadow: 0 0 0 1px #b0443d;
 }

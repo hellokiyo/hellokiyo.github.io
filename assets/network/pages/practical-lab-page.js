@@ -13,6 +13,7 @@
       history = [],
       results = null,
       message = "",
+      resetPending = false,
       resultsStale = false;
     const windowsUI = root.LabWindows.create({
       engine,
@@ -30,18 +31,19 @@
     }
     function routerPanel() {
       const saved = engine.sameConfig(router.startup, router.running);
-      return `<div class="lab-device-status"><span>모드</span><strong>${esc(engine.prompt(router))}</strong><span class="${saved ? "lab-pass" : "lab-miss"}">${router.pending ? "저장 확인 대기" : saved ? "현재 구성 저장됨" : "현재 구성 미저장"}</span></div><div class="lab-window-title">Router Emulator를 본뜬 학습 콘솔 · 부분 명령 지원</div><pre id="lab-console" class="lab-console" aria-live="polite">${esc(history.join("\n") || "가상 라우터 준비 완료. ? 로 지원 명령을 확인하세요.")}</pre><form id="lab-router-form" class="lab-command"><label for="lab-command">${esc(engine.prompt(router))}</label><input id="lab-command" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="180" placeholder="명령 입력 후 Enter"><button type="submit" class="button primary">실행</button></form><p class="fine-print">이 콘솔은 JS 상태만 바꿉니다. ping·장비 연결·실제 링크·파일 명령은 실행하지 않습니다. copy 명령 뒤에는 저장 파일 확인에 Enter를 누르세요. reload는 가상 재시작입니다. 오타/미완성 명령은 IOS 형태 오류로 표시합니다.</p>`;
+      return `<div class="lab-device-status"><span>모드</span><strong>${esc(engine.prompt(router))}</strong><span class="${saved ? "lab-pass" : "lab-miss"}">${router.pending ? "저장 확인 대기" : saved ? "현재 구성 저장됨" : "현재 구성 미저장"}</span></div><div class="lab-window-title">Router Emulator를 본뜬 학습 콘솔 · 부분 명령 지원</div><pre id="lab-console" class="lab-console" aria-live="polite">${esc(history.join("\n") || "가상 라우터 준비 완료. ? 로 지원 명령을 확인하세요.")}</pre><details id="lab-quick-help" class="lab-quick-help" ${main.querySelector?.("#lab-quick-help")?.open ? "open" : ""}><summary>명령어가 생각나지 않나요?</summary><table class="practical-compare"><tbody><tr><th>관리 모드로</th><td><code>enable</code></td></tr><tr><th>설정 모드로</th><td><code>configure terminal</code></td></tr><tr><th>현재 IP 확인</th><td><code>show ip interface brief</code></td></tr><tr><th>설정 저장</th><td><code>copy running-config startup-config</code><br>파일명 질문에 Enter</td></tr></tbody></table><p>프롬프트는 입력하지 않아요. <code>?</code>로 현재 모드에서 지원하는 명령을 볼 수 있어요.</p></details><form id="lab-router-form" class="lab-command"><label for="lab-command">${esc(engine.prompt(router))}</label><input id="lab-command" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="180" placeholder="명령 입력 후 Enter"><button type="submit" class="button primary">실행</button></form><p class="fine-print">이 콘솔은 JS 상태만 바꿉니다. ping·장비 연결·실제 링크·파일 명령은 실행하지 않습니다. copy 명령 뒤에는 저장 파일 확인에 Enter를 누르세요. reload는 가상 재시작입니다. 오타/미완성 명령은 IOS 형태 오류로 표시합니다.</p>`;
     }
     function cablePanel() {
       return `<div class="lab-window-title">가상 케이블 작업대 · ${cableKind === "straight" ? "직결" : "교차"} 예제</div><p>색을 핀으로 드래그하세요. 꽂힌 선끼리는 드래그해서 위치를 바꿀 수 있어요. 휴대폰에서는 색 선택 → 핀 터치도 가능합니다. 금속 접점이 보이고 걸쇠는 뒤, 케이블은 아래일 때 왼쪽이1번입니다.</p><div class="filter-group" aria-label="케이블 과제 선택"><button type="button" class="filter ${cableKind === "straight" ? "active" : ""}" data-lab-cable-kind="straight" aria-pressed="${cableKind === "straight"}">직결</button><button type="button" class="filter ${cableKind === "cross" ? "active" : ""}" data-lab-cable-kind="cross" aria-pressed="${cableKind === "cross"}">교차</button></div><p class="fine-print">직결은 같은 표준끼리, 교차는 A/B 표준을 양쪽에 씁니다. Auto MDI-X 장비의 자동 보정과 별개로 과제의 결선 지시를 따르세요.</p><details><summary>표준 색 순서 확인</summary><p>T568A: ${engine.colorsA.join(" · ")}</p><p>T568B: ${engine.colors.join(" · ")}</p></details><div class="filter-group">${["a", "b"].map((side) => `<button type="button" class="filter ${end === side ? "active" : ""}" data-lab-end="${side}">커넥터 ${side.toUpperCase()}</button>`).join("")}</div><div class="lab-palette">${engine.colors.map((color, i) => `<button type="button" class="${selectedColor === color ? "is-selected" : ""}" data-lab-color="${i}" draggable="true" title="핀으로 드래그하거나 선택하세요" aria-pressed="${selectedColor === color}"><i class="lab-color-${i}" aria-hidden="true"></i>${esc(color)}</button>`).join("")}</div><div class="practical-pins lab-connectors">${cables[end].map((color, i) => `<button type="button" data-lab-pin="${i}" draggable="${Boolean(color)}" aria-label="${end.toUpperCase()} ${i + 1}번 핀 ${color || "빈칸"}"><b>${i + 1}</b><i class="lab-color-${engine.colors.indexOf(color)}" aria-hidden="true"></i><span>${esc(color || "선택")}</span></button>`).join("")}</div><p>A: ${esc(cables.a.map((color) => color || "＿").join(" · "))}</p><p>B: ${esc(cables.b.map((color) => color || "＿").join(" · "))}</p><p class="fine-print">색 배치 확인 모형입니다. 압착·접촉 불량·길이·통신 품질은 실물로 확인해야 합니다.</p>`;
     }
-    function render() {
+    function render(requestedTab) {
+      if (["windows", "router", "cable"].includes(requestedTab)) tab = requestedTab;
       if (!enabled) {
         main.innerHTML =
           '<section class="panel"><h1>네트워크관리사 2급 전용 실험실</h1><a href="#exams">시험 선택 →</a></section>';
         return;
       }
-      main.innerHTML = `<div class="page-heading"><div><h1>가상 실기 실험실</h1><p>설정하고 → 확인하고 → 저장하고 → 실습 테스트</p></div><a class="button secondary" href="#practical">따라하기·로드맵</a></div><p class="inline-note">자체 제작한 브라우저 시뮬레이터입니다. 실제 Windows VM·공식 시험 프로그램이 아니며, PC 설정은 바뀌지 않습니다. 가상 장비 상태는 새로고침하면 초기화됩니다.</p><div class="lab-shell"><section class="panel lab-desktop"><header class="lab-toolbar"><strong>실습 장비 · 실행 중</strong><button type="button" class="text-button" id="lab-reset">가상 장비 초기화</button></header><nav class="lab-apps" aria-label="실험실 앱">${[
+      main.innerHTML = `<div class="page-heading"><div><h1>가상 실기 실험실</h1><p>설정하고 → 확인하고 → 저장하고 → 실습 테스트</p></div><a class="button secondary" href="#practical">따라하기·로드맵</a></div><p class="inline-note">자체 제작한 브라우저 시뮬레이터입니다. 실제 Windows VM·공식 시험 프로그램이 아니며, PC 설정은 바뀌지 않습니다. 가상 장비 상태는 새로고침하면 초기화됩니다.</p><div class="lab-shell"><section class="panel lab-desktop"><header class="lab-toolbar"><strong>실습 장비 · 실행 중</strong><button type="button" class="text-button" id="lab-reset">${resetPending ? "설정을 모두 지울게요" : "가상 장비 초기화"}</button>${resetPending ? '<button type="button" class="button secondary" id="lab-reset-cancel">취소</button>' : ""}</header>${resetPending ? '<p class="lab-reset-notice" role="alert">지금 입력한 IP·라우터 명령·결선이 지워집니다. 학습 기록은 유지돼요. 계속하려면 다시 눌러주세요.</p>' : ""}<nav class="lab-apps" aria-label="실험실 앱">${[
         ["windows", "Windows 설정"],
         ["router", "라우터 콘솔"],
         ["cable", "케이블 작업대"],
@@ -102,6 +104,12 @@
         return true;
       }
       if (target.id === "lab-reset") {
+        if (!resetPending) {
+          resetPending = true;
+          render();
+          return true;
+        }
+        resetPending = false;
         router = engine.initial();
         end = "a";
         cableKind = "straight";
@@ -113,6 +121,11 @@
         results = null;
         resultsStale = false;
         message = "가상 장비만 초기화했어요. 학습 기록은 그대로입니다.";
+        render();
+        return true;
+      }
+      if (target.id === "lab-reset-cancel") {
+        resetPending = false;
         render();
         return true;
       }
