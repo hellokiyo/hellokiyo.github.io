@@ -165,7 +165,7 @@ test("따라하기는 올바른 명령을 입력해야 진행되고 마지막 �
   page.handleClick({ dataset: { practicalStep: "1" } });
   assert.ok(main.innerHTML.includes("1 / 8"));
   page.handleClick({ id: "practical-complete", dataset: {} });
-  assert.equal(saves, 0);
+  assert.deepEqual(Array.from(state.practicalStudy.completed), []);
   const task = D.tasks.find((t) => t.id === "router-ip");
   task.steps.forEach((step, index) => {
     node("#practical-command").value = step.command;
@@ -176,5 +176,5 @@ test("따라하기는 올바른 명령을 입력해야 진행되고 마지막 �
   });
   page.handleClick({ id: "practical-complete", dataset: {} });
   assert.deepEqual(Array.from(state.practicalStudy.completed), ["router-ip"]);
-  assert.equal(saves, 1);
+  assert.equal(state.practicalStudy.resume, null);
 });

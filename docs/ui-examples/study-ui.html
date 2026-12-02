@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>합격루틴 · 단일 파일 UI 예시</title>
+    <style>
+      :root {
+        --bg: #f6f7f5;
+        --paper: #fff;
+        --ink: #23392f;
+        --muted: #68776e;
+        --accent: #245e45;
+        --soft: #edf3ed;
+        --line: #dfe6df;
+        --radius: 16px;
+        font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        font-synthesis: none;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        line-height: 1.6;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.45;
+      }
+      a {
+        color: inherit;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #86ae93;
+        outline-offset: 3px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .shell {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+      .sidebar {
+        padding: 30px 20px;
+        background: var(--paper);
+        border-right: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 38px;
+      }
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        background: var(--accent);
+        color: white;
+        border-radius: 10px;
+        width: 38px;
+        height: 38px;
+        font-weight: 800;
+      }
+      .brand strong {
+        display: block;
+        font-size: 19px;
+      }
+      .brand small {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      nav {
+        display: grid;
+        gap: 7px;
+      }
+      .nav-button {
+        border: 0;
+        background: none;
+        padding: 12px 14px;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-radius: 9px;
+        color: var(--muted);
+      }
+      .nav-button[aria-current="page"] {
+        background: var(--soft);
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .nav-button:hover {
+        background: var(--soft);
+      }
+      svg {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+      }
+      .sidebar-note {
+        margin-top: auto;
+        font-size: 12px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+      }
+      .topbar {
+        padding: 16px 36px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .crumb {
+        font-size: 13px;
+      }
+      .crumb span {
+        color: var(--muted);
+      }
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .tag {
+        font-size: 11px;
+        letter-spacing: 0.02em;
+        padding: 4px 9px;
+        border-radius: 6px;
+        background: var(--soft);
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .theme-button {
+        padding: 7px 11px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: var(--paper);
+        color: var(--ink);
+        font-size: 12px;
+      }
+      main {
+        max-width: 1160px;
+        padding: 32px 36px 64px;
+        margin: auto;
+        width: 100%;
+        outline: none;
+      }
+      .page-heading {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+      .eyebrow {
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+      }
+      h1 {
+        font-size: 28px;
+        letter-spacing: -0.04em;
+        line-height: 1.4;
+        margin: 7px 0;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 1.4;
+        margin: 8px 0 14px;
+        letter-spacing: -0.025em;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 0 0 7px;
+      }
+      p {
+        margin: 8px 0;
+        color: var(--muted);
+      }
+      .subtitle {
+        font-size: 14px;
+      }
+      .panel {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 24px;
+      }
+      .button {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 18px;
+        border: 1px solid var(--accent);
+        border-radius: 9px;
+        background: var(--accent);
+        color: white;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .button:hover {
+        filter: brightness(0.94);
+      }
+      .secondary {
+        background: var(--paper);
+        border-color: var(--line);
+        color: var(--ink);
+      }
+      .small {
+        font-size: 12px;
+      }
+      .link-button {
+        border: 0;
+        background: none;
+        color: var(--accent);
+        padding: 6px 0;
+        text-align: left;
+        font-weight: 700;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 30px;
+        padding: 30px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+      }
+      .hero h2 {
+        font-size: 32px;
+        line-height: 1.35;
+        margin: 16px 0;
+      }
+      .mini-window {
+        border: 1px solid #cbd8cd;
+        border-radius: 12px;
+        background: #fafcf9;
+        align-self: center;
+        box-shadow: 0 10px 30px #244a3010;
+        overflow: hidden;
+      }
+      .window-title {
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--line);
+        background: var(--soft);
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #a0b5a4;
+      }
+      .window-body {
+        padding: 20px;
+      }
+      .mini-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .mini-row b {
+        font-weight: 500;
+        color: var(--accent);
+      }
+      .mini-button {
+        padding: 4px 15px;
+        border: 1px solid #c6d3c8;
+        font-size: 11px;
+        margin: 14px 0 0 auto;
+        width: max-content;
+        background: var(--paper);
+      }
+      .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin: 30px 0 12px;
+        gap: 12px;
+      }
+      .section-heading h2 {
+        margin: 0;
+      }
+      .section-heading small {
+        color: var(--muted);
+      }
+      .grid3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .card-button {
+        font: inherit;
+        color: var(--ink);
+        text-align: left;
+        transition: border-color 0.15s;
+        background: var(--paper);
+      }
+      .card-button:hover {
+        border-color: var(--accent);
+      }
+      .card-icon {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        background: var(--soft);
+        color: var(--accent);
+        border-radius: 10px;
+        margin-bottom: 17px;
+      }
+      .card-button p {
+        font-size: 13px;
+      }
+      .go {
+        display: block;
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 700;
+        margin-top: 20px;
+      }
+      .strip {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 17px 20px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        border-radius: 12px;
+        margin-top: 20px;
+        font-size: 13px;
+      }
+      .strip p {
+        margin: 0;
+      }
+      .notice {
+        font-size: 12px;
+        margin-top: 22px;
+        color: var(--muted);
+      }
+      .mode {
+        display: flex;
+        gap: 5px;
+        padding: 4px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--paper);
+      }
+      .mode button {
+        border: 0;
+        padding: 7px 15px;
+        background: none;
+        border-radius: 6px;
+        color: var(--muted);
+      }
+      .mode button[aria-pressed="true"] {
+        background: var(--accent);
+        color: white;
+      }
+      .exercise {
+        max-width: 790px;
+        margin: auto;
+      }
+      .step-track {
+        display: flex;
+        gap: 8px;
+        margin: 16px 0 24px;
+      }
+      .step-track span {
+        height: 5px;
+        background: var(--line);
+        border-radius: 8px;
+        flex: 1;
+      }
+      .step-track .done {
+        background: var(--accent);
+      }
+      .task-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .condition {
+        background: var(--soft);
+        padding: 16px 18px;
+        border-radius: 10px;
+        margin: 18px 0;
+      }
+      .condition strong {
+        display: block;
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+      .terminal {
+        background: #23382e;
+        color: #e9f4ec;
+        padding: 17px 20px;
+        border-radius: 10px;
+        margin: 18px 0;
+        overflow-wrap: anywhere;
+      }
+      .terminal small {
+        display: block;
+        color: #a4c1ad;
+        font-size: 11px;
+        margin-bottom: 7px;
+      }
+      code {
+        font-family: Consolas, monospace;
+      }
+      label.input-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 22px 0 8px;
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #b7c5bb;
+        border-radius: 8px;
+        background: var(--paper);
+        color: var(--ink);
+        font-size: 16px;
+      }
+      input[aria-invalid="true"] {
+        border: 2px solid #b84238;
+      }
+      .feedback {
+        min-height: 26px;
+        font-size: 13px;
+        margin: 10px 0;
+        color: var(--accent);
+      }
+      .feedback.error {
+        color: #a33831;
+      }
+      details {
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+        margin-top: 20px;
+      }
+      summary {
+        font-size: 13px;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      details p {
+        font-size: 13px;
+      }
+      .step-controls {
+        position: sticky;
+        bottom: 14px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 24px;
+        box-shadow: 0 8px 22px #00000008;
+        z-index: 2;
+      }
+      .option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 13px 16px;
+        margin: 10px 0;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .option:has(input:checked) {
+        border-color: var(--accent);
+        background: var(--soft);
+      }
+      input[type="radio"] {
+        accent-color: var(--accent);
+      }
+      .wrong-list {
+        display: grid;
+        gap: 14px;
+      }
+      .wrong-label {
+        font-size: 11px;
+        color: #a33831;
+        background: #fbefed;
+        padding: 4px 8px;
+        border-radius: 5px;
+      }
+      .empty {
+        padding: 30px;
+        text-align: center;
+      }
+      .about-intro {
+        max-width: 670px;
+        font-size: 17px;
+        line-height: 1.9;
+      }
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin: 22px 0;
+      }
+      .flow > div {
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--paper);
+      }
+      .flow b {
+        display: grid;
+        place-items: center;
+        background: var(--soft);
+        color: var(--accent);
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        margin-bottom: 12px;
+      }
+      .flow p {
+        font-size: 13px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13px;
+        table-layout: fixed;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 14px 10px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        overflow-wrap: anywhere;
+      }
+      th {
+        font-weight: 700;
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .about-grid ul {
+        padding-left: 20px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 2;
+      }
+      footer {
+        max-width: 1160px;
+        margin: auto;
+        padding: 0 36px 24px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .mobile-nav {
+        display: none;
+      }
+      .kbd {
+        font-size: 11px;
+        border: 1px solid var(--line);
+        padding: 2px 5px;
+        border-radius: 4px;
+        color: var(--muted);
+      }
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 10px 18px;
+        background: var(--ink);
+        color: var(--paper);
+        font-size: 13px;
+        z-index: 20;
+        border-radius: 8px;
+      }
+      :root[data-theme="windows10"] {
+        --bg: #f0f0f0;
+        --ink: #202020;
+        --muted: #585858;
+        --accent: #0067b8;
+        --soft: #e7f1fb;
+        --line: #b8b8b8;
+        --radius: 0;
+      }
+      :root[data-theme="windows10"]
+        :is(
+          .button,
+          .mode,
+          .mode button,
+          .mini-window,
+          .condition,
+          .option,
+          input,
+          .step-controls,
+          .card-icon,
+          .strip,
+          .flow > div
+        ) {
+        border-radius: 0;
+      }
+      :root[data-theme="windows10"] .sidebar {
+        background: #f3f3f3;
+      }
+      :root[data-theme="windows10"] .terminal {
+        background: #0c0c0c;
+        border-radius: 0;
+      }
+      @media (max-width: 1000px) {
+        .shell {
+          grid-template-columns: 185px minmax(0, 1fr);
+        }
+        main {
+          padding: 26px;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .mini-window {
+          max-width: 470px;
+          width: 100%;
+        }
+        .grid3 {
+          gap: 10px;
+        }
+        .grid3 .panel {
+          padding: 18px;
+        }
+        .hero h2 {
+          font-size: 28px;
+        }
+      }
+      @media (max-width: 700px) {
+        .shell {
+          display: block;
+        }
+        .sidebar {
+          display: none;
+        }
+        .topbar {
+          padding: 13px 18px;
+        }
+        .crumb {
+          font-size: 12px;
+        }
+        .top-actions .tag {
+          display: none;
+        }
+        main {
+          padding: 22px 18px 100px;
+        }
+        h1 {
+          font-size: 24px;
+        }
+        .page-heading {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .hero {
+          padding: 22px;
+          gap: 22px;
+        }
+        .hero h2 {
+          font-size: 27px;
+        }
+        .grid3 {
+          grid-template-columns: 1fr;
+        }
+        .card-button {
+          display: grid;
+          grid-template-columns: 42px 1fr;
+          column-gap: 15px;
+        }
+        .card-icon {
+          grid-row: span 4;
+          margin: 0;
+        }
+        .card-button h3,
+        .card-button p,
+        .card-button .go {
+          grid-column: 2;
+        }
+        .card-button .go {
+          margin-top: 9px;
+        }
+        .strip {
+          flex-direction: column;
+          gap: 8px;
+        }
+        .flow {
+          grid-template-columns: 1fr 1fr;
+        }
+        .flow > div {
+          padding: 15px;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .panel {
+          padding: 20px;
+        }
+        .mobile-nav {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          background: var(--paper);
+          border-top: 1px solid var(--line);
+          padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
+          z-index: 5;
+        }
+        .mobile-nav button {
+          padding: 8px 0;
+          border: 0;
+          background: none;
+          color: var(--muted);
+          display: grid;
+          justify-items: center;
+          gap: 3px;
+          font-size: 11px;
+          min-height: 50px;
+        }
+        .mobile-nav button[aria-current="page"] {
+          color: var(--accent);
+          font-weight: 700;
+        }
+        .step-controls {
+          bottom: calc(78px + env(safe-area-inset-bottom));
+        }
+        .step-controls .button {
+          padding: 10px 13px;
+          font-size: 13px;
+        }
+        .toast {
+          bottom: 90px;
+          max-width: 90%;
+          width: max-content;
+        }
+        footer {
+          padding: 0 18px 100px;
+        }
+        .section-heading small {
+          font-size: 11px;
+        }
+        .topbar .theme-button {
+          font-size: 11px;
+        }
+        .mode {
+          width: 100%;
+        }
+        .mode button {
+          flex: 1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">N</span>
+          <div><strong>합격루틴</strong><small>자격시험 공부방</small></div>
+        </div>
+        <nav aria-label="주요 메뉴" id="desktop-nav"></nav>
+        <div class="sidebar-note">
+          조금씩 이해하고,<br />같은 문제를 다시 풀어요.
+          <p>독립 실행 UI 예시<br />2026.12.02</p>
+        </div>
+      </aside>
+      <div>
+        <header class="topbar">
+          <div class="crumb"><strong>네트워크관리사 2급</strong><span> / UI 예시</span></div>
+          <div class="top-actions">
+            <span class="tag">한 파일로 실행</span
+            ><button class="theme-button" id="theme-toggle" aria-pressed="false">
+              Windows 10 모드
+            </button>
+          </div>
+        </header>
+        <main id="main" tabindex="-1"></main>
+        <footer>
+          합격루틴 · 실제 프로젝트를 설명하기 위한 독립 UI 예시입니다. 예제 답안은 이 탭의
+          메모리에만 보관하며, 새로고침하면 초기화됩니다.
+        </footer>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="빠른 메뉴"></nav>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script>
+      /* 외부 의존성이 없는 디자인 예시. 실제 앱/OS/서버/기록 저장소와 연결하지 않습니다. */
+      (() => {
+        "use strict";
+        const main = document.getElementById("main");
+        const icons = {
+          home: '<path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
+          book: '<path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v15c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v15"/>',
+          terminal:
+            '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/>',
+          retry: '<path d="M4 10a8 8 0 1 1 1 8M4 4v6h6M12 8v5l3 2"/>',
+          info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/>',
+        };
+        const icon = (name) =>
+          `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name] || icons.book}</svg>`;
+        const escape = (value) =>
+          String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;");
+        const menu = [
+          ["home", "home", "학습 홈"],
+          ["written", "book", "필기 예제"],
+          ["practical", "terminal", "실기 따라하기"],
+          ["about", "info", "프로젝트 소개"],
+        ];
+        let view = "home",
+          stage = "practical",
+          step = 0,
+          quizIndex = 0,
+          feedback = "",
+          error = false,
+          drafts = ["", "", ""],
+          selected = {},
+          wrong = new Set(),
+          finished = false,
+          timer;
+        const lessons = [
+          {
+            title: "관리 모드로 들어가기",
+            condition: "Router>에서 관리자 명령을 사용할 수 있는 상태로 바꿉니다.",
+            command: "enable",
+            prompt: "Router>",
+            after: "Router#",
+            why: ">는 일반 사용자 모드, #는 관리 모드예요. enable을 입력하면 설정을 시작할 준비가 됩니다.",
+          },
+          {
+            title: "설정 모드로 들어가기",
+            condition: "주소나 포트 설정을 변경할 수 있는 모드로 들어갑니다.",
+            command: "configure terminal",
+            prompt: "Router#",
+            after: "Router(config)#",
+            why: "configure terminal은 현재 터미널에서 설정을 수정하겠다는 뜻이에요. 실제 장비에서는 권한과 작업 지시를 먼저 확인합니다.",
+          },
+          {
+            title: "설정할 포트 선택하기",
+            condition: "FastEthernet0/0 포트의 설정을 열어보세요.",
+            command: "interface FastEthernet0/0",
+            prompt: "Router(config)#",
+            after: "Router(config-if)#",
+            why: "포트를 고르면 config-if 모드가 됩니다. 이 예시는 여기까지이며 실제 IP 적용·통신·저장은 실행하지 않습니다.",
+          },
+        ];
+        const questions = [
+          {
+            question: "이중화된 L2 경로에서 루프를 방지하는 프로토콜은?",
+            options: ["STP", "VTP", "NAT", "SNMP"],
+            answer: 0,
+            explanation:
+              "STP는 스위치 사이의 중복 경로를 조정해 루프를 방지합니다. VTP는 VLAN 정보 전달과 관련 있습니다.",
+          },
+          {
+            question: "파일과 하위 디렉터리를 포함한 디렉터리를 강제로 삭제하는 Linux 명령은?",
+            options: ["rmdir", "rm -rf", "mkdir", "pwd"],
+            answer: 1,
+            explanation:
+              "rm -rf는 재귀 삭제(-r)와 강제 처리(-f)를 함께 지정합니다. 여기서는 명령을 설명할 뿐 실제 파일은 삭제하지 않습니다.",
+          },
+          {
+            question: "호스트 이름을 IPv4 주소와 연결하는 DNS 레코드는?",
+            options: ["AAAA", "MX", "A", "PTR"],
+            answer: 2,
+            explanation:
+              "A는 이름을 IPv4 주소에 연결합니다. AAAA는 IPv6 주소, MX는 메일 서버, PTR은 역방향 조회에 사용합니다.",
+          },
+        ];
+        function nav() {
+          for (const id of ["desktop-nav", "mobile-nav"])
+            document.getElementById(id).innerHTML = menu
+              .map(
+                ([key, i, label]) =>
+                  `<button class="${id === "desktop-nav" ? "nav-button" : ""}" data-view="${key}" ${view === key ? 'aria-current="page"' : ""}>${icon(i)}<span>${label}</span></button>`,
+              )
+              .join("");
+        }
+        function title(kicker, heading, sub, extra = "") {
+          return `<div class="page-heading"><div><span class="eyebrow">${kicker}</span><h1>${heading}</h1><p class="subtitle">${sub}</p></div>${extra}</div>`;
+        }
+        function renderHome() {
+          return `${title("NETWORK / STUDY", "공부할 준비, 되었나요?", "오늘은 하나만 해봐도 괜찮아요.", `<div class="mode" role="group" aria-label="학습 구분"><button data-stage="written" aria-pressed="${stage === "written"}">필기</button><button data-stage="practical" aria-pressed="${stage === "practical"}">실기</button></div>`)}<section class="hero"><div><span class="tag">${stage === "practical" ? "처음이라면 · 짧은 따라하기" : "필기 반복 연습"}</span><h2>${stage === "practical" ? "명령 하나부터,<br>직접 따라 해봐요." : "같은 문제를 풀고,<br>틀린 이유를 알아봐요."}</h2><p>${stage === "practical" ? "입력할 명령과 결과를 같은 화면에서 확인해요.<br>틀려도 괜찮아요. 고쳐서 다시 진행할 수 있어요." : "정답보다 중요한 건 헷갈렸던 이유예요.<br>직접 작성한 예제 3문항으로 흐름을 확인해요."}</p><div class="actions"><button class="button" data-view="${stage === "practical" ? "practical" : "written"}">${stage === "practical" ? "첫 실습 시작" : "예제 문제 풀기"} →</button><button class="button secondary" data-view="about">어떤 프로젝트인가요?</button></div></div><div class="mini-window" role="img" aria-label="명령 입력과 출력의 배치 예시"><div class="window-title"><span class="dot"></span>라우터 · 단계별 따라하기</div><div class="window-body"><span class="small">1. 관리 모드로 들어가기</span><div class="terminal"><small>입력할 명령</small><code>enable</code></div><div class="mini-row"><span>입력 전</span><b>Router&gt;</b></div><div class="mini-row"><span>입력 후</span><b>Router#</b></div><div class="mini-button">확인하고 다음 →</div></div></div></section><div class="section-heading"><h2>필요한 공부를 골라요</h2><small>보기 쉬운 세 가지 시작점</small></div><div class="grid3">${[
+            ["written", "book", "문제 풀기", "답을 고르고 바로 해설 확인"],
+            ["practical", "terminal", "따라 해보기", "명령을 입력하며 순서를 이해"],
+            [
+              "wrong",
+              "retry",
+              "틀린 문제 다시 보기",
+              wrong.size ? `${wrong.size}개 예제 오답이 있어요` : "틀린 예제는 이 탭에 모여요",
+            ],
+          ]
+            .map(
+              ([key, i, label, sub]) =>
+                `<button class="panel card-button" data-view="${key}"><span class="card-icon">${icon(i)}</span><h3>${label}</h3><p>${sub}</p><span class="go">시작하기 →</span></button>`,
+            )
+            .join(
+              "",
+            )}</div><div class="strip"><p><strong>이 프로젝트의 목표</strong><br>반복 풀이와 짧은 실습으로, 시험에서 필요한 것을 스스로 해내기.</p><button class="link-button" data-view="about">기획 의도·기능 보기 →</button></div><p class="notice">UI 예시에는 일부 자체 예제만 담았습니다. 실제 프로젝트의 전체 기출·모의 환경을 포함한 배포본은 아닙니다.</p>`;
+        }
+        function renderPractical() {
+          if (finished)
+            return `<div class="exercise">${title("PRACTICE / COMPLETE", "세 단계, 잘 따라왔어요.", "명령의 뜻과 모드가 바뀌는 모습을 확인했습니다.")}<section class="panel"><h2>이번에 확인한 순서</h2><div class="flow"><div><b>1</b><code>enable</code></div><div><b>2</b><code>configure terminal</code></div><div><b>3</b><code>interface</code></div></div><p>이것은 UI 동작 예시의 완료입니다. 실제 시험 점수나 실습 전체 완료를 뜻하지 않아요.</p><div class="actions"><button class="button" data-restart>처음부터 다시 →</button><button class="button secondary" data-view="home">학습 홈</button></div></section></div>`;
+          const item = lessons[step];
+          return `<div class="exercise">${title("PRACTICE / ROUTER", "라우터, 한 단계씩", "예제 명령을 입력하면 다음 단계로 진행해요.")}<div class="task-meta"><span>라우터 모드와 명령</span><span>${step + 1} / ${lessons.length}단계</span></div><div class="step-track" aria-label="${step + 1}단계 진행 중">${lessons.map((_, i) => `<span class="${i <= step ? "done" : ""}"></span>`).join("")}</div><section class="panel"><span class="tag">이번에 할 일</span><h2>${step + 1}. ${item.title}</h2><div class="condition"><strong>요구 조건</strong>${item.condition}</div><div class="terminal"><small>입력할 명령 · ${escape(item.prompt)}는 입력하지 않아요</small><code>${escape(item.command)}</code></div><form id="command-form"><label class="input-label" for="command">내가 입력할 명령</label><input id="command" type="text" value="${escape(drafts[step])}" required maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" aria-invalid="${error}" aria-describedby="feedback" placeholder="위 명령을 직접 써보세요"></form><p id="feedback" class="feedback ${error ? "error" : ""}" role="status">${escape(feedback || "입력 후 버튼을 누르거나 Enter를 치세요.")}</p><div class="mini-row"><span>입력 뒤 모습 · 예시</span><b><code>${escape(item.after)}</code></b></div><details><summary>왜 이 명령을 쓰나요?</summary><p>${item.why}</p></details><div class="step-controls"><button class="button secondary" data-prev ${step === 0 ? "disabled" : ""}>← 이전</button><button class="button" type="submit" form="command-form">${step === lessons.length - 1 ? "확인하고 마치기 ✓" : "확인하고 다음 →"}</button></div><p class="notice">브라우저 안에서 정해진 예제 답만 확인합니다. 실제 라우터·Windows 설정은 변경하지 않습니다.</p></section></div>`;
+        }
+        function renderWritten() {
+          const q = questions[quizIndex],
+            answer = selected[quizIndex];
+          return `<div class="exercise">${title("WRITTEN / QUIZ", "문제를 풀고, 이유를 확인해요.", "직접 작성한 UI 예제 · 공식 기출 원문 아님")}<section class="panel"><div class="task-meta"><span>네트워크·운영체제</span><span>${quizIndex + 1} / ${questions.length}문제</span></div><h2 style="margin-top:22px">${q.question}</h2><form id="quiz-form">${q.options.map((option, i) => `<label class="option"><input type="radio" name="answer" value="${i}" ${answer === i ? "checked" : ""} required><span>${i + 1}. ${option}</span></label>`).join("")}<button class="button" type="submit">정답과 해설 확인</button></form><div id="quiz-feedback" role="status">${answer === undefined ? "" : `<div class="condition"><strong>${answer === q.answer ? "✓ 정답이에요" : "다시 기억해요 · 정답 " + q.options[q.answer]}</strong><p>${q.explanation}</p><p class="small">내가 고른 답: ${escape(q.options[answer])}</p></div>`}</div><div class="actions"><button class="button secondary" data-quiz-prev ${quizIndex === 0 ? "disabled" : ""}>← 이전 문제</button><button class="button secondary" data-quiz-next>${quizIndex === questions.length - 1 ? "처음 문제로 ↺" : "다음 문제 →"}</button></div></section></div>`;
+        }
+        function renderWrong() {
+          return `${title("REVIEW / RETRY", "헷갈린 것부터 다시", "필기 예제에서 틀린 문제만 모았어요.")}<div class="wrong-list">${wrong.size ? [...wrong].map((index) => `<article class="panel"><span class="wrong-label">필기 예제 오답</span><h2>${questions[index].question}</h2><p>내가 고른 답: ${escape(questions[index].options[selected[index]])}</p><button class="link-button" data-retry="${index}">이 문제 다시 풀기 →</button></article>`).join("") : `<section class="panel empty">${icon("retry")}<h2>아직 모인 오답이 없어요.</h2><p>예제 문제를 풀면 틀린 항목을 여기서 다시 볼 수 있어요.</p><button class="button" data-view="written">예제 문제 풀기 →</button></section>`}</div>`;
+        }
+        function renderAbout() {
+          return `${title("PROJECT / INTENT", "합격루틴은 왜 만들었나요?", "시험 공부의 시작과 반복을 더 쉽게 만드는 정적 학습 서비스")}<p class="about-intro">기출을 읽는 데서 끝내지 않고, <strong>풀고 → 틀린 이유를 이해하고 → 다시 풀고 → 직접 해보는</strong> 흐름을 만듭니다. 길고 복잡한 설명보다 지금 필요한 조건과 다음 행동이 먼저 보이게 합니다.</p><div class="flow">${[
+            ["풀기", "같은 회차를 반복하며 출제 방식 익히기"],
+            ["이해하기", "키워드·해설·핵심정리로 이유 확인"],
+            ["다시 풀기", "기능별 오답과 오늘의 학습으로 복습"],
+            ["직접 하기", "단계별 실기 안내와 가상 실험실"],
+          ]
+            .map(([a, b], i) => `<div><b>${i + 1}</b><h3>${a}</h3><p>${b}</p></div>`)
+            .join(
+              "",
+            )}</div><div class="about-grid"><section class="panel"><h2>누구를 위한 서비스인가요?</h2><ul><li>시험을 앞두고 무엇부터 할지 막막한 사람</li><li>휴대폰으로 짧게 반복하고 싶은 사람</li><li>명령·설정의 순서를 직접 익히려는 사람</li></ul></section><section class="panel"><h2>화면에서 지키는 원칙</h2><ul><li>필기와 실기를 분명히 구분하기</li><li>조건·입력·피드백을 가까이 배치하기</li><li>확인과 다음을 한 번의 행동으로 잇기</li><li>필수 정보는 보이고, 긴 설명은 펼쳐 보기</li></ul></section></div><div class="section-heading"><h2>실제 프로젝트에는 무엇이 있나요?</h2></div><section class="panel"><table><thead><tr><th>영역</th><th>기능</th><th>목적·범위</th></tr></thead><tbody><tr><th>필기</th><td>기출·빠른 연습·오답노트</td><td>회차·연도별 반복과 기능별 오답 복습</td></tr><tr><th>짧은 복습</th><td>오늘의 학습·키워드·산성비</td><td>암기와 회상 연습. 게임 점수는 시험 점수와 구별</td></tr><tr><th>실기</th><td>따라하기·풀이 사전·실험실</td><td>일부 Windows 설정·라우터 명령·결선 모형. 실제 실물/공식 도구 연습 필요</td></tr><tr><th>시험 확장</th><td>시험 선택 후 개별 공부방</td><td>기존 17개 공부방 구조. 시험마다 실제 수록량과 기능 범위는 다름</td></tr><tr><th>운영</th><td>정적 HTML·CSS·JavaScript</td><td>실제 앱의 기록은 브라우저 로컬 보관. Git·게시·배포는 사용자가 관리</td></tr></tbody></table></section><div class="about-grid" style="margin-top:20px"><section class="panel"><h2>단순하게 운영해요</h2><p>계정·인증 서버·외부 AI API 없이 정적 앱을 유지합니다. 개인 학습 기록을 서버에 올리거나 외부 추적으로 수집하지 않습니다.</p></section><section class="panel"><h2>이 HTML의 역할</h2><p>UI 방향을 검토하고 공유하는 독립 예시입니다. CSS·아이콘·동작을 이 파일 안에 담았고, 전체 문제은행·PWA·실제 앱의 저장 기능은 연결하지 않았습니다.</p></section></div><p class="notice">실제 시험 점수·합격률을 이 화면으로 예측하거나 보장하지 않습니다. 예제 콘텐츠와 공식 기출/검수 상태는 구별해야 합니다.</p><div class="actions"><button class="button" data-view="practical">UI 직접 써보기 →</button><button class="button secondary" data-view="home">학습 홈</button></div>`;
+        }
+        function render(focus = true) {
+          nav();
+          main.innerHTML = (
+            {
+              home: renderHome,
+              written: renderWritten,
+              practical: renderPractical,
+              wrong: renderWrong,
+              about: renderAbout,
+            }[view] || renderHome
+          )();
+          if (focus) {
+            main.focus({ preventScroll: true });
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }
+        }
+        function go(next) {
+          view = next;
+          feedback = "";
+          error = false;
+          render();
+        }
+        function toast(text) {
+          const el = document.getElementById("toast");
+          el.textContent = text;
+          el.hidden = false;
+          clearTimeout(timer);
+          timer = setTimeout(() => (el.hidden = true), 2400);
+        }
+        document.addEventListener("click", (event) => {
+          const button = event.target.closest("button");
+          if (!button || button.disabled) return;
+          if (button.dataset.view) {
+            go(button.dataset.view);
+            return;
+          }
+          if (button.dataset.stage) {
+            stage = button.dataset.stage;
+            render();
+            return;
+          }
+          if (button.hasAttribute("data-prev")) {
+            step = Math.max(0, step - 1);
+            feedback = "";
+            error = false;
+            render();
+          }
+          if (button.hasAttribute("data-restart")) {
+            step = 0;
+            finished = false;
+            drafts = ["", "", ""];
+            go("practical");
+          }
+          if (button.hasAttribute("data-quiz-next")) {
+            quizIndex = (quizIndex + 1) % questions.length;
+            render();
+          }
+          if (button.hasAttribute("data-quiz-prev")) {
+            quizIndex = Math.max(0, quizIndex - 1);
+            render();
+          }
+          if (button.dataset.retry !== undefined) {
+            quizIndex = Number(button.dataset.retry);
+            delete selected[quizIndex];
+            go("written");
+          }
+          if (button.id === "theme-toggle") {
+            const active = document.documentElement.dataset.theme !== "windows10";
+            document.documentElement.dataset.theme = active ? "windows10" : "light";
+            button.setAttribute("aria-pressed", String(active));
+            button.textContent = active ? "화이트 모드" : "Windows 10 모드";
+          }
+        });
+        document.addEventListener("input", (event) => {
+          if (event.target.id === "command") drafts[step] = event.target.value;
+        });
+        document.addEventListener("submit", (event) => {
+          if (event.target.id === "command-form") {
+            event.preventDefault();
+            const input = document.getElementById("command"),
+              value = input.value.trim().replace(/\s+/g, " ").toLowerCase();
+            const accepted = [
+              ["enable", "en"],
+              ["configure terminal", "conf t"],
+              ["interface fastethernet0/0", "int f0/0"],
+            ][step];
+            if (!accepted.includes(value)) {
+              feedback = "명령을 다시 확인해요. 프롬프트는 빼고, 철자·포트 번호를 비교하세요.";
+              error = true;
+              render(false);
+              document.getElementById("command").focus();
+              return;
+            }
+            error = false;
+            feedback = "";
+            if (step === lessons.length - 1) {
+              finished = true;
+            } else step++;
+            render();
+            document.getElementById("command")?.focus({ preventScroll: true });
+            toast("입력한 명령을 확인했어요.");
+          }
+          if (event.target.id === "quiz-form") {
+            event.preventDefault();
+            const checked = event.target.querySelector("input:checked");
+            if (!checked) return;
+            const value = Number(checked.value);
+            selected[quizIndex] = value;
+            if (value !== questions[quizIndex].answer) wrong.add(quizIndex);
+            else wrong.delete(quizIndex);
+            render(false);
+            document.getElementById("quiz-feedback").scrollIntoView({ block: "nearest" });
+          }
+        });
+        render(false);
+      })();
+    </script>
+  </body>
+</html>

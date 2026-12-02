@@ -197,3 +197,12 @@ StudyStage.open이 구분 저장과 목적 경로 선택을 함께 처리한다.
 
 ## v43 따라하기 폼
 PracticalPage는 단계 초안 Map과 통과 Set을 화면 인스턴스에서 소유한다. form 속성의 하단 submit은 원래 폼 검증을 사용하고 submitter의 진행 요청을 구별한다. 오답이면 전이하지 않으며 완료 저장은 기존 최종 단계 판정을 재사용한다. 이 초안은 장기 저장/백업 도메인으로 확장하지 않는다.
+
+## v44 방문기록 경계
+AppNavigation의 passRoutineNavVersion2는 문서 내 boundary/home/page로 기록을 구분한다. 첫 경계 이탈은forward로 복귀하고콜백을 통해안내,2초내의도적반복은back을 허용한다. 브라우저popstate는취소할수없으며외부방문기록조회나영구이탈차단을구현하지않는다. ThemeSettings의windows10은 기존palette와CSS scope만추가하며OS제어를하지않는다.
+
+## 실기 예제 직접 진입
+`#practical/<taskId>`는 practical-page.render(taskId)가 유효 ID를 확인한 뒤 기존 단계 렌더링으로 연결한다. 미지정·알 수 없는 ID는 목록이다. 홈 추천은 기존 PracticalStudy 정제 결과를 읽으며 별도 저장소를 만들지 않는다.
+
+### 실기 이어하기 · v47
+PracticalStudy.clean은 resume의 taskId/index 범위를 검증한다. PracticalPage는 단계 렌더링 시 위치를 기존 persist로 저장하며, 완료 저장과는 분리한다. HomePages는 정제된 위치를 다음 학습 링크에 연결한다. 입력 초안과 passed는 여전히 페이지 인스턴스의 메모리이며 백업/복귀 시 통과를 보장하지 않는다.

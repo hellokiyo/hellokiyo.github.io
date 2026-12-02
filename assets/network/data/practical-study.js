@@ -534,6 +534,13 @@
         : examDate;
     return {
       examDate: date,
+      resume: (() => {
+        const task = tasks.find((item) => item.id === raw.resume?.taskId);
+        const step = raw.resume?.index;
+        return task && Number.isInteger(step) && step >= 0 && step < task.steps.length
+          ? { taskId: task.id, index: step }
+          : null;
+      })(),
       completed: Array.isArray(raw.completed)
         ? [...new Set(raw.completed.filter((id) => allowed.has(id)))]
         : [],

@@ -15,6 +15,12 @@ test("실기 시작 카드와 전체 예제의 모든 진입 버튼이 실제 �
     esc: String,
     C: { daysUntil: () => 22, localDate: () => "2026-11-27" },
   });
+  page.render("router-ip");
+  assert.ok(
+    main.innerHTML.includes(data.tasks.find((task) => task.id === "router-ip").steps[0].title),
+  );
+  page.render("unknown-task");
+  assert.ok(main.innerHTML.includes("실기, 하나씩 해봐요"));
   page.render();
   const ids = [
     ...new Set(

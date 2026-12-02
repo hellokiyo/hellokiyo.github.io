@@ -59,6 +59,9 @@
     function renderStep() {
       const task = currentTask,
         step = task.steps[index];
+      // 단계 위치만 저장합니다. 입력값·정답 판정은 복귀 후 다시 확인합니다.
+      getState().practicalStudy = { ...progress(), resume: { taskId: task.id, index } };
+      persist();
       const needsCheck = Boolean(step.command || step.fields);
       const last = index === task.steps.length - 1;
       const formId = step.command ? "practical-command-form" : "practical-fields-form";
@@ -97,7 +100,8 @@ ${step.why ? `<details class="practical-meaning"><summary>왜 이 작업을 하�
       if (target.dataset.practicalTask) {
         currentTask = data.tasks.find((t) => t.id === target.dataset.practicalTask);
         if (currentTask) {
-          index = 0;
+          const saved = progress().resume;
+          index = saved?.taskId === currentTask.id ? saved.index : 0;
           passed = new Set();
           drafts = new Map();
           renderStep();
@@ -136,6 +140,7 @@ ${step.why ? `<details class="practical-meaning"><summary>왜 이 작업을 하�
           return true;
         const value = progress();
         value.completed = [...new Set([...value.completed, currentTask.id])];
+        value.resume = null;
         getState().practicalStudy = value;
         persist();
         landing();
@@ -174,6 +179,8 @@ ${step.why ? `<details class="practical-meaning"><summary>왜 이 작업을 하�
         const input = main.querySelector(`#practical-field-${i}`);
         input.setAttribute?.("aria-invalid", String(!data.fieldMatches(input.value, field)));
       });
+      const commandInput = main.querySelector("#practical-command");
+      commandInput?.setAttribute?.("aria-invalid", String(!correct));
       if (!correct) {
         passed.delete(index);
         const wrongFields =
@@ -181,8 +188,8 @@ ${step.why ? `<details class="practical-meaning"><summary>왜 이 작업을 하�
             ?.map((field, i) => ({ field, i, node: main.querySelector(`#practical-field-${i}`) }))
             .filter((item) => !data.fieldMatches(item.node.value, item.field)) || [];
         main.querySelector("#practical-feedback").textContent = wrongFields.length
-          ? `다시 확인할 칸: ${wrongFields.map((item) => item.field.label).join(" · ")}`
-          : "명령을 다시 확인해요. 프롬프트는 빼고 철자와 순서를 비교하세요.";
+          ? `다시 확인할 칸: ${wrongFields.map((item) => item.field.label).join(" · ")}. ${currentTask.kind === "fields" ? "각 칸 옆의 조건과 숫자·점을 비교하세요. IP 주소와 게이트웨이 위치도 확인하세요." : "문제의 조건과 각 항목의 뜻을 다시 확인하세요."}`
+          : `다시 확인해요. 현재 모드 ${step.prompt || "확인"}에서 입력할 명령은 ${step.command}입니다. 프롬프트는 빼고 띄어쓰기와 옵션 순서를 비교하세요.`;
         (wrongFields[0]?.node || main.querySelector("#practical-command"))?.focus?.();
       }
       if (correct) {
@@ -204,7 +211,12 @@ ${step.why ? `<details class="practical-meaning"><summary>왜 이 작업을 하�
       }
       return true;
     }
-    return { render: landing, handleClick, handleSubmit };
+    function render(taskId) {
+      if (enabled && data.tasks.some((task) => task.id === taskId)) {
+        handleClick({ dataset: { practicalTask: taskId } });
+      } else landing();
+    }
+    return { render, handleClick, handleSubmit };
   }
   root.PracticalPage = { create };
 })(typeof window !== "undefined" ? window : globalThis);

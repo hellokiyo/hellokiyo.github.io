@@ -1,7 +1,7 @@
 /* 테마 선택·시스템 설정 반영. 학습 데이터나 점수를 변경하지 않습니다. */
 (function (root) {
   "use strict";
-  const MODES = ["system", "light", "dark", "warm", "sage"];
+  const MODES = ["system", "light", "dark", "warm", "sage", "windows10"];
   function resolve(preference, dark) {
     return preference === "system"
       ? dark
@@ -28,6 +28,7 @@
     dark: "블랙",
     warm: "웜 베이지",
     sage: "소프트 그린",
+    windows10: "Windows 10",
   };
   function apply() {
     const actual = resolve(preference, !!media?.matches);
@@ -38,7 +39,13 @@
     if (meta)
       meta.setAttribute(
         "content",
-        { light: "#ffffff", dark: "#151719", warm: "#f6f0e5", sage: "#eef4e9" }[actual],
+        {
+          light: "#ffffff",
+          dark: "#151719",
+          warm: "#f6f0e5",
+          sage: "#eef4e9",
+          windows10: "#0078d4",
+        }[actual],
       );
     doc
       .querySelectorAll('input[name="display-theme"]')

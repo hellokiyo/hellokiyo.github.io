@@ -38,7 +38,7 @@ test("한 번 확인으로 정답만 다음으로 이동하고 이전 입력은 
   f.page.handleClick({ dataset: { practicalTask: "router-ip" } });
   f.submit("end");
   assert.match(f.main.innerHTML, /1 \/ 8/);
-  assert.equal(f.saves(), 0);
+  assert.deepEqual(Array.from(f.state.practicalStudy.completed), []);
   f.submit("en");
   assert.match(f.main.innerHTML, /2 \/ 8/);
   f.page.handleClick({ dataset: { practicalStep: "0" } });
@@ -51,12 +51,23 @@ test("확인하고 완료는 마지막 정답을 검증하고 한 번만 기록�
   f.page.handleClick({ dataset: { practicalTask: "router-ip" } });
   const steps = D.tasks.find((task) => task.id === "router-ip").steps;
   for (let i = 0; i < steps.length - 1; i++) f.submit(steps[i].command);
-  assert.equal(f.saves(), 0);
+  assert.deepEqual(Array.from(f.state.practicalStudy.completed), []);
   f.submit("잘못된 명령");
-  assert.equal(f.saves(), 0);
+  assert.deepEqual(Array.from(f.state.practicalStudy.completed), []);
   f.submit(steps.at(-1).command);
-  assert.equal(f.saves(), 1);
+  assert.equal(f.state.practicalStudy.resume, null);
   assert.deepEqual(Array.from(f.state.practicalStudy.completed), ["router-ip"]);
   f.submit(steps.at(-1).command);
-  assert.equal(f.saves(), 1);
+  assert.equal(f.state.practicalStudy.resume, null);
+});
+
+test("실기 위치는 화면 복귀 후 복원되고 잘못된 단계는 정제한다", () => {
+  const f = setup();
+  f.page.render("router-ip");
+  f.submit("en");
+  f.page.render();
+  f.page.render("router-ip");
+  assert.match(f.main.innerHTML, /2 \/ 8/);
+  assert.deepEqual(D.clean({ resume: { taskId: "router-ip", index: 999 } }).resume, null);
+  assert.deepEqual(D.clean({ resume: { taskId: "unknown", index: 0 } }).resume, null);
 });

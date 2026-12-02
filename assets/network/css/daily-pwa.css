@@ -127,11 +127,17 @@
     bottom: calc(72px + env(safe-area-inset-bottom));
     padding: 6px;
   }
-  .daily-rating-dock .button { min-height: 44px; }
-  .daily-rating-dock small { display: none; }
+  .daily-rating-dock .button {
+    min-height: 44px;
+  }
+  .daily-rating-dock small {
+    display: none;
+  }
 }
 @media print {
-  .memory-actions.daily-rating-dock { display: none; }
+  .memory-actions.daily-rating-dock {
+    display: none;
+  }
 }
 .daily-result h2 {
   font-size: 36px;
@@ -147,8 +153,8 @@
   gap: 12px;
   align-items: center;
   flex-wrap: wrap;
-  padding: 14px 24px;
-  background: #e6f0d9;
+  padding: 6px 20px;
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
   font-size: 13px;
 }
@@ -258,7 +264,7 @@
     font-size: 16px !important;
   }
   #pwa-banner {
-    padding: 12px 18px;
+    padding: 5px 16px;
   }
   .footer {
     padding-bottom: 20px;
@@ -308,7 +314,15 @@ html[data-theme="dark"]
   border-color: var(--line);
 }
 html[data-theme="dark"]
-  :is(input, select, textarea, .answer:not(.selected):not(.correct):not(.incorrect), .button.secondary, .map-button, .search-input) {
+  :is(
+    input,
+    select,
+    textarea,
+    .answer:not(.selected):not(.correct):not(.incorrect),
+    .button.secondary,
+    .map-button,
+    .search-input
+  ) {
   background: #24372a;
   color: var(--ink);
   border-color: #536a51;
@@ -413,4 +427,10 @@ html[data-theme="dark"] .rain-option b {
     background: var(--green);
     color: white;
   }
+}
+
+#pwa-banner .button {
+  padding: 5px 12px;
+  min-height: 32px;
+  font-size: 12px;
 }

@@ -56,3 +56,5 @@
 - [실기 로드맵·가상 실험실 사용법과 검증](practical-lab.md) — v38.
 
 - [2026-11-25 실기 반복 검토·정보 환산과 수행의 차이](audits/practical-exam-review-2026-11-25.md).
+
+- [프로젝트 소개·클릭 가능한 단일 HTML UI 예시](ui-examples/study-ui.html) — CSS/JS/아이콘 내장, 검토용 독립 파일.

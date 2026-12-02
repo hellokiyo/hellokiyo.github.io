@@ -152,6 +152,7 @@
 }
 @media (max-width: 640px) {
   .sidebar {
+    display: none;
     position: static;
     width: 100%;
     padding: 18px 19px 0;

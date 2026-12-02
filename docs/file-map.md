@@ -165,3 +165,5 @@
 - `assets/network/data/practical-notes.js`: 실기 자체 풀이13개와 출처.
 - `assets/network/pages/practical-notes-page.js`: 실기 풀이 사전 화면.
 - `scripts/record-practical-epoch.py`: 수동 정보 판정 합계 기록, 시험 자동 채점 아님.
+
+- `docs/ui-examples/study-ui.html`: 프로젝트 소개와 일부 학습 동작을 담은 단일 파일 UI 예시. 운영 앱/저장소와 연결되지 않는다.

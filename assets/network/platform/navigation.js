@@ -2,13 +2,15 @@
 (function (root) {
   "use strict";
   const MARK = "passRoutineNav";
-  function create(win, render) {
+  function create(win, render, { onBoundary = () => {}, now = () => Date.now() } = {}) {
     let last = null,
-      returning = false;
+      returning = false,
+      armedAt = null;
     const hash = () => win.location.hash || "#dashboard";
     const mark = (home) => ({
       ...win.history.state,
       [MARK]: home ? "home" : "page",
+      passRoutineNavVersion: 2,
     });
     function refresh() {
       returning = false;
@@ -20,17 +22,31 @@
     }
     function init() {
       const target = hash();
-      if (!win.history.state?.[MARK]) {
-        win.history.replaceState(mark(true), "", "#dashboard");
+      if (win.history.state?.passRoutineNavVersion !== 2) {
+        // 현재 문서 안에 경계를 둡니다. 외부 방문기록을 읽거나 수정하지 않습니다.
+        win.history.replaceState({ ...mark(true), [MARK]: "boundary" }, "", "#dashboard");
+        win.history.pushState(mark(true), "", "#dashboard");
         if (target !== "#dashboard") win.history.pushState(mark(false), "", target);
       }
-      win.addEventListener("popstate", refresh);
+      win.addEventListener("popstate", () => {
+        if (win.history.state?.[MARK] !== "boundary") return refresh();
+        // 첫 실수는 홈으로 복귀. 의도적인 연속 뒤로가기는 허용해 가두지 않습니다.
+        if (armedAt !== null && now() - armedAt < 2000) {
+          armedAt = null;
+          win.history.back();
+        } else {
+          armedAt = now();
+          win.history.forward();
+          onBoundary();
+        }
+      });
       win.addEventListener("hashchange", refresh);
       refresh();
     }
     function go(target) {
       if (typeof target !== "string" || !/^#[a-z]+(?:\/[a-z0-9-]+)?$/.test(target)) return;
       if (target === hash()) return;
+      armedAt = null;
       if (target === "#dashboard" && win.history.state?.[MARK] === "page") {
         if (!returning) {
           returning = true;

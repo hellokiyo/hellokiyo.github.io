@@ -1,10 +1,10 @@
 const test = require("node:test"),
   assert = require("node:assert/strict");
 const nav = require("../assets/network/platform/navigation.js");
-function browser(hash = "") {
-  const entries = [{ hash, state: null }],
+function browser(hash = "", outside = false) {
+  const entries = [...(outside ? [{ hash: "#outside", state: null }] : []), { hash, state: null }],
     events = {};
-  let index = 0;
+  let index = outside ? 1 : 0;
   const win = { location: { hash }, addEventListener: (n, f) => (events[n] = f) };
   function sync() {
     win.location.hash = entries[index].hash;
@@ -52,7 +52,7 @@ test("메뉴 반복 이동은 방문기록 한 칸 사용, 뒤로 홈·앞으로
   n.go("#keywords");
   n.go("#game");
   n.go("#quiz");
-  assert.equal(win.history.length, 2);
+  assert.equal(win.history.length, 3);
   win.history.back();
   assert.equal(win.location.hash, "#dashboard");
   win.history.forward();
@@ -66,9 +66,9 @@ test("직접 링크와 재실행은 홈 기반을 중복 생성하지 않는다"
   const n = nav.create(win, () => {});
   n.init();
   assert.equal(win.location.hash, "#theory/2");
-  assert.equal(win.history.length, 2);
+  assert.equal(win.history.length, 3);
   nav.create(win, () => {}).init();
-  assert.equal(win.history.length, 2);
+  assert.equal(win.history.length, 3);
   n.go("javascript:bad");
   assert.equal(win.location.hash, "#theory/2");
 });
@@ -79,4 +79,24 @@ test("카드 높이의 그리드 영역은 실제 높이보다 작지 않다", (
       const rows = span(height, gap);
       assert.ok(rows + (rows - 1) * gap >= height);
     }
+});
+
+test("홈의 첫 뒤로가기는 보호하고 의도적인 연속 뒤로가기는 허용한다", () => {
+  const win = browser("#practical", true);
+  let notices = 0,
+    clock = 1000;
+  const n = nav.create(win, () => {}, { onBoundary: () => notices++, now: () => clock });
+  n.init();
+  win.history.back();
+  assert.equal(win.location.hash, "#dashboard");
+  win.history.back();
+  assert.equal(win.location.hash, "#dashboard");
+  assert.equal(notices, 1);
+  clock += 2100;
+  win.history.back();
+  assert.equal(win.location.hash, "#dashboard");
+  assert.equal(notices, 2);
+  clock += 100;
+  win.history.back();
+  assert.equal(win.location.hash, "#outside");
 });

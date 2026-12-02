@@ -3,7 +3,7 @@ const test = require("node:test"),
   fs = require("node:fs"),
   vm = require("node:vm");
 function setup(saved, dark = false, fail = false) {
-  const inputs = ["system", "light", "dark", "warm", "sage"].map((value) => ({
+  const inputs = ["system", "light", "dark", "warm", "sage", "windows10"].map((value) => ({
       value,
       checked: false,
       addEventListener(n, f) {
@@ -83,4 +83,17 @@ test("저장 불가 환경에서도 선택은 적용하고 상태를 안내한�
   g.choose("sage");
   assert.equal(g.html.dataset.theme, "sage");
   assert.match(g.status.textContent, /저장하지 못했습니다/);
+});
+
+test("Windows 10은 선택·재실행을 유지하며 시스템 모드 변경에 덮이지 않는다", () => {
+  const g = setup("light");
+  g.choose("windows10");
+  assert.equal(g.storage.value, "windows10");
+  assert.equal(g.html.dataset.theme, "windows10");
+  g.media.matches = true;
+  g.media.change();
+  assert.equal(g.html.dataset.theme, "windows10");
+  assert.equal(setup(g.storage.value, true).html.dataset.theme, "windows10");
+  g.choose("light");
+  assert.equal(g.html.dataset.theme, "light");
 });

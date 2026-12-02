@@ -46,7 +46,7 @@
     if (!worker) return;
     banner.hidden = false;
     banner.innerHTML =
-      '<span>새 학습 자료가 준비되었습니다. 답안을 저장한 뒤 업데이트하세요.</span><button type="button" class="button secondary" id="apply-update">지금 업데이트</button><button type="button" class="text-button" id="later-update">나중에</button>';
+      '<span>업데이트 있음</span><button type="button" class="button secondary" id="apply-update">적용</button><button type="button" class="text-button" id="later-update">나중에</button>';
     $("#apply-update").onclick = () =>
       requestRefresh(() => {
         applying = true;
@@ -106,7 +106,7 @@
   function showReloadBanner() {
     banner.hidden = false;
     banner.innerHTML =
-      '<span>새 버전을 사용할 수 있습니다. 저장 후 화면을 새로 불러오세요.</span><button type="button" class="button secondary" id="reload-app">새로 불러오기</button>';
+      '<span>새 버전 준비됨</span><button type="button" class="button secondary" id="reload-app">새로 불러오기</button>';
     $("#reload-app").onclick = () => requestRefresh(() => location.reload());
   }
   const updateButton = document.createElement("button");

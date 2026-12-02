@@ -96,7 +96,7 @@
     }
     function latestPaperCard() {
       return P
-        ? `<section class="panel latest-paper"><span class="label-tag">최신 회차 · ${esc(P.date)} ${P.examId ? "" : " · A형"}</span><h2>${esc(P.title)}</h2><p>원문 순서와 보기 고정 · 같은 문제를 반복해서 암기하세요.</p><p class="muted">현재 ${P.questions.length}/${P.expectedCount || 50}문항 · ${esc(P.answerStatus)}${P.pendingNumbers.length ? `<br>${P.pendingNumbers.join("·")}번은 표 지문 확인 중이며 채점 대상에서 제외했습니다.` : ""}</p><div class="score-actions"><button class="button primary" data-start="paper">최신 회차 풀어보기 →</button><a class="button secondary" href="${esc(A.get(P.id).original)}" download>원본 시험지 ↓</a><a class="text-button" href="${esc(P.source)}" target="_blank" rel="noopener">${P.examId ? "학생용 원본" : "공식 출처"} ↗</a></div></section>`
+        ? `<section class="panel latest-paper"><span class="label-tag">최신 회차 · ${esc(P.date)} ${P.examId ? "" : " · A형"}</span><h2>${esc(P.title)}</h2><p>원문 순서와 보기 고정 · 같은 문제를 반복해서 암기하세요.</p><p class="muted">출제기준: ${A.get(P.id).previousStandard ? "개정 이전" : "해당 회차 기준"} · 최종 검수일: 미기록<br>현재 ${P.questions.length}/${P.expectedCount || 50}문항 · ${esc(P.answerStatus)}${P.pendingNumbers.length ? `<br>${P.pendingNumbers.join("·")}번은 표 지문 확인 중이며 채점 대상에서 제외했습니다.` : ""}</p><div class="score-actions"><button class="button primary" data-start="paper">최신 회차 풀어보기 →</button><a class="button secondary" href="${esc(A.get(P.id).original)}" download>원본 시험지 ↓</a><a class="text-button" href="${esc(P.source)}" target="_blank" rel="noopener">${P.examId ? "학생용 원본" : "공식 출처"} ↗</a></div></section>`
         : "";
     }
     function licensedPracticeCard() {
@@ -111,7 +111,7 @@
     function paperRounds() {
       const papers = A.filter(paperYear, currentPapersOnly);
       return papers.length
-        ? `<div class="paper-round-grid">${papers.map((p) => `<article class="paper-round"><div class="paper-round-top"><span>${esc(p.date)}</span><span class="paper-standard ${p.previousStandard ? "previous" : ""}">${esc(p.standardLabel || (p.previousStandard ? "이전 출제기준" : "개정 이후"))}</span></div><h3>${p.year}년 ${esc(p.label || `${p.round}회`)}${p.id === P?.id ? " · 최신" : ""}</h3><p>${p.questions.length}문항 · 원문·보기 순서 고정</p><button class="button ${p.id === P?.id ? "primary" : "secondary"} full" data-start="paper" data-paper="${esc(p.id)}" aria-label="${p.year}년 ${esc(p.label || `${p.round}회`)} 풀기">풀어보기 →</button><div class="paper-links"><a href="${esc(p.original)}" download>원본 ${p.original.split(".").pop().toUpperCase()} ↓</a><a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.sourceName)} 출처 ↗</a></div></article>`).join("")}</div>`
+        ? `<div class="paper-round-grid">${papers.map((p) => `<article class="paper-round"><div class="paper-round-top"><span>${esc(p.date)}</span><span class="paper-standard ${p.previousStandard ? "previous" : ""}">${esc(p.standardLabel || (p.previousStandard ? "이전 출제기준" : "개정 이후"))}</span></div><h3>${p.year}년 ${esc(p.label || `${p.round}회`)}${p.id === P?.id ? " · 최신" : ""}</h3><p>${p.questions.length}문항 · 원문·보기 순서 고정</p><p class="fine-print">정답 상태: ${esc(p.answerStatus || "확인 기록 없음")}<br>최종 검수일: ${esc(p.verifiedAt || "미기록")}</p><button class="button ${p.id === P?.id ? "primary" : "secondary"} full" data-start="paper" data-paper="${esc(p.id)}" aria-label="${p.year}년 ${esc(p.label || `${p.round}회`)} 풀기">풀어보기 →</button><div class="paper-links"><a href="${esc(p.original)}" download>원본 ${p.original.split(".").pop().toUpperCase()} ↓</a><a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.sourceName)} 출처 ↗</a></div></article>`).join("")}</div>`
         : empty("해당 회차가 없어요.", "다른 연도를 선택하거나 개정 이후 필터를 해제하세요.");
     }
     function paperOf(value) {
@@ -309,7 +309,7 @@
           "오늘의 연습을 마쳤어요.",
           "맞힌 문제보다, 다음에 맞힐 문제를 하나 더 기억해요.",
         ) +
-        `<section class="score-card"><span class="pill">${modeName(r.mode, r)} · ${r.ids.length}문항</span><div class="big-score">${score}<small style="font-size:20px">점</small></div><h2>${score >= 80 ? "잘 쌓이고 있어요. 이 감각을 이어가세요." : "오답의 이유를 알면 다음 점수가 달라져요."}</h2><p>${correct}문제 정답 · ${r.ids.length - correct}문제 오답/미응답<br>${r.mode === "paper" ? `${r.ids.length}문항 기준 · ${esc(paperOf(r).answerStatus)}` : "자체 연습 점수이며 실제 합격을 보장하지 않습니다."}</p><div class="score-actions">${r.mode === "paper" ? `<button class="button primary" data-start="paper" data-paper="${esc(paperOf(r).id)}">같은 회차 다시 풀기 ↺</button>` : ""}${r.mode !== "paper" ? '<button class="button primary" id="repeat-quiz">이 문제들 다시 풀기 ↺</button>' : ""}<button class="button secondary" id="new-quiz">다른 문제로 연습 →</button><a class="button secondary" href="#wrong">오답노트 보기 ↗</a></div></section><div class="section-heading"><h2>문항별 해설</h2><span class="quiz-status">틀린 문제는 오답노트에 저장됐어요.</span></div>${r.ids
+        `<section class="score-card"><span class="pill">${modeName(r.mode, r)} · ${r.ids.length}문항</span><div class="big-score">${score}<small style="font-size:20px">점</small></div><h2>${score >= 80 ? "잘 쌓이고 있어요. 이 감각을 이어가세요." : "오답의 이유를 알면 다음 점수가 달라져요."}</h2><p>${correct}문제 정답 · ${r.ids.length - correct}문제 오답/미응답<br>${r.mode === "paper" ? `${r.ids.length}문항 기준 · ${esc(paperOf(r).answerStatus)}` : "자체 연습 점수이며 실제 합격을 보장하지 않습니다."}</p><div class="score-actions">${r.mode === "paper" ? `<button class="button primary" data-start="paper" data-paper="${esc(paperOf(r).id)}">같은 회차 다시 풀기 ↺</button>` : ""}${r.mode !== "paper" ? '<button class="button primary" id="repeat-quiz">이 문제들 다시 풀기 ↺</button>' : ""}<button class="button secondary" id="new-quiz">다른 문제로 연습 →</button>${correct < r.ids.length ? '<button class="button primary" id="repeat-missed">이번에 틀린 것만 다시 →</button>' : ""}<a class="button secondary" href="#theory">핵심정리 보기</a><a class="button secondary" href="#wrong">오답노트 보기 ↗</a></div></section><div class="section-heading"><h2>문항별 해설</h2><span class="quiz-status">틀린 문제는 오답노트에 저장됐어요.</span></div>${r.ids
           .map((id, i) => {
             const q = Q.find((q) => q.id === id),
               a = r.answers[id],
@@ -376,6 +376,18 @@
             ? "북마크에서 제외했어요."
             : "이 시험의 북마크에 저장했어요. 맞춤 연습에서 다시 풀 수 있어요.",
         );
+        return;
+      }
+      if (target.id === "repeat-missed" && state.lastResult) {
+        const result = state.lastResult;
+        const ids = result.ids.filter(
+          (id) =>
+            !R.isCorrect(
+              Q.find((q) => q.id === id),
+              result.answers[id],
+            ),
+        );
+        if (ids.length) startQuiz("quick", undefined, ids, "repeat");
         return;
       }
       if (target.id === "repeat-quiz" && state.lastResult) {

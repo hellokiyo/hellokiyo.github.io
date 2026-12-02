@@ -44,7 +44,7 @@ function setup(exam) {
   });
   return { main, pages, D, state };
 }
-test("모든 확장 시험 홈은 시험일·진행 중 문제·복습 현황·목표·사용법을 제공한다", () => {
+test("모든 확장 시험 홈은 시험일·진행 중 문제·복습 현황·사용법을 제공한다", () => {
   for (const exam of E.exams.slice(1)) {
     const { main, pages, D } = setup(exam);
     pages.dashboard();
@@ -53,7 +53,7 @@ test("모든 확장 시험 홈은 시험일·진행 중 문제·복습 현황·�
     assert.match(main.innerHTML, /3 \/ 10/);
     assert.match(main.innerHTML, /오늘 복습/);
     assert.match(main.innerHTML, /href="#help"/);
-    assert.match(main.innerHTML, /data-routine="0" checked/);
+    assert.match(main.innerHTML, /href="#plan"/);
     assert.ok(main.innerHTML.includes(`${D.keywords.length}개 카드`));
     assert.doesNotMatch(main.innerHTML, /최신 기출 풀기|2022~2026년 기출|54개 카드/);
   }

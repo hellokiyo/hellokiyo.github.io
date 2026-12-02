@@ -239,24 +239,24 @@
   box-shadow: 0 8px 20px #243b2410;
 }
 .tone-green {
-  background: #f0f6e9;
-  border-color: #dfe9d4;
-  color: #3f6037;
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
 }
 .tone-peach {
-  background: #fff3e9;
-  border-color: #f2e3d3;
-  color: #885b37;
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
 }
 .tone-lilac {
-  background: #f2effb;
-  border-color: #e4dff3;
-  color: #685387;
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
 }
 .tone-blue {
-  background: #edf4fa;
-  border-color: #dce7f1;
-  color: #476b87;
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
 }
 .home-tile-icon {
   display: inline-flex;
@@ -719,5 +719,117 @@ html[data-theme="dark"] .home-greeting p {
   }
   .home-hero h2 {
     font-size: 25px;
+  }
+}
+
+/* 간소화 홈: 다음 학습 한 칸과 목록. 기존 테마 변수를 공유합니다. */
+.simple-study-home {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.simple-study-home h1 {
+  font-size: 30px;
+}
+.simple-resume {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px;
+}
+.simple-resume h2 {
+  margin: 5px 0;
+  font-size: 22px;
+}
+.simple-resume p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.simple-kicker {
+  color: var(--muted);
+  font-size: 12px;
+}
+.simple-resume .button {
+  flex-shrink: 0;
+}
+.simple-list-heading {
+  margin: 28px 0 12px;
+  font-size: 17px;
+}
+.simple-study-list {
+  padding: 0;
+  overflow: hidden;
+}
+.simple-study-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 74px;
+  padding: 18px 20px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.simple-study-row + .simple-study-row {
+  border-top: 1px solid var(--line);
+}
+.simple-study-row:hover {
+  background: var(--green-light);
+  color: var(--green);
+}
+.simple-study-row .home-tile-icon {
+  margin: 0;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+.simple-study-row strong {
+  font-size: 15px;
+}
+.simple-row-status {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+}
+.simple-home-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 22px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.simple-home-tools .link-button {
+  font: inherit;
+  color: inherit;
+}
+.simple-home-note {
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--muted);
+}
+@media (max-width: 650px) {
+  .simple-resume {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+  }
+  .simple-resume .button {
+    width: 100%;
+  }
+  .simple-study-home h1 {
+    font-size: 26px;
+  }
+  .simple-study-row {
+    padding: 14px;
+    gap: 10px;
+  }
+  .simple-study-row strong {
+    font-size: 14px;
+  }
+  .simple-row-status {
+    font-size: 11px;
   }
 }

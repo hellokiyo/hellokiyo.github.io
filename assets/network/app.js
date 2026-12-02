@@ -135,7 +135,7 @@
     });
     ({
       lab: () => practicalLabPage.render(id),
-      practical: () => practicalPage.render(),
+      practical: () => practicalPage.render(id),
       practicalnotes: () => practicalNotesPage.render(id),
       sources: () =>
         window.PaperSourcesPage.mount({ main, exam: examWorkspace.resolve(location.search) }),
@@ -405,7 +405,9 @@
       }
     }
   });
-  navigation = window.AppNavigation.create(window, route);
+  navigation = window.AppNavigation.create(window, route, {
+    onBoundary: () => toast("학습 첫 화면이에요. 2초 안에 뒤로 한 번 더 누르면 사이트를 나가요."),
+  });
   window.StudyApp = {
     requestRefresh(action) {
       persist();
