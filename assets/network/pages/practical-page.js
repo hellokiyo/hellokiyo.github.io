@@ -83,7 +83,7 @@ ${step.notice ? `<p class="practical-observe"><strong>확인할 곳</strong> ${e
 <aside class="practical-check"><strong>이것만 확인해요</strong><p>${esc(step.check)}</p></aside>
 ${step.why ? `<details class="practical-meaning"><summary>왜 이 작업을 하나요?</summary><p>${esc(step.why)}</p>${step.term ? `<p>${esc(step.term)}</p>` : ""}</details>` : ""}
 <div class="quiz-controls practical-step-controls"><button type="button" class="button secondary" data-practical-step="${index - 1}" ${index === 0 ? "disabled" : ""}>← 이전</button>${action}</div>
-<p class="fine-print">${needsCheck ? "정답일 때만 넘어가요. 입력은 이 예제를 나가기 전까지 유지돼요." : "완료 표시는 자가체크예요. 실제 도구에서도 다시 연습하세요."}</p><button type="button" class="text-button" data-practical-home>← 실습 목록</button><details class="practical-step-sources"><summary>공식 자료·자유 실습</summary>${link(data.sources[task.source])}${task.kind === "cli" ? `${link(data.sources.ios)}<a class="text-button" href="#lab/router">자유 콘솔 열기 →</a>` : ""}</details></section>`;
+<p class="fine-print">${needsCheck ? "정답일 때만 넘어가요. 입력은 이 예제를 나가기 전까지 유지돼요." : "완료 표시는 자가체크예요. 실제 도구에서도 다시 연습하세요."}</p><button type="button" class="text-button" data-practical-home>← 실습 목록</button>${index > 0 ? '<button type="button" class="text-button" data-practical-restart>처음부터 연습</button>' : ""}<details class="practical-step-sources"><summary>공식 자료·자유 실습</summary>${link(data.sources[task.source])}${task.kind === "cli" ? `${link(data.sources.ios)}<a class="text-button" href="#lab/router">자유 콘솔 열기 →</a>` : ""}</details></section>`;
     }
     function captureDraft() {
       if (!currentTask || !main.querySelector) return;
@@ -97,6 +97,15 @@ ${step.why ? `<details class="practical-meaning"><summary>왜 이 작업을 하�
     }
     function handleClick(target) {
       if (!enabled) return false;
+      if (target.hasAttribute?.("data-practical-restart") && currentTask) {
+        // 진행 위치와 임시 입력만 초기화합니다. 완료 기록과 다른 학습은 유지합니다.
+        index = 0;
+        passed = new Set();
+        drafts = new Map();
+        renderStep();
+        root.PageUI?.focusQuestion?.(main);
+        return true;
+      }
       if (target.dataset.practicalTask) {
         currentTask = data.tasks.find((t) => t.id === target.dataset.practicalTask);
         if (currentTask) {

@@ -71,3 +71,14 @@ test("실기 위치는 화면 복귀 후 복원되고 잘못된 단계는 정제
   assert.deepEqual(D.clean({ resume: { taskId: "router-ip", index: 999 } }).resume, null);
   assert.deepEqual(D.clean({ resume: { taskId: "unknown", index: 0 } }).resume, null);
 });
+
+test("처음부터 연습은 진행 위치만 되돌리고 완료 기록을 유지한다", () => {
+  const f = setup();
+  f.state.practicalStudy = { completed: ["ipv4"] };
+  f.page.render("router-ip");
+  f.submit("enable");
+  f.page.handleClick({ dataset: {}, hasAttribute: (name) => name === "data-practical-restart" });
+  assert.match(f.main.innerHTML, /1 \/ 8/);
+  assert.equal(f.state.practicalStudy.resume.index, 0);
+  assert.deepEqual(Array.from(f.state.practicalStudy.completed), ["ipv4"]);
+});

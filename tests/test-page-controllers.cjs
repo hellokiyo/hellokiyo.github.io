@@ -109,3 +109,15 @@ test("새 상태로 교체해도 회차 필터와 홈 메타데이터가 정상 
   assert.match(g.main.innerHTML, /2026년 4회 · 최신 기출 50문항/);
   assert.doesNotMatch(g.main.innerHTML, /undefined년/);
 });
+
+test("이번 오답 재풀기는 맞힌 문제를 제외하고 미응답을 포함한다", () => {
+  const g = setup();
+  g.page.startQuiz("quick");
+  const ids = [...g.state.session.ids];
+  const q = g.deps.Q.find((item) => item.id === ids[0]);
+  g.page.handleClick({ id: "", dataset: { answer: String(q.answer) } });
+  g.page.handleClick({ id: "submit-quiz", dataset: {} });
+  g.page.handleClick({ id: "repeat-missed", dataset: {} });
+  assert.deepEqual(Array.from(g.state.session.ids).sort(), ids.slice(1).sort());
+  assert.deepEqual(Object.keys(g.state.session.answers), []);
+});
