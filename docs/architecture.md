@@ -206,3 +206,9 @@ AppNavigation의 passRoutineNavVersion2는 문서 내 boundary/home/page로 기�
 
 ### 실기 이어하기 · v47
 PracticalStudy.clean은 resume의 taskId/index 범위를 검증한다. PracticalPage는 단계 렌더링 시 위치를 기존 persist로 저장하며, 완료 저장과는 분리한다. HomePages는 정제된 위치를 다음 학습 링크에 연결한다. 입력 초안과 passed는 여전히 페이지 인스턴스의 메모리이며 백업/복귀 시 통과를 보장하지 않는다.
+
+### v49 브라우저 에뮬레이터
+`#practical`, `#lab`는 EmulatorPage 런처, `#lab/windows|router|mock`는 각 작업 공간이다. `#lab/cable`은 기존 PracticalLabPage의 UTP 작업대다. EmulatorPage.unmount를 라우트 이탈 때 호출한다. 문제와 검사 규칙은 EmulatorTasks, DNS 상태와 폼은 EmulatorDNS, CLI 문법은 PracticalLab이 소유한다. 장비 입력/가상 암호/DNS는 메모리만 사용한다. [범위·파일 지도](emulator-workspace.md).
+
+### v50 초안 경계와 원문
+LabWindows의 applied/pending/draft/advanced는 상위적용/프로토콜/고급창의 상태를 각각 소유한다. EmulatorDNS는 영역 마법사와 속성의 초안을 분리한다. 입력 중 change 이벤트는 notice로 처리해 폼 재렌더를 피한다. 원문은 docs/study/practical-user-notes.txt→scripts/build-emulator-solutions.py→assets/network/data/emulator-solutions.js로 생성하며 페이지는 이를 이스케이프해 출력한다. contextmenu는 app이 EmulatorPage에 위임하고 DNS노드에만 적용한다.

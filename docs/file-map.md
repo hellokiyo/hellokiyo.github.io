@@ -167,3 +167,9 @@
 - `scripts/record-practical-epoch.py`: 수동 정보 판정 합계 기록, 시험 자동 채점 아님.
 
 - `docs/ui-examples/study-ui.html`: 프로젝트 소개와 일부 학습 동작을 담은 단일 파일 UI 예시. 운영 앱/저장소와 연결되지 않는다.
+
+## v49 추가 모듈
+문제: `assets/network/data/emulator-tasks.js`, 실습 조립: `assets/network/pages/emulator-page.js`, DNS: `assets/network/ui/emulator-dns.js`, 스타일: `assets/network/css/emulator.css`. 자세한 [책임표](emulator-workspace.md).
+
+## v50 원문 풀이
+`docs/study/practical-user-notes.txt`는 사용자 풀이 원본, `scripts/build-emulator-solutions.py`는 변환, `assets/network/data/emulator-solutions.js`는 생성 데이터다.

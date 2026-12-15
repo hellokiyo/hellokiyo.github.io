@@ -1,0 +1,720 @@
+/* Windows 10 색과 MMC/라우터 시험형 배치. 실습 영역에만 적용합니다. */
+.emu-page {
+  --emu-accent: #0078d4;
+  --emu-surface: #f0f0f0;
+  color: #202020;
+  background: #e8eef3;
+  border: 1px solid #b6c1cc;
+  font:
+    13px/1.5 "Segoe UI",
+    "Malgun Gothic",
+    sans-serif;
+  min-width: 0;
+}
+.emu-page button,
+.emu-page input,
+.emu-page select {
+  font: inherit;
+  border-radius: 0;
+}
+.emu-page button {
+  color: #222;
+  background: #f7f7f7;
+  border: 1px solid #adadad;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.emu-page button:hover:not(:disabled) {
+  color: #fff;
+  background: var(--emu-accent);
+  border-color: var(--emu-accent);
+}
+.emu-page button:focus-visible,
+.emu-page input:focus-visible,
+.emu-page select:focus-visible {
+  outline: 2px solid #0078d4;
+  outline-offset: 2px;
+}
+.emu-page button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.emu-page input,
+.emu-page select {
+  color: #222;
+  background: #fff;
+  border: 1px solid #aaa;
+  padding: 5px 7px;
+  max-width: 100%;
+}
+.emu-app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 20px;
+  background: #fff;
+  border-bottom: 2px solid #0078d4;
+}
+.emu-app-header h1 {
+  font-size: 22px;
+  margin: 3px 0;
+}
+.emu-app-header > div > span {
+  color: #666;
+  font-size: 11px;
+}
+.emu-app-header > div:last-child {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.emu-launcher {
+  padding: 28px;
+}
+.emu-launcher > h2 {
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+.emu-launcher details {
+  margin-top: 25px;
+  font-size: 12px;
+}
+.emu-programs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+.emu-programs > button {
+  text-align: left;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  min-height: 195px;
+}
+.emu-programs strong {
+  font-size: 18px;
+}
+.emu-programs small {
+  font-size: 12px;
+}
+.emu-programs b {
+  margin-top: auto;
+}
+.emu-program-icon {
+  color: #0078d4;
+  font-size: 29px;
+}
+.emu-programs button:hover .emu-program-icon {
+  color: #fff;
+}
+.emu-taskbar {
+  display: flex;
+  gap: 14px;
+  background: #263646;
+  color: #fff;
+  padding: 10px 16px;
+  font-size: 11px;
+}
+.emu-taskbar a {
+  color: #fff;
+  margin-left: auto;
+}
+.emu-exam-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 18px 20px 10px;
+}
+.emu-exam-tabs button {
+  flex: 1;
+  padding: 14px;
+  background: #333;
+  color: white;
+  font-size: 17px;
+  border: 0;
+}
+.emu-exam-tabs button[aria-pressed="true"] {
+  background: #0078d4;
+}
+.emu-exam-tabs button.emu-submit {
+  background: #168bab;
+}
+.emu-task-select {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px 14px;
+}
+.emu-task-select select {
+  flex: 1;
+}
+.emu-exam-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 205px;
+  gap: 12px;
+  padding: 0 20px 20px;
+}
+.emu-problem {
+  background: #fff;
+  padding: 18px;
+  border: 1px solid #c9c9c9;
+  color: #222;
+}
+.emu-problem p {
+  margin: 8px 0;
+  color: #222;
+  white-space: pre-line;
+}
+.emu-problem small {
+  color: #555;
+}
+.emu-router-window {
+  background: #fafafa;
+  border: 1px solid #999;
+}
+.emu-console-title {
+  background: #253049;
+  color: #fff;
+  padding: 3px 12px;
+  display: flex;
+  justify-content: space-between;
+}
+.emu-console-title span {
+  color: #c9edf9;
+  font-size: 11px;
+}
+.emu-terminal {
+  height: 350px;
+  overflow: auto;
+  padding: 16px;
+  margin: 0;
+  font:
+    12px/1.5 Consolas,
+    "Courier New",
+    monospace;
+  background: #fafafa;
+  color: #192746;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.emu-prompt {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px;
+  background: #fff;
+  border-top: 1px solid #ddd;
+}
+.emu-prompt label {
+  font-family: Consolas, monospace;
+  flex-shrink: 0;
+}
+.emu-prompt input {
+  min-width: 0;
+  flex: 1;
+  font-family: Consolas, monospace;
+  border: 0;
+  border-bottom: 1px solid #0078d4;
+}
+.emu-exam-info {
+  background: #f3f3f3;
+  border: 1px solid #ccc;
+  padding: 15px;
+  align-self: start;
+}
+.emu-exam-info h3 {
+  text-align: center;
+  font-size: 15px;
+}
+.emu-exam-info p {
+  font-size: 12px;
+  color: #333;
+}
+.emu-exam-info nav {
+  display: grid;
+  margin: 20px -15px;
+}
+.emu-exam-info nav button {
+  padding: 16px;
+  border: 0;
+  border-top: 1px solid #fff;
+  color: #0078a6;
+}
+.emu-exam-info nav button[aria-pressed="true"] {
+  background: #007ca6;
+  color: #fff;
+}
+#emu-time {
+  color: #c70000;
+  font-variant-numeric: tabular-nums;
+}
+.emu-help {
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #ccc;
+  margin-top: 12px;
+}
+.emu-help ol {
+  columns: 2;
+}
+.emu-help p {
+  font-size: 12px;
+  color: #333;
+}
+.emu-results {
+  background: #fff;
+  border: 1px solid #aaa;
+  padding: 16px;
+  margin-top: 12px;
+}
+.emu-pass {
+  color: #1e6333;
+}
+.emu-fail {
+  color: #a32626;
+}
+.emu-results p {
+  margin: 6px 0;
+}
+.emu-windows-grid {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 16px;
+  padding: 18px;
+}
+.emu-tool-picker {
+  border: 1px solid #aaa;
+  background: #fff;
+  align-self: start;
+}
+.emu-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background: #edf3f9;
+  border-bottom: 1px solid #c0c7ce;
+  color: #222;
+  font-size: 12px;
+}
+.emu-title button {
+  border: 0;
+  padding: 0 7px;
+  background: transparent;
+  font-size: 17px;
+}
+.emu-tool-list {
+  max-height: 590px;
+  overflow: auto;
+  padding: 8px;
+}
+.emu-tool-list h3 {
+  font-size: 12px;
+  font-weight: 400;
+  color: #06c;
+  border-bottom: 1px solid #bdd2f4;
+  margin: 8px 0 2px;
+}
+.emu-tool-list button {
+  border: 0;
+  padding: 3px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  font-size: 12px;
+}
+.emu-tool-list button[aria-pressed="true"] {
+  background: #d9ecfb;
+}
+.emu-tool-list button i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #b7ff99, #009846 60%, #005a98);
+  flex-shrink: 0;
+}
+.emu-tool-list small {
+  margin-left: auto;
+  color: #777;
+  font-size: 10px;
+}
+.emu-windows-surface {
+  min-width: 0;
+}
+.emu-windows-surface .win-dialog,
+.emu-windows-surface .win-workspace {
+  margin: 16px auto;
+}
+.emu-empty {
+  padding: 70px 20px;
+  text-align: center;
+  background: #fff;
+}
+.emu-empty > span {
+  font-size: 60px;
+  color: #0078d4;
+}
+.emu-empty p {
+  color: #666;
+  font-size: 13px;
+}
+.emu-mmc {
+  background: #fff;
+  border: 1px solid #aaa;
+  margin-top: 16px;
+  position: relative;
+  min-height: 440px;
+}
+.emu-menubar {
+  padding: 4px 10px;
+  border-bottom: 1px solid #ddd;
+  font-size: 12px;
+}
+.emu-mmc-actions {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 7px;
+}
+.emu-mmc-actions button {
+  font-size: 11px;
+  padding: 5px 8px;
+}
+.emu-mmc-content {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  min-height: 330px;
+}
+.emu-mmc-content nav {
+  border-right: 1px solid #aaa;
+  padding: 10px 5px;
+  font-size: 11px;
+}
+.emu-mmc-content nav button {
+  border: 0;
+  background: transparent;
+  padding: 3px;
+  font-size: 11px;
+}
+.emu-mmc-content nav strong {
+  display: block;
+  font-weight: 400;
+  background: #d8e8f6;
+}
+.emu-records {
+  overflow: auto;
+}
+.emu-records table {
+  width: 100%;
+  font-size: 11px;
+  border-collapse: collapse;
+}
+.emu-records th {
+  text-align: left;
+  font-weight: 400;
+  border-right: 1px solid #ddd;
+  border-bottom: 1px solid #ccc;
+}
+.emu-records td,
+.emu-records th {
+  padding: 5px;
+  white-space: nowrap;
+}
+.emu-modal {
+  position: relative;
+  z-index: 1;
+  width: min(480px, calc(100% - 24px));
+  margin: -280px auto 20px;
+  border: 1px solid #999;
+  box-shadow: 0 15px 35px #0005;
+  background: #f0f0f0;
+}
+.emu-modal-body {
+  padding: 16px;
+}
+.emu-field {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.emu-field input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+.emu-modal-body p {
+  font-size: 11px;
+  color: #555;
+}
+.emu-dialog-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 10px;
+}
+.emu-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 16px 0;
+}
+.emu-actions button:first-child {
+  border-color: #0078d4;
+}
+#dns-error {
+  color: #a32626;
+}
+@media (max-width: 1100px) {
+  .emu-windows-grid {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+  .emu-mmc-content {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .emu-app-header {
+    align-items: flex-start;
+    padding: 12px;
+    flex-direction: column;
+  }
+  .emu-app-header h1 {
+    font-size: 20px;
+  }
+  .emu-programs {
+    grid-template-columns: 1fr;
+  }
+  .emu-programs > button {
+    min-height: 130px;
+  }
+  .emu-exam-layout {
+    grid-template-columns: 1fr;
+    padding: 0 10px 12px;
+  }
+  .emu-exam-info {
+    grid-row: 1;
+  }
+  .emu-exam-info h3,
+  .emu-exam-info p:last-child {
+    display: none;
+  }
+  .emu-exam-info nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 8px -8px;
+  }
+  .emu-exam-info nav button {
+    padding: 10px 3px;
+    font-size: 10px;
+  }
+  .emu-exam-tabs {
+    padding: 10px;
+    gap: 4px;
+  }
+  .emu-exam-tabs button {
+    padding: 10px 3px;
+    font-size: 13px;
+  }
+  .emu-task-select {
+    padding: 0 10px 10px;
+    font-size: 12px;
+  }
+  .emu-terminal {
+    height: 280px;
+  }
+  .emu-windows-grid {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+  .emu-tool-list {
+    max-height: 210px;
+  }
+  .emu-mmc-content {
+    grid-template-columns: 125px minmax(0, 1fr);
+  }
+  .emu-mmc-content nav {
+    font-size: 10px;
+  }
+  .emu-help ol {
+    columns: 1;
+  }
+  .emu-launcher {
+    padding: 18px;
+  }
+  .emu-taskbar {
+    font-size: 10px;
+  }
+  .emu-prompt {
+    flex-wrap: wrap;
+  }
+  .emu-prompt input {
+    width: 100px;
+  }
+  .emu-modal {
+    margin: -240px auto 20px;
+  }
+}
+
+.emu-page .emu-records th {
+  background: #fff;
+  color: #222;
+}
+
+/* DNS MMC의 선택 트리/우클릭 메뉴/속성 탭과 원문 설명. */
+.emu-mmc-content nav button.is-selected {
+  color: #fff;
+  background: #0078d4;
+}
+.emu-mmc-content nav button {
+  display: block;
+  text-align: left;
+  width: 100%;
+}
+.emu-mmc-content .dns-add-area {
+  padding: 25px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.emu-records td button {
+  border: 0;
+  background: transparent;
+  font-size: 11px;
+  padding: 0;
+}
+.emu-menubar > button {
+  border: 0;
+  background: transparent;
+  padding: 0 4px;
+  font-size: 12px;
+}
+.dns-context {
+  position: absolute;
+  z-index: 4;
+  left: 90px;
+  top: 100px;
+  width: 190px;
+  padding: 3px;
+  background: #f2f2f2;
+  border: 1px solid #888;
+  box-shadow: 2px 3px 5px #0004;
+}
+.dns-context button {
+  display: block;
+  border: 0;
+  width: 100%;
+  padding: 7px 12px;
+  text-align: left;
+  font-size: 12px;
+}
+.dns-properties {
+  width: min(490px, calc(100% - 20px));
+}
+.dns-property-tabs {
+  display: flex;
+  padding: 10px 8px 0;
+  border-bottom: 1px solid #ccc;
+}
+.dns-property-tabs button {
+  padding: 3px 7px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.dns-property-tabs button[aria-selected="true"] {
+  background: #f0f0f0;
+  border-bottom-color: #f0f0f0;
+}
+.dns-general-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dns-properties .emu-modal-body {
+  min-height: 330px;
+}
+.dns-time-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 65px 100px;
+  align-items: center;
+  gap: 7px;
+  margin: 5px 0;
+  font-size: 12px;
+}
+.dns-time-row input,
+.dns-time-row select {
+  min-width: 0;
+  padding: 2px 5px;
+}
+.dns-ttl-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+  font-size: 11px;
+}
+.dns-ttl-row > input {
+  width: 36px;
+  padding: 2px;
+}
+.dns-ttl-row small {
+  margin-left: auto;
+}
+.dns-zone .emu-modal-body {
+  min-height: 260px;
+  background: linear-gradient(90deg, #e5edf9 12%, #fff 12%);
+  padding-left: 18%;
+}
+.emu-user-solution {
+  font:
+    13px/1.85 "Malgun Gothic",
+    sans-serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #222;
+  background: #fafafa;
+  padding: 16px;
+  border: 1px solid #ddd;
+}
+.emu-corrections {
+  margin-top: 14px;
+  border-top: 1px solid #ddd;
+  padding-top: 10px;
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .dns-time-row {
+    grid-template-columns: minmax(0, 1fr) 55px 65px;
+    gap: 4px;
+    font-size: 10px;
+  }
+  .dns-property-tabs {
+    flex-wrap: wrap;
+  }
+  .dns-context {
+    left: 20px;
+  }
+  .dns-properties .emu-modal-body {
+    padding: 12px;
+  }
+  .emu-user-solution {
+    font-size: 12px;
+    padding: 10px;
+  }
+}
+
+.emu-windows-surface > .emu-problem {
+  max-height: 180px;
+  overflow: auto;
+}
+.dns-properties .emu-field {
+  margin-bottom: 8px;
+}
+.dns-properties .emu-field input {
+  padding: 2px 5px;
+}

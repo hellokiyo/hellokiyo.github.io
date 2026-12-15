@@ -1,0 +1,386 @@
+###라우터 IP /서브넷마스크 설정###
+문제1) ROUTER 1의 FastEthernet 0/0dml IP를 192.168.0.100/24로 설정하시오.
+(완료된 설정은 startup-config에 저장하시오.)
+
+1) en (enable) : 사용자 모드에서 관리자 모드로 전환
+
+2) conf t ( configure terminal) : 관리자 모드에서 전역설정 모드로 전환
+
+3) interface fastethernet 0/0 :
+문제에 제시된 fastethernet 0/0 으로 이동
+
+4) ip add  192.168.0.100 255.255.255.0 
+: IP / 서브넷 마스크 설정
+(2진수 11111111.11111111.11111111.00000000 = 
+10진수 255.255.255.0 
+2진수를 앞에서부터 숫자만큼 채워서 계산한다.)
+
+5) no shutdown : 활성화
+
+저장하기 
+
+1. 현재 -> Router(config-if)
+6) exit : fastehernet 0/0에서 나가기
+
+2. 현재 -> Router(config)
+7) exit : 전역설정 모드에서 나가기
+
+3. 현재 -> Router
+8) copy r s ( copy running -config startup-config) : 전역설정모드에서 나가기
+9) 엔터
+
+
+
+###라우터 대역폭 설정###
+문제 1)ROUTER2의 Serial 2/0의 대역폭을 2048로 설정하시오. 
+(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)
+⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기
+
+ROUTER 2에서 작업하기
+
+1) en (enable) : 사용자 모드에서 관리자 모드로 전환
+
+2) conf t (configure terminal) :  관리자 모드에서 전역설정 모드로 전환
+
+3) interface serial 2/0 : 문제에 제시된 serial 2/0으로 이동
+
+4) banwidth 2048 : 대역폭을 2048로 설정
+
+1. 현재 -> Router(config-if)
+5) exit : serial 2/0에서 나가기
+
+2. 현재 -> Router(config)
+6) exit : 전역설정 모드에서 나가기
+
+7) copy r s(copy running-config startup-config) : 저장 명령어 (모든 라우터 문제의 끝)
+
+8) 엔터
+
+
+
+
+문제2) ROUTER1의 Serial 2/0의 클럭 속도를 72K로 설정하시오.
+(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)
+⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기
+
+
+ROUTER 1에서 작업하기
+
+1) en (enable) : 사용자 모드에서 관리자 모드로 전환
+
+2) conf t (configure terminal) :  관리자 모드에서 전역설정 모드로 전환
+
+3) interface serial 2/0 : 문제에 제시된 serial 2/0으로 이동
+
+4) clock rate 72000 : 클럭 속도를 72k로 설정 뒤에 있는 k는 1000단위라고 보면 됨
+
+1. 현재 -> Router(config-if)
+5) exit : serial 2/0에서 나가기
+
+2. 현재 -> Router(config)
+6) exit : 전역설정 모드에서 나가기
+
+7) copy r s(copy running-config startup-config) : 저장 명령어 (모든 라우터 문제의 끝)
+
+8) 엔터
+
+
+###라우터 주석(description)설정###
+
+문제1) FastEthernet 0/0의 Description을 설정하시오.
+Description : ICQA
+(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)
+⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기
+
+1) en (enable) : 사용자 모드에서 관리자 모드로 전환
+
+2) conf t ( configure terminal) : 관리자 모드에서 전역설정 모드로 전환
+
+3) interface fastethernet 0/0 :
+문제에 제시된 fastethernet 0/0 으로 이동
+
+4) description ICQA : 주석을 ICQA로 설정(대소문자 구분 필요)
+
+1. 현재 -> Router(config-if)
+5) exit : fastethernet 0/0 에서 나가기
+
+2. 현재 -> Router(config)
+6) exit : 전역설정 모드에서 나가기
+
+7) copy r s(copy running-config startup-config) : 저장 명령어 (모든 라우터 문제의 끝)
+
+8) 엔터
+
+
+### 라우터 Secondary IP Address 설정 ###
+
+문제 1) ROUTER1의 Serial 2/0을 사용가능하게 IP 주소를 192.168.0.101/24와 두번째 IP 192.168.0.102/24로 설정하고 활성화 하시오.
+(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)
+⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기
+
+1) en (enable) : 사용자 모드에서 관리자 모드로 전환
+
+2) conf t (configure terminal) :  관리자 모드에서 전역설정 모드로 전환
+
+3) interface serial 2/0 : 문제에 제시된 serial 2/0으로 이동
+
+4) ip add 192.168.0.101 255.255.255.0 :문제에 제시된 첫번째 IP 주소 설정
+
+5) ip add 192.168.0.102 255.255.255.0 secondary : 문제에 제시된 두번째 IP 주소 설정
+
+5) no shutdown : 활성화
+
+1. 현재 -> Router(config-if)
+7) exit : serial 2/0에서 나가기
+
+2. 현재 -> Router(config)
+8) exit : 전역설정 모드에서 나가기
+
+9) copy r s(copy running-config startup-config) : 저장 명령어 (모든 라우터 문제의 끝)
+
+10) 엔터
+
+
+###라우터 텔넷 패스워드 설정###
+
+문제1) ROUTER1 Telnet에 접근하는 Password를 icqa로 설정하고 로그인 하시오.
+(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)
+⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기
+(로그인을 하라는 말이 없어도 텔넷 패스워드 설정하는 문제는 무조건 로그인을 해야하는 문제입니다. 웬만하면 로그인과 활성화는 설정하신다고해서 오답처리가 되지 않으니 애매하다 싶으면 그냥 설정하시기 바랍니다.)
+
+1) en (enable) : 사용자 모드에서 관리자 모드로 전환
+
+2) conf t (configure terminal) :  관리자 모드에서 전역설정 모드로 전환
+
+3) line vty 0 4 : 텔넷 설정 명령어 ( 가상터미널을 0~4까지 총 5개 사용하겠다는 의미)
+
+4) password icqa : 텔넷 비밀번호를 icqa로 설정 (대소문자는 반드시 구분하기)
+
+5) login : 텔넷 로그인 명령어
+
+1. 현재 -> Router(config-if)
+7) exit : 텔넷(telnet)에서 나가기
+
+2. 현재 -> Router(config)
+8) exit : 전역설정 모드에서 나가기
+
+9) copy r s(copy running-config startup-config) : 저장 명령어 (모든 라우터 문제의 끝)
+
+10) 엔터
+
+###라우터 텔넷 세션 자동종료 설정 ###
+
+문제 1) 텔넷 연결 후 3분 50초 동안 입력이 없으면 세션이 자동 종료되도록 설정하시오.
+(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)
+⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기
+(로그인을 하라는 말이 없어도 텔넷 패스워드 설정하는 문제는 무조건 로그인을 해야하는 문제입니다. 웬만하면 로그인과 활성화는 설정하신다고해서 오답처리가 되지 않으니 애매하다 싶으면 그냥 설정하시기 바랍니다.)
+
+1) en (enable) : 사용자 모드에서 관리자 모드로 전환
+
+2) conf t (configure terminal) :  관리자 모드에서 전역설정 모드로 전환
+
+3) line vty 0 4 : 텔넷 설정 명령어 ( 가상터미널을 0~4까지 총 5개 사용하겠다는 의미) 
+
+4) exec-timeout 03 50 : 텔넷에서 입력이 없으면 세션 자동종료(03 50 =3분 50초)
+
+5) login : 텔넷 로그인 명령어
+
+6) exit : 텔넷(telnet)에서 나가기
+
+7) exit : 전역설정 모드에서 나가기
+
+8) copy r s(copy running-config startup-config) : 저장 명령어 (모든 라우터 문제의 끝)
+
+9) 엔터
+
+###라우터 콘솔 패스워드 설정###
+
+문제 1 ) ROUTER1 console 0의 패스워드를 ICQA로 설정하고 로그인하시오. 
+(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)
+⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기
+(로그인을 하라는 말이 없어도 텔넷 패스워드 설정하는 문제는 무조건 로그인을 해야하는 문제입니다. 웬만하면 로그인과 활성화는 설정하신다고해서 오답처리가 되지 않으니 애매하다 싶으면 그냥 설정하시기 바랍니다.)
+
+1) en (enable) : 사용자 모드에서 관리자 모드로 전환
+
+2) conf t (configure terminal) :  관리자 모드에서 전역설정 모드로 전환
+
+3) line console 0 :문제에 제시된 console 0으로 이동
+(console은 interface 명령어가 아니라 line 명령어!)
+
+4) password ICQA : 콘솔 비밀번호를 ICQA로 설정(대소문자는 반드시 주의하기.)
+
+5) login : 콘솔 로그인 명령어
+
+6) exit : console 0 에서 나가기
+
+7) exit : 전역설정 모드에서 나가기
+
+8) copy r s(copy running-config startup-config) : 저장 명령어 (모든 라우터 문제의 끝)
+
+9) 엔터
+
+###라우터 활성화 설정###
+
+문제1) ROUTER1 Serial 2/0을 활성화 시키시오.
+(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)
+⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기
+(로그인을 하라는 말이 없어도 텔넷 패스워드 설정하는 문제는 무조건 로그인을 해야하는 문제입니다. 웬만하면 로그인과 활성화는 설정하신다고해서 오답처리가 되지 않으니 애매하다 싶으면 그냥 설정하시기 바랍니다.)
+
+1) en (enable) : 사용자 모드에서 관리자 모드로 전환
+
+2) conf t (configure terminal) :  관리자 모드에서 전역설정 모드로 전환
+
+3) interface serial 2/0 : 문제에 제시된 serial 2/0으로 이동
+
+4) no shoutdown : 활성화 명령어
+
+5) exit : serial 2/0에서 나가기
+
+6) exit : 전역설정 모드에서 나가기
+
+7) copy r s(copy running-config startup-config) : 저장 명령어 (모든 라우터 문제의 끝)
+
+8) 엔터
+
+
+###라우터 호스트네임 설정###
+
+문제1) Hostname을 network2로 변경하고 console 0의 password를 route5로 변경 후 로그인하시오.
+(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)
+⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기
+(로그인을 하라는 말이 없어도 텔넷 패스워드 설정하는 문제는 무조건 로그인을 해야하는 문제입니다. 웬만하면 로그인과 활성화는 설정하신다고해서 오답처리가 되지 않으니 애매하다 싶으면 그냥 설정하시기 바랍니다.)
+
+1) en (enable) : 사용자 모드에서 관리자 모드로 전환
+
+2) conf t (configure terminal) :  관리자 모드에서 전역설정 모드로 전환
+
+3) hostname network2 : 호스트네임을 network2로 설정 (대소문자 구분)
+
+4) line console 0 : console 0으로 이동 (console은 interface 명령어가 아니라 line 명령어)
+
+5) password route5 : 콘솔 비밀번호를 route5로 설정(대소문자 반드시 구분하기)
+
+6) login : 로그인 명령어
+
+7) exit : console 0 에서 나가기
+
+8) exit : 전역설정에서 나가기
+
+7) copy r s(copy running-config startup-config) : 저장 명령어 (모든 라우터 문제의 끝)
+
+8) 엔터
+
+
+
+###라운터 확인 문제 유형 분석###
+
+문제1) 인터페이스 정보를 확인하고 저장하시오.
+(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)
+⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기
+(로그인을 하라는 말이 없어도 텔넷 패스워드 설정하는 문제는 무조건 로그인을 해야하는 문제입니다. 웬만하면 로그인과 활성화는 설정하신다고해서 오답처리가 되지 않으니 애매하다 싶으면 그냥 설정하시기 바랍니다.)
+
+1) en (enable) : 사용자 모드에서 관리자 모드로 전환
+
+2) show interface : 인터페이스 정보 확인
+
+3) copy r s(copy running-config startup-config) : 저장 명령어 (모든 라우터 문제의 끝)
+
+4) 엔터
+
+
+문제2) 접속한 사용자 정보를 확인하고 저장하시오.
+
+1) en (enable) : 사용자 모드에서 관리자 모드로 전환
+
+2) show user : 사용자 정보 확인
+
+3) copy r s(copy running-config startup-config) : 저장 명령어 (모든 라우터 문제의 끝)
+
+4) 엔터
+
+
+문제3) 라우팅 테이블 정보를 확인하고 저장하시오
+
+1) en (enable) : 사용자 모드에서 관리자 모드로 전환
+
+2) show ip route : 라우팅 테이블 정보 확인
+
+3) copy r s(copy running-config startup-config) : 저장 명령어 (모든 라우터 문제의 끝)
+
+4) 엔터
+
+
+문제4) 플래쉬 내용을 확인하고 저장하시오.
+
+1) en (enable) : 사용자 모드에서 관리자 모드로 전환
+
+2) show flash : 플래쉬 정보 확인
+
+3) copy r s(copy running-config startup-config) : 저장 명령어 (모든 라우터 문제의 끝)
+
+4) 엔터
+
+
+문제5) 프로세스 정보를 확인하고 저장하시오.
+
+1) en (enable) : 사용자 모드에서 관리자 모드로 전환
+
+2) show process : 프로세스 정보 확인
+
+3) copy r s(copy running-config startup-config) : 저장 명령어 (모든 라우터 문제의 끝)
+
+4) 엔터
+
+###윈도우 서버 TCP/IP 설정###
+
+문제 1) 네트워크 환경에 <제시문제>와 같이 ip주소와 서브넷마스크를 추가하시오.
+
+- IP Address : 10101100.00010000.10010110.01110011
+- Subnet Mask : 22bit
+
+<추가 설정사항>
+- Default Gateway : 192.169.100.254
+- DNS Servers : 200.100.100.200
+- 추가 Gateway : 192.168.100.253
+- 보조 DNS Servers : 201.100.100.201
+
+===
+
+네트워크 속성 들어가서 
+5번째 항목 Internet Protocol Version 4 (TCP/IP v4) 클릭 후 설정 진행하기
+
+- IP Address : 10101100.00010000.10010110.01110011
+(8비트씩 4개로 분류하고 각자리수가 뒤에서부터 순서대로 2 4 6 8 16 32 64 128임)
+=> 172.16.150.115
+
+22비트 = 8비트씩 끊어진 2진수를 비트수 만큼 1로 
+11111111.11111111.11111100.00000000
+22bit 서브넷 마스크 주소는 255.255.252.0임.
+
+
+
+###윈도우 서버 DNS 설정###
+
+문제1 )관리도구에 <제시문제>와 같이 DNS 서버를 설정하시오. @IN SOA ns.icqa.or.kr admin.icqa.or.kr(
+10 ; Serial
+15분 ; Resfresh
+10분 ; Retry
+1일 ; Expire
+1시간 ); Minimum
+
+
+www IN A 192.168.100.20
+ftp IN CNAME www
+
+===
+
+DNS들어가서
+
+정방향 조회영역 > 마우스 오른쪽 > 새 영역 클릭
+
+영역이름 : icqa.or.kr 로 지정하기 (이외는 전부 다음 버튼)
+
+icqa.or.kr의 설정들어가서 SOA(권한 시작) 메뉴에서 
+문제에 맞게 설정해준다.
+주서버 : ns.icqa.or.kr
+책임자 : admin.icqa.or.kr

@@ -95,6 +95,7 @@
   }
   // 경로 전환 전 각 페이지의 타이머/리스너/레이아웃 관찰자를 해제합니다.
   function route() {
+    emulatorPage.unmount();
     window.KeywordLayout?.unmount();
     window.DailyStudy?.unmount();
     window.KeywordGame?.unmount();
@@ -134,8 +135,10 @@
       else a.removeAttribute("aria-current");
     });
     ({
-      lab: () => practicalLabPage.render(id),
-      practical: () => practicalPage.render(id),
+      lab: () =>
+        id === "cable" ? practicalLabPage.render(id) : emulatorPage.render(id || "launcher"),
+      practical: () =>
+        id === "cable" ? practicalLabPage.render("cable") : emulatorPage.render(id || "launcher"),
       practicalnotes: () => practicalNotesPage.render(id),
       sources: () =>
         window.PaperSourcesPage.mount({ main, exam: examWorkspace.resolve(location.search) }),
@@ -298,7 +301,8 @@
       target.setAttribute("aria-pressed", String(onlyUnlearned));
       keywordResults();
     }
-    if (currentView === "lab" && practicalLabPage.handleClick(target)) return;
+    if (["lab", "practical"].includes(currentView) && emulatorPage.handleClick(target)) return;
+    if (["lab", "practical"].includes(currentView) && practicalLabPage.handleClick(target)) return;
     if (currentView === "practical" && practicalPage.handleClick(target)) return;
     if (notebookPage.handle(target)) return;
     quizPage.handleClick(target);
@@ -360,7 +364,11 @@
       renderPlan();
     }
   });
+  document.addEventListener("contextmenu", (event) => {
+    if (["lab", "practical"].includes(currentView)) emulatorPage.handleContextMenu(event);
+  });
   document.addEventListener("input", (event) => {
+    if (["lab", "practical"].includes(currentView) && emulatorPage.handleInput(event)) return;
     if (currentView === "practicalnotes") practicalNotesPage.handleInput(event);
     quizPage.handleInput(event);
     if (event.target.id === "search") {
@@ -369,16 +377,18 @@
     }
   });
   document.addEventListener("change", (event) => {
+    if (["lab", "practical"].includes(currentView) && emulatorPage.handleChange(event)) return;
     if (currentView === "lab" && practicalLabPage.handleChange(event)) return;
     quizPage.handleChange(event);
   });
   for (const type of ["dragstart", "dragover", "dragleave", "drop", "dragend"]) {
     document.addEventListener(type, (event) => {
-      if (currentView === "lab") practicalLabPage.handleDrag(event);
+      if (["lab", "practical"].includes(currentView)) practicalLabPage.handleDrag(event);
     });
   }
   document.addEventListener("submit", (event) => {
-    if (currentView === "lab" && practicalLabPage.handleSubmit(event)) return;
+    if (["lab", "practical"].includes(currentView) && emulatorPage.handleSubmit(event)) return;
+    if (["lab", "practical"].includes(currentView) && practicalLabPage.handleSubmit(event)) return;
     if (currentView === "practical" && practicalPage.handleSubmit(event)) return;
     if (quizPage.handleSubmit(event)) return;
     settings.handleSubmit(event);
@@ -411,7 +421,13 @@
   window.StudyApp = {
     requestRefresh(action) {
       persist();
-      if (window.KeywordGame?.isPlaying())
+      if (emulatorPage.hasWork())
+        confirmAction(
+          "실습을 마치고 업데이트할까요?",
+          "필기 학습 기록은 유지됩니다. 현재 가상 라우터·Windows·DNS 설정과 모의고사는 메모리에만 있어 업데이트하면 초기화됩니다.",
+          action,
+        );
+      else if (window.KeywordGame?.isPlaying())
         confirmAction(
           "지금 업데이트할까요?",
           "학습 답안과 기존 기록은 유지됩니다. 진행 중인 산성비 라운드는 종료되며 이번 라운드의 미적립 GP는 저장되지 않습니다.",
@@ -550,6 +566,13 @@
     esc,
     persist,
     toast,
+  });
+  const emulatorPage = window.EmulatorPage.create({
+    main,
+    esc,
+    engine: window.PracticalLab,
+    data: window.EmulatorTasks,
+    enabled: selectedExam.id === "network",
   });
   const practicalPage = window.PracticalPage.create({
     data: window.PracticalStudy,

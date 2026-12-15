@@ -62,24 +62,15 @@
       const state = getState();
       const practical = !D.certificationId && window.PracticalStudy && getStage() === "practical";
       const summary = R.summary(state.adaptive, items);
-      const practice = practical ? window.PracticalStudy.clean(state.practicalStudy) : null;
-      const taskList = practical ? window.PracticalStudy.tasks : [];
-      const nextTask = practical
-        ? ["ipv4", "router-ip", "cable", ...taskList.map((task) => task.id)].find(
-            (id) => !practice.completed.includes(id),
-          ) || "ipv4"
-        : null;
-      const resumeTask = practice?.resume;
-      const activeTask = resumeTask?.taskId || nextTask;
       const nextTitle = practical
-        ? taskList.find((task) => task.id === activeTask).title
+        ? "Windows · 라우터 실기 프로그램"
         : state.session
           ? "풀던 문제 이어서"
           : P
             ? "최신 기출 풀기"
             : "기초 문제 풀기";
       const nextLink = practical
-        ? `#practical/${activeTask}`
+        ? "#practical"
         : state.session
           ? "#quiz"
           : P
@@ -87,9 +78,7 @@
             : "#quiz";
       const latest = P ? A.get(P.id) : null;
       const progress = practical
-        ? resumeTask
-          ? `${resumeTask.index + 1}단계부터 이어서 · 입력은 다시 확인해요`
-          : `자가체크 ${practice.completed.length} / ${taskList.length}개 완료`
+        ? "Windows 설정 · 라우터 15유형 · 모의고사"
         : state.session
           ? `${state.session.index + 1} / ${state.session.ids.length}문항 진행 중`
           : latest
@@ -97,8 +86,10 @@
             : `오늘 복습 ${summary.due}개 · 오답 ${W.count(state)}개`;
       const rows = practical
         ? [
-            ["practical", "terminal", "단계별 실기 연습", `${taskList.length}개 예제`],
-            ["lab", "terminal", "실습 실험실", "직접 조작"],
+            ["lab/windows", "book", "Windows 실습용", "네트워크·DNS"],
+            ["lab/router", "terminal", "라우터 실습용", "15개 문제 유형"],
+            ["lab/mock", "check", "라우터 모의고사", "3문제·20분"],
+            ["lab/cable", "terminal", "UTP 케이블 제작", "드래그·결선"],
             ["practicalnotes", "book", "실기 풀이 사전", "조건·설정 찾기"],
           ]
         : [
@@ -113,7 +104,7 @@
       main.innerHTML = `<div class="simple-study-home"><div class="page-heading"><div><h1>학습 홈</h1><p>${esc(D.examName || "네트워크관리사 2급")} · ${practical ? "실기" : "필기"}</p></div></div>
         <section class="panel simple-resume"><div><span class="simple-kicker">다음 학습</span><h2>${esc(nextTitle)}</h2><p>${progress}</p></div><a class="button primary" href="${nextLink}">학습하기 →</a></section>
         <h2 class="simple-list-heading">공부하기</h2><section class="panel simple-study-list" aria-label="학습 기능">${rows.map(([path, icon, title, status]) => `<a class="simple-study-row" href="#${path}"><span class="home-tile-icon">${homeIcon(icon)}</span><strong>${title}</strong><span class="simple-row-status">${status}</span><span aria-hidden="true">›</span></a>`).join("")}</section>
-        <div class="simple-home-tools">${practical ? '<a href="#practical">응시일·학습 계획</a>' : '<a href="#materials">시험 자료</a><a href="#plan">학습 계획</a>'}<a href="#help">사용법</a><button class="link-button" data-settings>학습 설정</button></div>
+        <div class="simple-home-tools">${practical ? '<a href="#practical">실기 프로그램 선택</a>' : '<a href="#materials">시험 자료</a><a href="#plan">학습 계획</a>'}<a href="#help">사용법</a><button class="link-button" data-settings>학습 설정</button></div>
         ${practical ? '<p class="simple-home-note">완료 표시는 자가체크입니다. 실제 장비와 공식 도구로도 연습하세요.</p>' : ""}</div>`;
     }
     // 학습 계획: 시험일까지 남은 날짜와 체크 상태를 화면에 투영합니다.

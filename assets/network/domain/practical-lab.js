@@ -80,6 +80,8 @@
         ["show", "users"],
         ["show", "running-config"],
         ["show", "startup-config"],
+        ["show", "flash"],
+        ["show", "processes"],
         ["copy", "running-config", "startup-config"],
         ["write", "memory"],
         ["reload"],
@@ -88,6 +90,7 @@
       return [
         ["interface", "<interface>"],
         ["line", "vty", "<start>", "<end>"],
+        ["line", "console", "<number>"],
         ["hostname", "<name>"],
         ["ip", "dhcp", "pool", "<name>"],
         ["no", "ip", "dhcp", "pool", "<name>"],
@@ -97,7 +100,14 @@
         ["exit"],
       ];
     if (mode === "line")
-      return [["password", "<value>"], ["login"], ["no", "login"], ["end"], ["exit"]];
+      return [
+        ["password", "<value>"],
+        ["exec-timeout", "<minutes>", "<seconds>"],
+        ["login"],
+        ["no", "login"],
+        ["end"],
+        ["exit"],
+      ];
     if (mode === "dhcp")
       return [
         ["network", "<network>", "<mask>"],
@@ -113,6 +123,8 @@
       ["shutdown"],
       ["no", "shutdown"],
       ["description", "<text...>"],
+      ["bandwidth", "<kbps>"],
+      ["clock", "rate", "<bps>"],
       ["no", "description"],
       ["end"],
       ["exit"],
@@ -197,7 +209,10 @@
       result.state.selected = state.selected;
       return result;
     }
-    const parsed = parseCommand(raw, state.mode);
+    const parsed = parseCommand(
+      raw.replace(/^(int(?:erface)?) (fastethernet|fa|f|serial|s) (\d+\/\d+)$/i, "$1 $2$3"),
+      state.mode,
+    );
     if (parsed.errorKind) {
       if (parsed.errorKind === "incomplete") return done("% Incomplete command.", "incomplete");
       if (parsed.errorKind === "ambiguous")
@@ -259,7 +274,7 @@
       Object.entries(value.interfaces)
         .map(
           ([name, value]) =>
-            `interface ${name}\n ${value.description ? `description ${value.description}\n ` : ""}${value.ip ? `ip address ${value.ip} ${value.mask}` : "no ip address"}\n ${value.enabled ? "no shutdown" : "shutdown"}${(value.secondary || []).map((item) => `\n ip address ${item.ip} ${item.mask} secondary`).join("")}`,
+            `interface ${name}\n ${value.description ? `description ${value.description}\n ` : ""}${value.ip ? `ip address ${value.ip} ${value.mask}` : "no ip address"}\n ${value.enabled ? "no shutdown" : "shutdown"}${value.bandwidth ? `\n bandwidth ${value.bandwidth}` : ""}${value.clockRate ? `\n clock rate ${value.clockRate}` : ""}${(value.secondary || []).map((item) => `\n ip address ${item.ip} ${item.mask} secondary`).join("")}`,
         )
         .join("\n") +
       "\n" +
@@ -269,7 +284,7 @@
       Object.entries(value.lines || {})
         .map(
           ([range, line]) =>
-            `\nline vty ${range}\n${line.password ? " password [학습 입력값 숨김]" : " no password"}\n ${line.login ? "login" : "no login"}`,
+            `\nline ${range.startsWith("console") ? range : "vty " + range}\n${line.password ? " password [학습 입력값 숨김]" : " no password"}\n ${line.login ? "login" : "no login"}${line.timeout ? `\n exec-timeout ${line.timeout.join(" ")}` : ""}`,
         )
         .join("") +
       Object.entries(value.dhcpPools || {})
@@ -278,6 +293,14 @@
             `\nip dhcp pool ${name}${pool.network ? `\n network ${pool.network} ${pool.mask}` : ""}${pool.router ? `\n default-router ${pool.router}` : ""}${pool.dns ? `\n dns-server ${pool.dns}` : ""}`,
         )
         .join("");
+    if (lower === "show flash")
+      return done(
+        "Directory of flash:/\n  1  -rw-  33554432  ios-training.bin\n[학습용 가상 파일 목록]",
+      );
+    if (lower === "show processes")
+      return done(
+        "CPU utilization for five seconds: 0%\n PID Runtime(ms) Invoked Process\n   1           0       1 Training model\n[학습용 예시 출력]",
+      );
     if (lower === "show users")
       return done(
         "Line       User       Host(s)       Idle       Location\n* 0 con 0             idle          00:00:00\n[학습 모형: 현재 콘솔만 표시하며 실제 원격 접속은 없습니다.]",
@@ -285,7 +308,16 @@
     if (lower === "show running-config") return done(configText(state.running));
     if (lower === "show startup-config")
       return done(state.startup ? configText(state.startup) : "startup-config is not present");
-    if (lower === "show ip interface brief" || lower === "show interfaces")
+    if (lower === "show interfaces")
+      return done(
+        Object.entries(state.running.interfaces)
+          .map(
+            ([name, port]) =>
+              `${name} is ${port.enabled ? "enabled (physical link not simulated)" : "administratively down"}\n  ${port.description ? "Description: " + port.description + "\n  " : ""}Internet address is ${port.ip ? port.ip + " " + port.mask : "unassigned"}${port.bandwidth ? "\n  BW " + port.bandwidth + " Kbit/sec" : ""}${port.clockRate ? "\n  Configured clock rate " + port.clockRate + " bit/sec (DCE link not simulated)" : ""}`,
+          )
+          .join("\n\n"),
+      );
+    if (lower === "show ip interface brief")
       return done(
         "Interface              IP-Address        Status (학습 모형)\n" +
           Object.entries(state.running.interfaces)
@@ -340,6 +372,13 @@
         return done();
       }
     }
+    if (/^line console 0$/i.test(command)) {
+      state.running.lines ||= {};
+      state.selectedLine = "console 0";
+      state.running.lines[state.selectedLine] ||= { password: "", login: false };
+      state.mode = "line";
+      return done();
+    }
     const line = command.match(/^line vty (\d+) (\d+)$/i);
     if (line) {
       const first = Number(line[1]),
@@ -354,6 +393,13 @@
     }
     if (state.mode === "line" && state.selectedLine) {
       const value = state.running.lines[state.selectedLine];
+      const timeout = command.match(/^exec-timeout (\d+) (\d+)$/i);
+      if (timeout) {
+        if (+timeout[1] > 35791 || +timeout[2] > 59)
+          return done("% Invalid timeout.", "invalid-value");
+        value.timeout = [+timeout[1], +timeout[2]];
+        return done();
+      }
       if (lower.startsWith("password ")) {
         value.password = command.slice(9);
         return done();
@@ -442,6 +488,15 @@
         value.enabled = lower !== "shutdown";
         return done();
       }
+      const speed = command.match(/^(bandwidth|clock rate) (\d+)$/i);
+      if (speed) {
+        if (+speed[2] <= 0 || +speed[2] > 1000000000)
+          return done("% Invalid rate.", "invalid-value");
+        if (speed[1].toLowerCase() === "clock rate" && state.selected !== "Serial2/0")
+          return done("% Clock rate applies to Serial in this model.", "invalid-value");
+        value[speed[1].toLowerCase() === "bandwidth" ? "bandwidth" : "clockRate"] = +speed[2];
+        return done();
+      }
       if (lower === "no description") {
         delete value.description;
         return done();
@@ -466,11 +521,13 @@
             port.mask,
             Boolean(port.enabled),
             port.description || "",
+            port.bandwidth || 0,
+            port.clockRate || 0,
             (port.secondary || []).map((item) => item.ip + " " + item.mask).sort(),
           ]),
         lines: Object.entries(value.lines || {})
           .sort(([a], [b]) => a.localeCompare(b))
-          .map(([range, line]) => [range, line.password, line.login]),
+          .map(([range, line]) => [range, line.password, line.login, line.timeout || null]),
         dhcpPools: Object.entries(value.dhcpPools || {})
           .sort(([a], [b]) => a.localeCompare(b))
           .map(([name, pool]) => [name, pool.network, pool.mask, pool.router, pool.dns]),

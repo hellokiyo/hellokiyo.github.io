@@ -43,22 +43,23 @@
           '<section class="panel"><h1>네트워크관리사 2급 전용 실험실</h1><a href="#exams">시험 선택 →</a></section>';
         return;
       }
-      main.innerHTML = `<div class="page-heading"><div><h1>가상 실기 실험실</h1><p>설정하고 → 확인하고 → 저장하고 → 실습 테스트</p></div><a class="button secondary" href="#practical">따라하기·로드맵</a></div><p class="inline-note">자체 제작한 브라우저 시뮬레이터입니다. 실제 Windows VM·공식 시험 프로그램이 아니며, PC 설정은 바뀌지 않습니다. 가상 장비 상태는 새로고침하면 초기화됩니다.</p><div class="lab-shell"><section class="panel lab-desktop"><header class="lab-toolbar"><strong>실습 장비 · 실행 중</strong><button type="button" class="text-button" id="lab-reset">${resetPending ? "설정을 모두 지울게요" : "가상 장비 초기화"}</button>${resetPending ? '<button type="button" class="button secondary" id="lab-reset-cancel">취소</button>' : ""}</header>${resetPending ? '<p class="lab-reset-notice" role="alert">지금 입력한 IP·라우터 명령·결선이 지워집니다. 학습 기록은 유지돼요. 계속하려면 다시 눌러주세요.</p>' : ""}<nav class="lab-apps" aria-label="실험실 앱">${[
+      main.innerHTML = `<div class="page-heading"><div><h1>${tab === "cable" ? "UTP 케이블 제작" : "가상 실기 실험실"}</h1><p>설정하고 → 확인하고 → 저장하고 → 실습 테스트</p></div><a class="button secondary" href="#practical">따라하기·로드맵</a></div><p class="inline-note">자체 제작한 브라우저 시뮬레이터입니다. 실제 Windows VM·공식 시험 프로그램이 아니며, PC 설정은 바뀌지 않습니다. 가상 장비 상태는 새로고침하면 초기화됩니다.</p><div class="lab-shell"><section class="panel lab-desktop"><header class="lab-toolbar"><strong>실습 장비 · 실행 중</strong><button type="button" class="text-button" id="lab-reset">${resetPending ? "설정을 모두 지울게요" : "가상 장비 초기화"}</button>${resetPending ? '<button type="button" class="button secondary" id="lab-reset-cancel">취소</button>' : ""}</header>${resetPending ? '<p class="lab-reset-notice" role="alert">지금 입력한 IP·라우터 명령·결선이 지워집니다. 학습 기록은 유지돼요. 계속하려면 다시 눌러주세요.</p>' : ""}<nav class="lab-apps" aria-label="실험실 앱">${[
         ["windows", "Windows 설정"],
         ["router", "라우터 콘솔"],
         ["cable", "케이블 작업대"],
       ]
-        .map(
-          ([id, label]) =>
-            `<button type="button" class="${tab === id ? "active" : ""}" data-lab-tab="${id}" aria-pressed="${tab === id}">${label}</button>`,
+        .map(([id, label]) =>
+          id === "cable"
+            ? `<button type="button" class="active" data-lab-tab="cable">${label}</button>`
+            : `<a class="button secondary" href="#lab/${id}">${label}</a>`,
         )
         .join(
           "",
-        )}</nav><div class="lab-surface">${tab === "windows" ? windowsPanel() : tab === "router" ? routerPanel() : cablePanel()}<p id="lab-status" role="status">${esc(message)}</p></div></section><aside class="panel lab-mission"><span class="label-tag">자체 예제 · 공식 점수 아님</span><h2>오늘의 실습 과제</h2><details open><summary>설정할 값 보기</summary><p>Windows: IP .10 / 마스크 255.255.255.0 / 게이트웨이 .1 / DNS .2<br>모두 192.168.10.x 대역입니다.</p><p>라우터: FastEthernet0/0에 192.168.10.1/24, 포트 켜기. 목적지192.168.20.0/24의 다음 홉192.168.10.2. 확인 후 가상 startup에 저장.</p><p>케이블: ${cableKind === "straight" ? "직결 · 양끝 같은 표준" : "교차 · 양끝 A/B 표준"}. 실물 연습은 별도로 합니다.</p></details><button type="button" id="lab-test" class="button primary full">실습 테스트 →</button><div class="lab-results" role="status">${results ? `${resultsStale ? '<p class="lab-stale">설정이 변경됐습니다. 다시 테스트하세요. 아래는 이전 결과입니다.</p>' : ""}<h3>${results.filter((result) => result.ok).length} / ${results.length} 조건 확인</h3>${results.map((result) => `<article class="lab-result-row ${result.ok ? "lab-pass" : "lab-miss"}"><strong>${result.ok ? "✓" : "○"} ${esc(result.label)}</strong><p>${esc(result.detail)}</p>${!result.ok ? `<button type="button" class="text-button" data-lab-tab="${result.target}">해당 설정으로 이동 →</button>` : ""}</article>`).join("")}` : "설정을 바꾼 뒤 테스트 버튼을 눌러 확인하세요."}</div><p class="fine-print">검사는 지정한 예제 값과 가상 저장 여부만 봅니다. 실제 장비 통신·공식 채점·합격 점수를 의미하지 않습니다.</p></aside></div>`;
+        )}</nav><div class="lab-surface">${tab === "windows" ? windowsPanel() : tab === "router" ? routerPanel() : cablePanel()}<p id="lab-status" role="status">${esc(message)}</p></div></section><aside class="panel lab-mission"><span class="label-tag">자체 예제 · 공식 점수 아님</span><h2>오늘의 실습 과제</h2><details open><summary>설정할 값 보기</summary>${tab !== "cable" ? `<p>Windows: IP .10 / 마스크 255.255.255.0 / 게이트웨이 .1 / DNS .2<br>모두 192.168.10.x 대역입니다.</p><p>라우터: FastEthernet0/0에 192.168.10.1/24, 포트 켜기. 목적지192.168.20.0/24의 다음 홉192.168.10.2. 확인 후 가상 startup에 저장.</p>` : ""}<p>케이블: ${cableKind === "straight" ? "직결 · 양끝 같은 표준" : "교차 · 양끝 A/B 표준"}. 실물 연습은 별도로 합니다.</p></details><button type="button" id="lab-test" class="button primary full">실습 테스트 →</button><div class="lab-results" role="status">${results ? `${resultsStale ? '<p class="lab-stale">설정이 변경됐습니다. 다시 테스트하세요. 아래는 이전 결과입니다.</p>' : ""}<h3>${results.filter((result) => result.ok).length} / ${results.length} 조건 확인</h3>${results.map((result) => `<article class="lab-result-row ${result.ok ? "lab-pass" : "lab-miss"}"><strong>${result.ok ? "✓" : "○"} ${esc(result.label)}</strong><p>${esc(result.detail)}</p>${!result.ok ? `<button type="button" class="text-button" data-lab-tab="${result.target}">해당 설정으로 이동 →</button>` : ""}</article>`).join("")}` : "설정을 바꾼 뒤 테스트 버튼을 눌러 확인하세요."}</div><p class="fine-print">검사는 지정한 예제 값과 가상 저장 여부만 봅니다. 실제 장비 통신·공식 채점·합격 점수를 의미하지 않습니다.</p></aside></div>`;
     }
     function handleClick(target) {
       if (!enabled) return false;
-      if (windowsUI.handleClick(target)) {
+      if (windowsUI.handleClick(target, main)) {
         render();
         return true;
       }
@@ -98,7 +99,9 @@
         return true;
       }
       if (target.id === "lab-test") {
-        results = engine.inspect(router, windows, cables, cableKind);
+        results = engine
+          .inspect(router, windows, cables, cableKind)
+          .filter((result) => tab !== "cable" || result.target === "cable");
         resultsStale = false;
         render();
         return true;

@@ -58,7 +58,7 @@
       const guide = document.querySelector(".sidebar-bottom a");
       if (guide) guide.hidden = practical || view === "exams";
       mobile.innerHTML = practical
-        ? '<a href="#dashboard" data-view="dashboard"><span class="mobile-tab-icon" aria-hidden="true">⌂</span><span>실기 홈</span></a><a href="#practical" data-view="practical"><span class="mobile-tab-icon" aria-hidden="true">☷</span><span>따라하기·계획</span></a><a href="#lab" data-view="lab"><span class="mobile-tab-icon" aria-hidden="true">⌨</span><span>실습 실험실</span></a><a href="#practicalnotes" data-view="practicalnotes"><span class="mobile-tab-icon" aria-hidden="true">▤</span><span>풀이 사전</span></a>'
+        ? '<a href="#dashboard" data-view="dashboard"><span class="mobile-tab-icon" aria-hidden="true">⌂</span><span>실기 홈</span></a><a href="#practical" data-view="practical"><span class="mobile-tab-icon" aria-hidden="true">☷</span><span>프로그램 선택</span></a><a href="#lab" data-view="lab"><span class="mobile-tab-icon" aria-hidden="true">⌨</span><span>실기 연습실</span></a><a href="#practicalnotes" data-view="practicalnotes"><span class="mobile-tab-icon" aria-hidden="true">▤</span><span>풀이 사전</span></a>'
         : writtenMobile;
       if (visible)
         document.querySelector(".breadcrumb").lastChild.textContent = practical
