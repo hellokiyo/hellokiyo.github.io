@@ -22,6 +22,7 @@
   });
   const initialProperties = () => ({
     paused: false,
+    aging: { enabled: false, noRefresh: "7", refresh: "7" },
     dynamic: "none",
     servers: ["ICQAServer."],
     wins: false,
@@ -33,6 +34,10 @@
   const fqdn = (value) =>
     /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9-]{2,63}\.?$/i.test(value);
   function create({ esc, engine }) {
+    let subdialog = null,
+      mainHelp = false,
+      minimized = false,
+      maximized = false;
     let zone = "",
       records = [],
       dialog = "",
@@ -56,7 +61,7 @@
     const button = (action, label, disabled = false) =>
       `<button type="button" data-dns-action="${action}" ${disabled ? "disabled" : ""}>${label}</button>`;
     const title = (text, action = "cancel") =>
-      `<header class="emu-title"><span>${esc(text)}</span><button type="button" data-dns-action="${action}" aria-label="${esc(text)} 닫기">×</button></header>`;
+      `<header class="emu-title"><span>${esc(text)}</span><div class="dns-window-controls">${action === "close" ? `<button type="button" data-dns-action="minimize" aria-label="DNS 관리자 ${minimized ? "복원" : "최소화"}">${minimized ? "▣" : "―"}</button><button type="button" data-dns-action="maximize" aria-label="DNS 관리자 ${maximized ? "이전 크기로" : "최대화"}">${maximized ? "❐" : "□"}</button>` : ""}<button type="button" data-dns-action="${action}" aria-label="${esc(text)} 닫기">×</button></div></header>`;
     const input = (id, label, value = "", type = "text", readonly = false) =>
       `<label class="emu-field">${label}<input id="dns-${id}" type="${type}" value="${esc(value)}" maxlength="253" ${readonly ? "readonly" : ""} ${type === "number" ? 'min="0" max="2147483647"' : ""}></label>`;
     const check = (id, label, value) =>
@@ -64,6 +69,7 @@
     function startWizard() {
       wizard = { name: "", type: "primary", file: "", dynamic: "none" };
       wizardStep = 0;
+      subdialog = null;
       dialog = "zone";
     }
     const steps = [
@@ -119,9 +125,9 @@
     }
     function propertyBody() {
       if (propertyTab === "general")
-        return `<div class="dns-general-row"><span>상태:　${draftProperties.paused ? "일시 중지" : "실행 중"}</span>${button("pause", draftProperties.paused ? "다시 시작(U)" : "일시 중지(U)")}</div><p>종류:　주</p><p class="fine-print">복제:　Active Directory 통합 영역이 아님</p><hr>${input("zone-file-display", "영역 파일 이름(Z)", zone + ".dns", "text", true)}<label class="emu-field">동적 업데이트(N)<select id="dns-dynamic-setting"><option value="none" ${draftProperties.dynamic === "none" ? "selected" : ""}>없음</option><option value="nonsecure" ${draftProperties.dynamic === "nonsecure" ? "selected" : ""}>보안되지 않은 및 보안</option></select></label><p>보안되지 않은 동적 업데이트를 허용하면 신뢰할 수 없는 원본으로부터 업데이트를 받아들일 수 있습니다. 이 화면은 동작을 보내지 않는 연습입니다.</p>`;
+        return `<div class="dns-general-row"><span>상태:　${draftProperties.paused ? "일시 중지" : "실행 중"}</span>${button("pause", draftProperties.paused ? "다시 시작(U)" : "일시 중지(U)")}</div><div class="dns-general-row"><span>종류:　주</span>${button("change-type", "변경(C)…", true)}</div><div class="dns-general-row"><span>복제:　Active Directory 통합 영역이 아님</span>${button("change-replication", "변경(H)…", true)}</div><hr>${input("zone-file-display", "영역 파일 이름(Z)", zone + ".dns", "text", true)}<label class="emu-field">동적 업데이트(N)<select id="dns-dynamic-setting"><option value="none" ${draftProperties.dynamic === "none" ? "selected" : ""}>없음</option><option value="nonsecure" ${draftProperties.dynamic === "nonsecure" ? "selected" : ""}>보안되지 않은 및 보안</option></select></label><p>보안되지 않은 동적 업데이트를 허용하면 신뢰할 수 없는 원본으로부터 업데이트를 받아들일 수 있습니다. 이 화면은 동작을 보내지 않는 연습입니다.</p><div class="dns-general-row"><span>에이징/청소 속성을 설정하려면 [에이징]을 클릭하십시오.</span>${button("aging", "에이징(G)…")}</div>`;
       if (propertyTab === "soa")
-        return `${input("serial", "일련번호(S)", draftSoa.serial, "number")}${input("primary", "주 서버(P)", draftSoa.primary)}${input("admin", "책임자(R)", draftSoa.admin)}${[
+        return `<div class="dns-edit-row">${input("serial", "일련번호(S)", draftSoa.serial, "number")}${button("increment", "증가(N)")}</div><div class="dns-edit-row">${input("primary", "주 서버(P)", draftSoa.primary)}${button("lookup-primary", "찾아보기(B)…")}</div><div class="dns-edit-row">${input("admin", "책임자(R)", draftSoa.admin)}${button("lookup-admin", "찾아보기(O)…")}</div>${[
           ["refresh", "새로 고침 간격(E)"],
           ["retry", "다시 시도 간격(V)"],
           ["expire", "다음 날짜 이후에 만료(X)"],
@@ -188,10 +194,26 @@
               )
               .join("")}</div>`
           : "";
-      return `<section class="emu-modal dns-${dialog}" aria-label="${esc(heading)}">${title(heading)}${tabs}<form id="emu-dns-form"><div class="emu-modal-body">${body}<p id="dns-error" role="alert"></p></div><footer class="emu-dialog-actions">${dialog === "zone" ? `${button("wizard-back", "< 이전(B)", wizardStep === 0)}<button type="submit">${wizardStep === 5 ? "마침" : "다음(N) >"}</button>` : `<button type="submit">${dialog === "a" ? "호스트 추가(H)" : "확인"}</button>`}${button("cancel", "취소")}${dialog === "properties" ? button("apply-properties", "적용(A)") : ""}</footer></form></section>`;
+      return `<section class="emu-modal dns-${dialog}" aria-label="${esc(heading)}"><div ${subdialog ? "inert" : ""}>${title(heading)}${tabs}<form id="emu-dns-form"><div class="emu-modal-body">${body}<p id="dns-error" role="alert"></p></div><footer class="emu-dialog-actions">${dialog === "zone" ? `${button("wizard-back", "< 이전(B)", wizardStep === 0)}<button type="submit">${wizardStep === 5 ? "마침" : "다음(N) >"}</button>` : `<button type="submit">${dialog === "a" ? "호스트 추가(H)" : "확인"}</button>`}${button("cancel", "취소")}${dialog === "properties" ? button("apply-properties", "적용(A)") + button("help", "도움말") : ""}</footer></form></div>${subdialog ? subdialogView() : ""}</section>`;
+    }
+    function subdialogView() {
+      const name =
+        subdialog.kind === "aging"
+          ? "영역 에이징/청소 속성"
+          : subdialog.kind === "help"
+            ? "DNS 속성 도움말"
+            : "찾아보기 · 로컬 연습 데이터";
+      let body;
+      if (subdialog.kind === "aging")
+        body = `${check("age-enabled", "오래된 리소스 레코드 청소(S)", subdialog.value.enabled)}${input("age-no-refresh", "새로 고침 금지 간격(일)", subdialog.value.noRefresh, "number")}${input("age-refresh", "새로 고침 간격(일)", subdialog.value.refresh, "number")}<p>가상 속성만 저장하며 레코드를 실제 삭제하지 않습니다.</p>`;
+      else if (subdialog.kind === "help")
+        body = `<p>${esc(titles[propertyTab])} 탭의 연습 설정입니다.</p><p>일반은 영역 상태, SOA는 권한 정보와 시간, 이름 서버는 NS 목록, WINS는 정방향 조회 연동, 영역 전송은 허용 대상을 설정합니다.</p><p>찾아보기는 이 연습의 로컬 목록만 제공하며 실제 서버나 디렉터리에 연결하지 않습니다.</p>`;
+      else
+        body = `<p>이 연습에 등록된 서버/책임자 이름을 선택하거나 직접 입력하세요.</p>${input("lookup-value", "이름", subdialog.value)}<div class="dns-lookup-list">${[...new Set(subdialog.kind === "primary" ? draftProperties.servers : [draftSoa.admin, "hostmaster."])].map((value) => `<button type="button" data-dns-pick="${esc(value)}">${esc(value)}</button>`).join("")}</div>`;
+      return `<section class="dns-subdialog" role="dialog" aria-modal="true" aria-label="${name}">${title(name, "cancel-sub")}<div class="emu-modal-body">${body}<p id="dns-sub-error" role="alert"></p></div><footer class="emu-dialog-actions">${subdialog.kind === "help" ? "" : button("confirm-sub", "확인")}${button("cancel-sub", subdialog.kind === "help" ? "닫기" : "취소")}</footer></section>`;
     }
     function render() {
-      return `<div class="emu-mmc">${title("DNS 관리자", "close")}<div class="emu-menubar">파일(F)　${button("menu", "동작(A)")}　보기(V)　도움말(H)</div><div class="emu-mmc-actions">${button("zone", "새 영역…")}${button("properties", "속성", !zone)}${button("a", "새 호스트(A)…", !zone)}${button("cname", "새 별칭(CNAME)…", !zone)}</div><div class="emu-mmc-content"><nav aria-label="DNS 트리"><div>▣ DNS</div><div>⊟ ICQAServer</div><button type="button" data-dns-node="forward" data-dns-select="forward" class="${selected === "forward" ? "is-selected" : ""}">⊟ 📁 정방향 조회 영역</button>${zone ? `<button type="button" data-dns-node="zone" data-dns-select="zone" class="${selected === "zone" ? "is-selected" : ""}">　▣ ${esc(zone)}</button>` : ""}<div>　📁 역방향 조회 영역</div><div>　📁 조건부 전달자</div></nav><div class="emu-records">${selected === "forward" ? (zone ? `<table><thead><tr><th>이름</th><th>종류</th><th>상태</th></tr></thead><tbody><tr><td><button type="button" data-dns-select="zone">▣ ${esc(zone)}</button></td><td>표준 주 영역</td><td>${properties.paused ? "일시 중지" : "실행 중"}</td></tr></tbody></table>` : '<div class="dns-add-area"><h3>ⓘ　새 영역 추가</h3><p>DNS 네임스페이스를 영역으로 분할할 수 있습니다.</p><p>왼쪽 정방향 조회 영역에서 마우스 오른쪽 버튼 → 새 영역을 선택하세요.</p></div>') : `<table><thead><tr><th>이름</th><th>종류</th><th>데이터</th></tr></thead><tbody><tr><td><button type="button" data-dns-action="soa">(상위 폴더와 같음)</button></td><td>SOA(권한 시작)</td><td>[${esc(soa.serial)}], ${esc(soa.primary)}</td></tr><tr><td>(상위 폴더와 같음)</td><td>NS(이름 서버)</td><td>${esc(properties.servers[0])}</td></tr>${records.map((r) => `<tr><td>${esc(r.name)}</td><td>${r.type}</td><td>${esc(r.value)}</td></tr>`).join("")}</tbody></table>`}<p role="status">${esc(notice)}</p></div></div>${context ? `<div class="dns-context" role="menu">${selected === "forward" ? button("zone", "새 영역(Z)…") : button("a", "새 호스트(A)…") + button("cname", "새 별칭(CNAME)…") + button("properties", "속성(R)")}${button("refresh", "새로 고침(F)")}${button("dismiss", "닫기")}</div>` : ""}${form()}</div>`;
+      return `<div class="emu-mmc ${maximized ? "is-maximized" : ""}">${title("DNS 관리자", "close")}<div class="dns-main-content" ${minimized ? "hidden" : ""}><div class="emu-menubar">파일(F)　${button("menu", "동작(A)")}　보기(V)　도움말(H)</div><div class="emu-mmc-actions">${button("zone", "새 영역…")}${button("properties", "속성", !zone)}${button("a", "새 호스트(A)…", !zone)}${button("cname", "새 별칭(CNAME)…", !zone)}</div><div class="emu-mmc-content"><nav aria-label="DNS 트리"><div>▣ DNS</div><div>⊟ ICQAServer</div><button type="button" data-dns-node="forward" data-dns-select="forward" class="${selected === "forward" ? "is-selected" : ""}">⊟ 📁 정방향 조회 영역</button>${zone ? `<button type="button" data-dns-node="zone" data-dns-select="zone" class="${selected === "zone" ? "is-selected" : ""}">　▣ ${esc(zone)}</button>` : ""}<div>　📁 역방향 조회 영역</div><div>　📁 조건부 전달자</div></nav><div class="emu-records">${selected === "forward" ? (zone ? `<table><thead><tr><th>이름</th><th>종류</th><th>상태</th></tr></thead><tbody><tr><td><button type="button" data-dns-select="zone">▣ ${esc(zone)}</button></td><td>표준 주 영역</td><td>${properties.paused ? "일시 중지" : "실행 중"}</td></tr></tbody></table>` : '<div class="dns-add-area"><h3>ⓘ　새 영역 추가</h3><p>DNS 네임스페이스를 영역으로 분할할 수 있습니다.</p><p>왼쪽 정방향 조회 영역에서 마우스 오른쪽 버튼 → 새 영역을 선택하세요.</p></div>') : `<table><thead><tr><th>이름</th><th>종류</th><th>데이터</th></tr></thead><tbody><tr><td><button type="button" data-dns-action="soa">(상위 폴더와 같음)</button></td><td>SOA(권한 시작)</td><td>[${esc(soa.serial)}], ${esc(soa.primary)}</td></tr><tr><td>(상위 폴더와 같음)</td><td>NS(이름 서버)</td><td>${esc(properties.servers[0])}</td></tr>${records.map((r) => `<tr><td>${esc(r.name)}</td><td>${r.type}</td><td>${esc(r.value)}</td></tr>`).join("")}</tbody></table>`}<p role="status">${esc(notice)}</p></div></div>${context ? `<div class="dns-context" role="menu">${selected === "forward" ? button("zone", "새 영역(Z)…") : button("a", "새 호스트(A)…") + button("cname", "새 별칭(CNAME)…") + button("properties", "속성(R)")}${button("context-view", "보기(V)　▶", true)}${button("refresh", "새로 고침(F)")}${button("main-help", "도움말(H)")}${button("dismiss", "닫기")}</div>` : ""}${mainHelp ? `<aside class="dns-main-help" role="status"><h3>DNS 관리자 도움말</h3><p>정방향 조회 영역을 우클릭해 새 영역을 만들고, 생성한 영역을 선택해 속성·새 호스트·별칭을 설정합니다. 현재 모형은 로컬 상태만 바꿉니다.</p>${button("close-main-help", "닫기")}</aside>` : ""}${form()}</div></div>`;
     }
     function handleContextMenu(event) {
       const node = event.target.closest?.("[data-dns-node]");
@@ -202,6 +224,56 @@
       return true;
     }
     function handleClick(target, main) {
+      if (target.dataset.dnsPick) {
+        subdialog.value = target.dataset.dnsPick;
+        return true;
+      }
+      const subAction = target.dataset.dnsAction;
+      if (subAction === "cancel-sub") {
+        subdialog = null;
+        return true;
+      }
+      if (subAction === "confirm-sub" && subdialog) {
+        if (subdialog.kind === "aging") {
+          const value = {
+            enabled: main.querySelector("#dns-age-enabled").checked,
+            noRefresh: main.querySelector("#dns-age-no-refresh").value.trim(),
+            refresh: main.querySelector("#dns-age-refresh").value.trim(),
+          };
+          if ([value.noRefresh, value.refresh].some((v) => !/^\d+$/.test(v) || +v > 9999)) {
+            main.querySelector("#dns-sub-error").textContent = "간격은 0~9999일로 입력하세요.";
+            return "error";
+          }
+          draftProperties.aging = value;
+        } else {
+          const value = main.querySelector("#dns-lookup-value").value.trim();
+          if (!/^[a-z0-9.-]+$/i.test(value)) {
+            main.querySelector("#dns-sub-error").textContent = "올바른 이름을 입력하세요.";
+            return "error";
+          }
+          draftSoa[subdialog.kind] = value;
+        }
+        subdialog = null;
+        return true;
+      }
+      if (["aging", "lookup-primary", "lookup-admin", "help", "increment"].includes(subAction)) {
+        captureProperties(main);
+        if (subAction === "increment") {
+          if (!/^\d+$/.test(draftSoa.serial) || +draftSoa.serial >= 4294967295) {
+            main.querySelector("#dns-error").textContent =
+              "일련번호를 확인하세요. 증가 가능한 최댓값에 도달했습니다.";
+            return "error";
+          }
+          draftSoa.serial = String(+draftSoa.serial + 1);
+        } else if (subAction === "aging")
+          subdialog = { kind: "aging", value: clone(draftProperties.aging) };
+        else if (subAction === "help") subdialog = { kind: "help" };
+        else {
+          const kind = subAction === "lookup-primary" ? "primary" : "admin";
+          subdialog = { kind, value: draftSoa[kind] };
+        }
+        return true;
+      }
       if (target.dataset.dnsSelect) {
         selected = target.dataset.dnsSelect;
         context = false;
@@ -213,13 +285,33 @@
         return true;
       }
       const action = target.dataset.dnsAction;
+      if (action === "minimize") {
+        minimized = !minimized;
+        return true;
+      }
+      if (action === "maximize") {
+        maximized = !maximized;
+        minimized = false;
+        return true;
+      }
+      if (action === "main-help") {
+        mainHelp = true;
+        context = false;
+        return true;
+      }
+      if (action === "close-main-help") {
+        mainHelp = false;
+        return true;
+      }
       if (!action) return false;
       if (action === "close") {
         dialog = "";
+        subdialog = null;
         context = false;
         return "close";
       }
       if (action === "cancel") {
+        subdialog = null;
         dialog = "";
         draftSoa = null;
         draftProperties = null;
@@ -272,7 +364,11 @@
       if (
         !/^[a-z0-9.-]+$/i.test(draftSoa.primary) ||
         !/^[a-z0-9.-]+$/i.test(draftSoa.admin) ||
-        numeric.some((key) => !/^\d+$/.test(draftSoa[key]) || +draftSoa[key] > 2147483647) ||
+        numeric.some(
+          (key) =>
+            !/^\d+$/.test(draftSoa[key]) ||
+            +draftSoa[key] > (key === "serial" ? 4294967295 : 2147483647),
+        ) ||
         +draftSoa.ttlHours > 23 ||
         +draftSoa.ttlMinutes > 59 ||
         +draftSoa.ttlSeconds > 59
@@ -371,6 +467,10 @@
       ];
     }
     function reset() {
+      mainHelp = false;
+      minimized = false;
+      maximized = false;
+      subdialog = null;
       zone = "";
       records = [];
       dialog = "";

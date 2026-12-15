@@ -100,3 +100,52 @@ test("풀이 자료는 모든 유형에서 원문 연속 구간을 보존한다"
   assert.ok(source.router.ip.text.includes("6) exit"));
   assert.ok(source.router.ip.text.includes("7) exit"));
 });
+
+test("IPv6 단일 끝 콜론·빈 범위·삼중 콜론은 저장하지 않는다", () => {
+  const f = setup();
+  f.click("properties");
+  f.win.handleClick({ dataset: { winComponent: "ipv6" } }, f.main);
+  f.click("ipv4");
+  f.put("#win-ip6-manual", true);
+  f.put("#lab-prefix6", "64");
+  f.put("#win-error", "");
+  for (const address of [":1:2:3:4:5:6:7:8", "1:2:3:4:5:6:7:8:", "2001:db8:::1", "fe80::1%"]) {
+    f.put("#lab-ip6", address);
+    assert.equal(f.submit("lab-ipv6-form"), "error", address);
+    assert.equal(f.applied, null);
+  }
+});
+test("수동 메트릭 빈값은 확인을 막고 입력 후에만 반영한다", () => {
+  const f = setup();
+  f.click("properties");
+  f.click("ipv4");
+  f.click("advanced");
+  f.put("#adv-auto-metric", false);
+  f.put("#adv-metric", "");
+  f.put("#win-error", "");
+  assert.equal(f.click("advanced-ok"), "error");
+  assert.equal(f.applied, null);
+  f.put("#adv-metric", "5");
+  assert.equal(f.click("advanced-ok"), true);
+  f.submit("lab-windows-form");
+  f.click("commit-close");
+  assert.equal(f.applied.metric, "5");
+  assert.equal(f.applied.autoMetric, false);
+});
+test("고급 창에서 마지막 수동 IP를 제거하면 이전 주소를 되살리지 않는다", () => {
+  const f = setup();
+  f.click("properties");
+  f.click("ipv4");
+  f.put("#win-ip-manual", true);
+  f.fill("ip", "172.16.150.115");
+  f.fill("mask", "255.255.252.0");
+  f.click("advanced");
+  f.win.handleClick({ dataset: { winListIndex: "0", winListKind: "ips" } }, f.main);
+  f.click("remove-ips");
+  f.click("advanced-ok");
+  assert.ok(f.win.render().includes('id="lab-ip-0"'));
+  for (const id of ["ip", "mask"]) for (let i = 0; i < 4; i++) delete f.nodes[`#lab-${id}-${i}`];
+  f.put("#win-error", "");
+  assert.equal(f.submit("lab-windows-form"), "error");
+  assert.equal(f.applied, null);
+});

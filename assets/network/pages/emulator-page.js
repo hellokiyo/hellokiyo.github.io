@@ -205,6 +205,8 @@
         return;
       }
       main.innerHTML = `<div class="emu-page"><header class="emu-app-header"><div><span>브라우저 실기 연습 · 자체 모형</span><h1>${mode === "launcher" ? "실기 프로그램" : mode === "windows" ? "Windows 실습용 에뮬레이터" : mode === "mock" ? "라우터 모의고사" : "Router Emulator"}</h1></div><div>${mode !== "launcher" ? routeButton("launcher", "프로그램 선택") : ""}<button type="button" data-emu-reset>${resetPending ? "정말 초기화" : "실습 초기화"}</button>${resetPending ? '<button type="button" data-emu-cancel-reset>취소</button>' : ""}</div></header>${resetPending ? '<p role="alert">현재 가상 장비와 답안이 초기화됩니다. 개인 학습 기록은 유지합니다. 다시 눌러 확인하세요.</p>' : ""}${mode === "launcher" ? launcher() : mode === "windows" ? windowsView() : routerView()}<footer class="emu-taskbar"><span>▦</span><span>Windows 10 스타일 · 실제 OS는 변경되지 않습니다.</span><a href="#lab/cable">UTP 제작</a></footer></div>`;
+      const popup = main.querySelector?.(".win-entry-dialog, .dns-subdialog");
+      popup?.querySelector?.("input:not(:disabled), button")?.focus?.({ preventScroll: true });
       startTimer();
     }
     function handleClick(target) {
@@ -286,7 +288,11 @@
         const dnsAction = dns.handleClick(target, main);
         const windowsAction = dnsAction ? false : windows.handleClick(target, main);
         if (dnsAction || windowsAction) {
-          if (["error", "notice"].includes(dnsAction) || windowsAction === "notice") return true;
+          if (
+            ["error", "notice"].includes(dnsAction) ||
+            ["error", "notice"].includes(windowsAction)
+          )
+            return true;
           if (dnsAction === "close") tool = "";
           results = null;
           render();
@@ -306,7 +312,15 @@
         }
         return true;
       }
-      const changed = mode === "windows" && windows.handleChange(event, main);
+      if (mode === "windows" && tool === "dns") {
+        if (dns.handleChange?.(event, main)) {
+          dirty = true;
+          render();
+          return true;
+        }
+        return false;
+      }
+      const changed = mode === "windows" && tool === "network" && windows.handleChange(event, main);
       if (changed) {
         if (changed === "notice") return true;
         dirty = true;

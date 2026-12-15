@@ -1,0 +1,203 @@
+[
+  {
+    "case": "01/12 연결 속성 7개·구성·설치·제거·선택·취소",
+    "count": 7,
+    "configureDisabled": true
+  },
+  {
+    "case": "연결 속성 취소 후 체크 복원",
+    "qos": true
+  },
+  {
+    "case": "02 IPv6 접두사129 거절",
+    "error": "IPv6 주소와 0~128 접두사 길이를 확인하세요."
+  },
+  {
+    "case": "IPv6 고급 IP/DNS만",
+    "tabs": [
+      "IP 설정",
+      "DNS"
+    ]
+  },
+  {
+    "case": "IPv6 취소 후 초안 폐기",
+    "address": ""
+  },
+  {
+    "case": "IPv6 확인·상위 적용 후 복원",
+    "address": "2001:db8::10"
+  },
+  {
+    "case": "08 IP 추가·편집",
+    "rows": [
+      "172.16.150.115255.255.252.0",
+      "172.16.150.117255.255.252.0"
+    ]
+  },
+  {
+    "case": "IP 제거",
+    "count": 1
+  },
+  {
+    "case": "11 빈 수동 메트릭 거절",
+    "error": "메트릭은 0 이상의 숫자로 입력하세요."
+  },
+  {
+    "case": "게이트웨이 추가·메트릭 편집",
+    "rows": [
+      "192.169.100.254자동",
+      "192.168.100.25320"
+    ]
+  },
+  {
+    "case": "추가 창 취소",
+    "count": 2
+  },
+  {
+    "case": "09 기본 접미사 모드의 추가 비활성",
+    "disabled": true
+  },
+  {
+    "case": "DNS 위 이동",
+    "rows": [
+      "201.100.100.201",
+      "200.100.100.200"
+    ]
+  },
+  {
+    "case": "DNS 등록 해제 시 접미사 사용 비활성",
+    "disabled": true
+  },
+  {
+    "case": "10 WINS 추가·편집·순서·제거·NetBIOS 탭복원",
+    "rows": [
+      "192.168.100.23"
+    ],
+    "lmhosts": false,
+    "netbios": "disabled"
+  },
+  {
+    "case": "전체 하위 확인→상위 적용",
+    "result": "설정 확인 · 6/6조건\n\n✓ ip · 172.16.150.115\n\n✓ mask · 255.255.252.0\n\n✓ gateway · 192.169.100.254\n\n✓ dns · 200.100.100.200\n\n✓ gateway2 · 192.168.100.253\n\n✓ dns2 · 201.100.100.201\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "03 우클릭 메뉴",
+    "menu": "새 영역(Z)…\n새로 고침(F)\n닫기"
+  },
+  {
+    "case": "마법사 이전→다음 입력 유지",
+    "value": "cancel.test"
+  },
+  {
+    "case": "마법사 취소 후 영역 없음",
+    "zoneCount": 0
+  },
+  {
+    "case": "04 영역 생성 목록",
+    "text": "이름\t종류\t상태\n▣ icqa.or.kr\t표준 주 영역\t실행 중\n\n영역이 생성되었습니다. 트리에서 영역을 선택하세요."
+  },
+  {
+    "case": "05 영역 선택 SOA·NS 목록",
+    "text": "이름\t종류\t데이터\n(상위 폴더와 같음)\tSOA(권한 시작)\t[0], ICQAServer.\n(상위 폴더와 같음)\tNS(이름 서버)\tICQAServer.\n\n영역이 생성되었습니다. 트리에서 영역을 선택하세요."
+  },
+  {
+    "case": "06 일시 중지·적용·취소",
+    "text": "이름\t종류\t상태\n▣ icqa.or.kr\t표준 주 영역\t일시 중지\n\n영역 속성을 적용했습니다."
+  },
+  {
+    "case": "DNS 최소화",
+    "hidden": true
+  },
+  {
+    "case": "DNS 최대화",
+    "class": "emu-mmc is-maximized"
+  },
+  {
+    "case": "03 우클릭 도움말",
+    "text": "DNS 관리자 도움말\n\n정방향 조회 영역을 우클릭해 새 영역을 만들고, 생성한 영역을 선택해 속성·새 호스트·별칭을 설정합니다. 현재 모형은 로컬 상태만 바꿉니다.\n\n닫기"
+  },
+  {
+    "case": "06 파일명 읽기 전용·변경 버튼 비활성",
+    "readonly": true,
+    "disabled": true
+  },
+  {
+    "case": "에이징 확인→적용→복원",
+    "enabled": true,
+    "noRefresh": "2",
+    "refresh": "3"
+  },
+  {
+    "case": "에이징 취소 보존",
+    "refresh": "3"
+  },
+  {
+    "case": "07 SOA 증가",
+    "serial": "1"
+  },
+  {
+    "case": "잘못된 TTL24시간 거절",
+    "error": "이름과 시간·일련번호를 확인하세요."
+  },
+  {
+    "case": "SOA X 닫기 취소 시 적용값 복원",
+    "serial": "10",
+    "refresh": "900"
+  },
+  {
+    "case": "찾아보기 취소",
+    "primary": "ns.icqa.or.kr"
+  },
+  {
+    "case": "영역 속성 도움말",
+    "text": "DNS 속성 도움말\n×\n\n영역 전송 탭의 연습 설정입니다.\n\n일반은 영역 상태, SOA는 권한 정보와 시간, 이름 서버는 NS 목록, WINS는 정방향 조회 연동, 영역 전송은 허용 대상을 설정합니다.\n\n찾아보기는 이 연습의 로컬 목록만 제공하며 실제 서버나 디렉터리에 연결하지 않습니다.\n\n닫기"
+  },
+  {
+    "case": "NS 목록 적용 복원",
+    "text": "icqa.or.kr 속성\n×\n일반\nSOA(권한 시작)\n이름 서버\nWINS\n영역 전송\n\n이 영역의 권한 있는 이름 서버\n\nICQAServer.\nns2.icqa.or.kr\n추가할 서버 FQDN\n추가(A)\n\n확인\n취소\n적용(A)\n도움말"
+  },
+  {
+    "case": "WINS 영역 연동 적용 복원",
+    "checked": true,
+    "text": "icqa.or.kr 속성\n×\n일반\nSOA(권한 시작)\n이름 서버\nWINS\n영역 전송\nWINS 정방향 조회 사용(U)\n\nWINS 서버 목록\n\n192.168.100.21\nWINS 서버 IP 주소\n추가(A)\n\nWINS 서비스나 실제 조회는 실행하지 않습니다.\n\n확인\n취소\n적용(A)\n도움말"
+  },
+  {
+    "case": "전송 허용 대상 적용 복원",
+    "checked": true,
+    "mode": "list",
+    "text": "icqa.or.kr 속성\n×\n일반\nSOA(권한 시작)\n이름 서버\nWINS\n영역 전송\n영역 전송 허용(A)\n모든 서버로\n이름 서버 탭에 나열된 서버로만\n다음 서버로만\n192.168.100.22\n서버 IP 주소\n추가(A)\n\n허용 대상의 설정 연습이며 실제 영역 전송은 발생하지 않습니다.\n\n확인\n취소\n적용(A)\n도움말"
+  },
+  {
+    "case": "A 레코드 잘못된 주소 거절",
+    "error": "올바른 IPv4 주소를 입력하세요."
+  },
+  {
+    "case": "DNS 전체 설정 재검사(900초=15분)",
+    "result": "설정 확인 · 4/4조건\n\n✓ 정방향 영역 icqa.or.kr\n\n✓ SOA · 서버·책임자·일련번호·시간\n\n✓ www A 192.168.100.20\n\n✓ ftp CNAME www.icqa.or.kr\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "모바일390px 찾기 하위창 가로 넘침",
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "case": "02 자동 IPv6 기본 비활성 상태",
+    "addressDisabled": true,
+    "validationDisabled": true
+  },
+  {
+    "case": "08 DHCP·기본 게이트웨이 자동 표시",
+    "text": "▣ 고급 TCP/IP 설정\n×\nIP 설정DNSWINS\nIP 주소(R)\nIP 주소\n서브넷 접두사 길이\nDHCP 사용\n추가(A)…\n편집(E)…\n제거(V)\n기본 게이트웨이(F)\n게이트웨이\n메트릭\n0.0.0.0　자동\n추가(A)…\n편집(E)…\n제거(V)\n자동 메트릭(U)\n인터페이스 메트릭(N):\n\n확인\n취소"
+  },
+  {
+    "case": "우클릭 보기 비활성·새로고침·메뉴 닫기",
+    "viewDisabled": true,
+    "zonePreserved": 1,
+    "menuClosed": true
+  },
+  {
+    "case": "DNS X 닫기→다시 열기 설정 유지",
+    "closed": true,
+    "zoneCount": 1
+  }
+]

@@ -718,3 +718,75 @@
 .dns-properties .emu-field input {
   padding: 2px 5px;
 }
+
+.dns-edit-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 105px;
+  gap: 8px;
+  align-items: end;
+  margin-bottom: 8px;
+}
+.dns-edit-row .emu-field {
+  margin: 0;
+}
+.dns-edit-row > button {
+  margin-bottom: 0;
+  padding: 4px 6px;
+  font-size: 11px;
+}
+.dns-subdialog {
+  position: absolute;
+  z-index: 8;
+  left: 4%;
+  top: 20%;
+  width: 92%;
+  background: #f0f0f0;
+  border: 1px solid #888;
+  box-shadow: 0 12px 30px #0005;
+}
+.dns-properties .dns-subdialog .emu-modal-body {
+  min-height: 0;
+}
+.dns-lookup-list {
+  display: grid;
+  gap: 4px;
+}
+.dns-general-row {
+  gap: 8px;
+  margin: 12px 0;
+  font-size: 12px;
+}
+.win-device-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.dns-window-controls {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+.emu-mmc.is-maximized {
+  position: fixed;
+  inset: 16px;
+  z-index: 50;
+  margin: 0;
+  overflow: auto;
+}
+.emu-mmc.is-maximized .emu-mmc-content {
+  min-height: 65vh;
+}
+.dns-main-help {
+  padding: 16px;
+  background: #f5f8fb;
+  border: 1px solid #bbb;
+  margin: 10px;
+}
+.dns-main-content[hidden] {
+  display: none;
+}
+
+.emu-mmc:has(.dns-main-content[hidden]) {
+  min-height: 0;
+}
