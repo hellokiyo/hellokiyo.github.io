@@ -93,7 +93,7 @@ test("풀이 자료는 모든 유형에서 원문 연속 구간을 보존한다"
     .readFileSync("docs/study/practical-user-notes.txt", "utf8")
     .replaceAll("\r\n", "\n");
   const source = window.EmulatorSolutions;
-  assert.equal(Object.keys(source.router).length, 15);
+  assert.equal(Object.keys(source.router).length, 17);
   assert.equal(Object.keys(source.windows).length, 2);
   for (const note of [...Object.values(source.router), ...Object.values(source.windows)])
     assert.ok(raw.includes(note.text), note.title);

@@ -73,6 +73,10 @@ test("모의고사는 첫 화면부터20분이며 시간 만료·이탈 시 타�
   const window = {
     LabWindows: { create: () => ({ render: () => "", handleClick: () => false }) },
     EmulatorDNS: { create: () => ({}) },
+    EmulatorServer: { create: () => ({}) },
+    EmulatorExercises: { create: () => ({}) },
+    EmulatorQuestionSheet: { create: () => ({ update() {}, close() {} }) },
+    EmulatorPolicy: { create: () => ({}) },
   };
   vm.runInNewContext(fs.readFileSync("assets/network/pages/emulator-page.js", "utf8"), {
     window,

@@ -60,6 +60,14 @@ window.EmulatorSolutions = {
     "processes": {
       "title": "라운터 확인 문제 유형 분석",
       "text": "문제5) 프로세스 정보를 확인하고 저장하시오.\n\n1) en (enable) : 사용자 모드에서 관리자 모드로 전환\n\n2) show process : 프로세스 정보 확인\n\n3) copy r s(copy running-config startup-config) : 저장 명령어 (모든 라우터 문제의 끝)\n\n4) 엔터"
+    },
+    "default-gateway": {
+      "title": "라우터 기본 게이트웨이 설정",
+      "text": "문제 1) 기본 게이트웨이를 설정하시오. IP : 192.168.0.10(완료된 설정은 startup-config에 저장하시오.)\n\nen\nconf t\nip default-gateway 192.168.0.10\nexit\ncopy r s"
+    },
+    "dhcp-pool": {
+      "title": "라우터 DHCP 네트워크 설정",
+      "text": "문제 2) ROUTER1의 DHCP 네트워크를 192.168.100.0/24 서버이름은 'icqa'로 설정하시오.\n\nen\nconft t\nip dhcp pool icqa\nnetwork 192.168.100.0 255.255.255.0\n\nexit\nexit\ncopy r s"
     }
   },
   "windows": {

@@ -1,5 +1,7 @@
 # 실기 프로그램 연습실 · v50
 
+현재는 v53입니다. 추가된 Windows8유형·라우터17유형·문제지의 최신 사용법은 [2026-12-18 보고서](emulator-server-audit-2026-12-18.md)를 참고하세요. 아래 초기 구현 범위는 버전별 이력과 함께 읽습니다.
+
 2026-12-16 기준. UTP 작업대를 유지하고 Windows·라우터 작업 공간을 새로 구성했다.
 
 ## 바로 시작
@@ -70,3 +72,16 @@
 
 ## v51 검증과 속성 보완
 SOA의 증가·찾아보기는 로컬연습데이터를 사용한다. 일반의 에이징은 확인/취소 후 상위 적용으로 저장하는 모형이다. 실제 레코드 청소는 수행하지 않는다. [첨부화면 대조·직접 버튼 검증·남은 범위](emulator-screen-audit-2026-12-16.md).
+
+## v53 Windows 추가 과제와 문제지
+
+[실습 순서·화면별 반영·검증/제한](emulator-server-audit-2026-12-18.md). 라우터는 기본 게이트웨이·DHCP pool이 추가되어17유형이다.
+
+| 책임 | 파일 |
+|---|---|
+| Windows 고정/변형 목표·지문, 라우터 변형 | assets/network/data/emulator-exercises.js |
+| DHCP·IIS·사용자와 초안 확인/채점 | assets/network/ui/emulator-server.js |
+| 보안 정책·서비스와 즉시 동작/설정 확인 | assets/network/ui/emulator-policy.js |
+| 떠 있는 시험지·분리창·이동·해제 | assets/network/ui/emulator-question-sheet.js |
+
+EmulatorPage가 공통 문제 선택과 모듈 조립을 담당한다. DNS의 getTarget은 같은 목표 객체를 읽는다. 내부 렌더는 타이머만 정리하고, 실제 unmount는 문제지/분리창까지 닫는다. 공식 전체 MMC가 아니며 여전히 단일 server 모듈 안에 DHCP/IIS/사용자 책임이 모여 있는 구조다. 유형 확장이 커지면 과제별 컨트롤러를 나눌 여지가 있다.

@@ -92,6 +92,8 @@
         ["line", "vty", "<start>", "<end>"],
         ["line", "console", "<number>"],
         ["hostname", "<name>"],
+        ["ip", "default-gateway", "<address>"],
+        ["no", "ip", "default-gateway"],
         ["ip", "dhcp", "pool", "<name>"],
         ["no", "ip", "dhcp", "pool", "<name>"],
         ["ip", "route", "<network>", "<mask>", "<next-hop>"],
@@ -271,6 +273,7 @@
     }
     const configText = (value) =>
       `hostname ${value.hostname}\n` +
+      (value.defaultGateway ? `ip default-gateway ${value.defaultGateway}\n` : "") +
       Object.entries(value.interfaces)
         .map(
           ([name, value]) =>
@@ -339,6 +342,19 @@
           : "등록된 정적 경로가 없습니다. 실제 도달 가능성/라우팅 프로토콜은 시뮬레이션하지 않습니다.",
       );
     // DHCP는 설정 상태만 보관합니다. 주소를 임대하거나 실제 패킷을 보내지 않습니다.
+    const gatewayCommand = command.match(/^ip default-gateway (\S+)$/i);
+    if (gatewayCommand) {
+      const ip = gatewayCommand[1],
+        first = +ip.split(".")[0];
+      if (!validIp(ip) || first < 1 || first === 127 || first >= 224)
+        return done("% Invalid default gateway address.", "invalid-value");
+      state.running.defaultGateway = ip;
+      return done();
+    }
+    if (lower === "no ip default-gateway") {
+      delete state.running.defaultGateway;
+      return done();
+    }
     const poolCommand = command.match(/^(no )?ip dhcp pool (\S+)$/i);
     if (poolCommand) {
       const name = poolCommand[2];
@@ -513,6 +529,7 @@
     const canonical = (value) =>
       JSON.stringify({
         hostname: value.hostname,
+        defaultGateway: value.defaultGateway || "",
         interfaces: Object.entries(value.interfaces)
           .sort(([a], [b]) => a.localeCompare(b))
           .map(([name, port]) => [

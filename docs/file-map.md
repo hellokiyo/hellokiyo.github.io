@@ -173,3 +173,11 @@
 
 ## v50 원문 풀이
 `docs/study/practical-user-notes.txt`는 사용자 풀이 원본, `scripts/build-emulator-solutions.py`는 변환, `assets/network/data/emulator-solutions.js`는 생성 데이터다.
+
+### 2026-12-18 추가 모듈
+
+- `assets/network/data/emulator-exercises.js`: Windows 고정 목표·지문·유효 변형값, 라우터 변형.
+- `assets/network/ui/emulator-server.js`: DHCP·IIS·사용자 모형/초안/검사.
+- `assets/network/ui/emulator-policy.js`: 정책·서비스 모형/초안/검사.
+- `assets/network/ui/emulator-question-sheet.js`: 떠 있는 문제지 DOM·이동·분리창·정리.
+- `tests/test-emulator-server.cjs`·`tests/test-emulator-policy.cjs`: 취소/적용 경계·변형 정합성·라우터 저장 검증.

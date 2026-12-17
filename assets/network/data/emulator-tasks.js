@@ -109,6 +109,22 @@
       { show: command },
       [command],
     ]),
+    [
+      "default-gateway",
+      "기본 게이트웨이",
+      1,
+      "기본 게이트웨이를 192.168.0.10으로 설정하고 startup-config에 저장하시오.",
+      { defaultGateway: "192.168.0.10" },
+      ["ip default-gateway 192.168.0.10"],
+    ],
+    [
+      "dhcp-pool",
+      "DHCP 네트워크·서버 이름",
+      1,
+      "ROUTER1의 DHCP 네트워크를 192.168.100.0/24, 서버이름(pool 이름)을 'icqa'로 설정하고 startup-config에 저장하시오.",
+      { poolName: "icqa", poolNetwork: "192.168.100.0", poolMask: mask },
+      ["ip dhcp pool icqa", "network 192.168.100.0 255.255.255.0"],
+    ],
   ];
   const router = items.map(([id, title, device, prompt, rule, commands]) => ({
     id,
@@ -123,6 +139,16 @@
     if (!config) return [{ label: "startup-config 저장", ok: false }];
     const checks = [{ label: "copy running-config startup-config로 저장", ok: copied }];
     const rule = task.rule;
+    if (rule.defaultGateway)
+      checks.push({ label: "기본 게이트웨이", ok: config.defaultGateway === rule.defaultGateway });
+    if (rule.poolName) {
+      const pool = config.dhcpPools?.[rule.poolName];
+      checks.push({ label: "DHCP pool 이름", ok: !!pool });
+      checks.push({
+        label: "DHCP 네트워크·마스크",
+        ok: pool?.network === rule.poolNetwork && pool?.mask === rule.poolMask,
+      });
+    }
     if (rule.hostname) checks.push({ label: "호스트 이름", ok: config.hostname === rule.hostname });
     const value = rule.port
       ? config.interfaces[rule.port]

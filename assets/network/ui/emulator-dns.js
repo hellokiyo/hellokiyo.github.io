@@ -33,7 +33,21 @@
   });
   const fqdn = (value) =>
     /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9-]{2,63}\.?$/i.test(value);
-  function create({ esc, engine }) {
+  function create({
+    esc,
+    engine,
+    getTarget = () => ({
+      zone: "icqa.or.kr",
+      primary: "ns.icqa.or.kr",
+      admin: "admin.icqa.or.kr",
+      serial: 10,
+      refresh: 900,
+      retry: 600,
+      expire: 86400,
+      minimum: 3600,
+      address: "192.168.100.20",
+    }),
+  }) {
     let subdialog = null,
       mainHelp = false,
       minimized = false,
@@ -439,29 +453,28 @@
       return true;
     }
     function inspect() {
+      const target = getTarget();
       return [
-        { label: "정방향 영역 icqa.or.kr", ok: zone === "icqa.or.kr" },
+        { label: `정방향 영역 ${target.zone}`, ok: zone === target.zone },
         {
           label: "SOA · 서버·책임자·일련번호·시간",
           ok:
-            soa.primary.replace(/\.$/, "") === "ns.icqa.or.kr" &&
-            soa.admin.replace(/\.$/, "") === "admin.icqa.or.kr" &&
-            +soa.serial === 10 &&
-            +soa.refresh * +soa.refreshUnit === 900 &&
-            +soa.retry * +soa.retryUnit === 600 &&
-            +soa.expire * +soa.expireUnit === 86400 &&
-            +soa.minimum * +soa.minimumUnit === 3600,
+            soa.primary.replace(/\.$/, "") === target.primary &&
+            soa.admin.replace(/\.$/, "") === target.admin &&
+            +soa.serial === target.serial &&
+            +soa.refresh * +soa.refreshUnit === target.refresh &&
+            +soa.retry * +soa.retryUnit === target.retry &&
+            +soa.expire * +soa.expireUnit === target.expire &&
+            +soa.minimum * +soa.minimumUnit === target.minimum,
         },
         {
-          label: "www A 192.168.100.20",
-          ok: records.some(
-            (r) => r.name === "www" && r.type === "A" && r.value === "192.168.100.20",
-          ),
+          label: `www A ${target.address}`,
+          ok: records.some((r) => r.name === "www" && r.type === "A" && r.value === target.address),
         },
         {
-          label: "ftp CNAME www.icqa.or.kr",
+          label: `ftp CNAME www.${target.zone}`,
           ok: records.some(
-            (r) => r.name === "ftp" && r.type === "CNAME" && r.value === "www.icqa.or.kr",
+            (r) => r.name === "ftp" && r.type === "CNAME" && r.value === `www.${target.zone}`,
           ),
         },
       ];

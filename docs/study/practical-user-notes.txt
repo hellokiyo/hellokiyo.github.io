@@ -384,3 +384,26 @@ icqa.or.kr의 설정들어가서 SOA(권한 시작) 메뉴에서
 문제에 맞게 설정해준다.
 주서버 : ns.icqa.or.kr
 책임자 : admin.icqa.or.kr
+
+### 라우터 기본 게이트웨이 설정 ###
+
+문제 1) 기본 게이트웨이를 설정하시오. IP : 192.168.0.10(완료된 설정은 startup-config에 저장하시오.)
+
+en
+conf t
+ip default-gateway 192.168.0.10
+exit
+copy r s
+
+### 라우터 DHCP 네트워크 설정 ###
+
+문제 2) ROUTER1의 DHCP 네트워크를 192.168.100.0/24 서버이름은 'icqa'로 설정하시오.
+
+en
+conft t
+ip dhcp pool icqa
+network 192.168.100.0 255.255.255.0
+
+exit
+exit
+copy r s

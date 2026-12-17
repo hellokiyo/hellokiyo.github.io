@@ -212,3 +212,7 @@ PracticalStudy.clean은 resume의 taskId/index 범위를 검증한다. Practical
 
 ### v50 초안 경계와 원문
 LabWindows의 applied/pending/draft/advanced는 상위적용/프로토콜/고급창의 상태를 각각 소유한다. EmulatorDNS는 영역 마법사와 속성의 초안을 분리한다. 입력 중 change 이벤트는 notice로 처리해 폼 재렌더를 피한다. 원문은 docs/study/practical-user-notes.txt→scripts/build-emulator-solutions.py→assets/network/data/emulator-solutions.js로 생성하며 페이지는 이를 이스케이프해 출력한다. contextmenu는 app이 EmulatorPage에 위임하고 DNS노드에만 적용한다.
+
+## 2026-12-18 실습 확장
+
+Windows 고정/변형 목표와 지문은 EmulatorExercises가 소유한다. DHCP/IIS/사용자는 EmulatorServer, 정책/서비스는 EmulatorPolicy가 임시 상태를 소유하고 조립부가 공통 채점 출력만 담당한다. EmulatorQuestionSheet는 문제 텍스트와 DOM 수명만 소유한다. [실습 책임과 남은 부채](emulator-workspace.md).
