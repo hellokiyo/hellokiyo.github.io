@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>실기 문제지</title>
+    <link rel="stylesheet" href="../css/question-sheet.css" />
+    <script defer src="question-sheet.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong>실기 문제지</strong><button type="button" id="sheet-print">인쇄</button>
+    </header>
+    <h1>실습 창에 연결하는 중입니다.</h1>
+    <nav aria-label="문제 선택">
+      <button type="button" id="sheet-previous">이전 문제</button
+      ><label>문제 선택<select id="sheet-select" aria-label="문제 선택"></select></label
+      ><button type="button" id="sheet-next">다음 문제</button>
+    </nav>
+    <p id="sheet-status" role="status">
+      실습 화면에서 ‘문제지 띄우기 → 새 창으로 분리’를 눌러 주세요.
+    </p>
+    <pre id="sheet-question"></pre>
+  </body>
+</html>

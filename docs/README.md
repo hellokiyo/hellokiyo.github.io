@@ -64,3 +64,5 @@
 - [실기 첨부12화면 대조·버튼 직접 검증(v51)](emulator-screen-audit-2026-12-16.md)
 
 - [v53 Windows 추가 실습·떠 있는 문제지·변형 연습 검증](emulator-server-audit-2026-12-18.md)
+
+- [v55 분리창·전체 실습 직접 풀이와18문항 모의고사](emulator-detached-verification-2026-12-18.md)

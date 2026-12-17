@@ -339,7 +339,7 @@ Description : ICQA
 - Subnet Mask : 22bit
 
 <추가 설정사항>
-- Default Gateway : 192.169.100.254
+- Default Gateway : 192.168.100.254
 - DNS Servers : 200.100.100.200
 - 추가 Gateway : 192.168.100.253
 - 보조 DNS Servers : 201.100.100.201

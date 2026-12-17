@@ -85,3 +85,7 @@ SOA의 증가·찾아보기는 로컬연습데이터를 사용한다. 일반의 
 | 떠 있는 시험지·분리창·이동·해제 | assets/network/ui/emulator-question-sheet.js |
 
 EmulatorPage가 공통 문제 선택과 모듈 조립을 담당한다. DNS의 getTarget은 같은 목표 객체를 읽는다. 내부 렌더는 타이머만 정리하고, 실제 unmount는 문제지/분리창까지 닫는다. 공식 전체 MMC가 아니며 여전히 단일 server 모듈 안에 DHCP/IIS/사용자 책임이 모여 있는 구조다. 유형 확장이 커지면 과제별 컨트롤러를 나눌 여지가 있다.
+
+## v55 분리창과 종합 모의고사
+
+[새 창 검증·문제 이동·45개 단독풀이·18문항 전체풀이](emulator-detached-verification-2026-12-18.md). `question-sheet.html`는 별도 정적 페이지이며 메모리 메시지만 받는다. `FullPracticalMock`은 기존 EmulatorPage를 allowFullMock:false인 독립 자식으로 생성해 중첩 모의고사 재귀 생성을 막는다. 공개 openTask/inspect/questionInfo만 사용하고 도메인 상태를 직접 수정하지 않는다. 질문 DOM을 유지해 이동 중 폼 상태를 보존한다. 시간/전체 제출은 종합 모듈 소유다.

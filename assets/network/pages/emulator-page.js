@@ -3,7 +3,7 @@
    타이머는 unmount에서 해제하며 재진입 시 남은 시간은 deadline으로 계산합니다. */
 (function (root) {
   "use strict";
-  function create({ main, esc, engine, data, enabled = true }) {
+  function create({ main, esc, engine, data, enabled = true, allowFullMock = true }) {
     const device = () => ({ router: engine.initial(), history: [], commands: [], copied: false });
     let devices = Array.from({ length: 4 }, device),
       selectedDevice = 1,
@@ -28,10 +28,19 @@
     const exercises = root.EmulatorExercises.create();
     const dns = root.EmulatorDNS.create({ esc, engine, getTarget: () => exercises.get("dns") });
     let routerVariants = {};
-    const questionSheet = root.EmulatorQuestionSheet.create();
+    const questionSheet = root.EmulatorQuestionSheet.create({ onNavigate: navigateQuestion });
     const server = root.EmulatorServer.create({ esc, exercises });
     const policy = root.EmulatorPolicy.create({ esc, exercises });
     let problemDeck = [];
+    const fullMock = allowFullMock
+      ? root.FullPracticalMock.create({
+          esc,
+          data,
+          createPractice: (childMain) =>
+            create({ main: childMain, esc, engine, data, enabled, allowFullMock: false }),
+          onRender: render,
+        })
+      : null;
     const serverTools = ["dhcp", "iis", "users", "policy", "services"];
     const serviceController = () => (["policy", "services"].includes(tool) ? policy : server);
     let problemPlacement = "side",
@@ -113,7 +122,8 @@
       return `<div class="emu-launcher"><h2>실기 연습실</h2><p>연습할 프로그램을 선택하세요.</p><div class="emu-programs">${[
         ["windows", "Windows 실습용", "TCP/IP · DNS · DHCP · IIS · 사용자 · 정책/서비스"],
         ["router", "Router Emulator", "17개 유형 · 명령 입력과 저장"],
-        ["mock", "모의고사", "라우터 3문제 · 20분 연습"],
+        ["fullmock", "종합 모의고사", "18문항 · 80분 · 자체 제작"],
+        ["mock", "라우터 모의고사", "3문제 · 20분 연습"],
       ]
         .map(
           ([id, title, sub]) =>
@@ -164,7 +174,7 @@
       const text =
         tool === "dns"
           ? "icqa.or.kr 영역에 SOA(주 서버 ns.icqa.or.kr, 책임자 admin.icqa.or.kr, Serial 10, Refresh 15분, Retry 10분, Expire 1일, Minimum 1시간)를 설정하시오. www A 192.168.100.20, ftp CNAME www를 추가하시오."
-          : "IP 10101100.00010000.10010110.01110011 / 22bit, 기본 게이트웨이 192.169.100.254, DNS 200.100.100.200, 추가 게이트웨이 192.168.100.253, 보조 DNS 201.100.100.201을 설정하시오.";
+          : "IP 10101100.00010000.10010110.01110011 / 22bit, 기본 게이트웨이 192.168.100.254, DNS 200.100.100.200, 추가 게이트웨이 192.168.100.253, 보조 DNS 201.100.100.201을 설정하시오.";
       const question = `<aside class="emu-problem emu-problem-dock ${problemCollapsed ? "is-collapsed" : ""}" aria-label="실습 문제"><header><strong>${esc(problem?.title || (tool === "dns" ? "DNS 문제" : "TCP/IP 문제"))}</strong><div><button type="button" data-emu-problem="collapse" aria-expanded="${!problemCollapsed}">${problemCollapsed ? "문제 펼치기" : "문제 접기"}</button><button type="button" data-emu-problem="place">${problemPlacement === "side" ? "위로 배치" : "옆에 고정"}</button></div></header><div ${problemCollapsed ? "hidden" : ""}>${tool ? `<p class="emu-exercise-controls"><small>${exerciseInfo.variant ? "자체 변형 문제" : "고정 문제"}</small><button type="button" data-emu-exercise="fixed">고정 문제 복원 · 답안 초기화</button><button type="button" data-emu-exercise="values">값 섞기 · 답안 초기화</button><button type="button" data-emu-exercise="question">문제 섞기</button></p>` : ""}${problem ? `<ol>${problem.lines.map((line) => `<li>${esc(line)}</li>`).join("")}</ol>` : `<p>${esc(root.EmulatorSolutions?.windows?.[tool]?.text.split("===")[0] || text)}</p>`}${tool === "network" ? "<small>게이트웨이는 지문대로 입력합니다. 실제 통신 가능을 뜻하지 않습니다.</small>" : ""}</div></aside>`;
       return `<div class="emu-windows-grid"><details class="emu-tool-picker" ${pickerOpen ? "open" : ""}><summary class="emu-title">실습용 프로그램 목록 · 접기/펼치기</summary><div class="emu-tool-list">${tools.map(([group, items]) => `<h3>${group}</h3>${items.map(([id, label]) => `<button type="button" data-emu-tool="${id}" aria-pressed="${tool === id}"><i aria-hidden="true"></i>${label}${!["network", "dns", ...serverTools].includes(id) ? "<small>준비</small>" : ""}</button>`).join("")}`).join("")}</div></details><div class="emu-windows-surface">${tool ? `<div class="emu-workspace emu-problem-${problemPlacement}">${question}<div class="emu-work-area">${extra ? serviceController().render() : tool === "dns" ? dns.render() : windows.render()}<div class="emu-actions"><button type="button" data-emu-submit>답안 확인</button><button type="button" data-emu-tool="close">창 닫기</button></div>${resultPanel()}${authoredSolution("windows", tool)}</div></div>` : '<div class="emu-empty"><span aria-hidden="true">▦</span><h2>실습할 항목을 선택하세요</h2><p>네트워크 속성 · DNS · DHCP · IIS(FTP/웹) · 로컬 사용자 및 그룹 · 보안 정책 · 서비스를 연습할 수 있습니다.</p></div>'}</div></div>`;
     }
@@ -198,10 +208,10 @@
             ? "windows"
             : request === "router-ip"
               ? "router"
-              : ["launcher", "windows", "router", "mock", "dns"].includes(request)
+              : ["launcher", "windows", "router", "mock", "dns", "fullmock"].includes(request)
                 ? request
                 : "launcher";
-        if (["router", "mock", "windows", "launcher"].includes(next)) {
+        if (["router", "mock", "windows", "launcher", "fullmock"].includes(next)) {
           if (mode !== next) {
             results = null;
             submitted = false;
@@ -212,7 +222,7 @@
               selectedDevice = 1;
             }
           }
-          mode = next;
+          mode = next === "fullmock" && !allowFullMock ? "launcher" : next;
           if (mode === "mock") taskIndex = Math.min(taskIndex, 2);
         }
         if (request === "dns") {
@@ -222,22 +232,64 @@
         if (request === "ipv4") tool = "network";
       }
       stopTimer();
+      if (mode !== "fullmock") fullMock?.unmount();
       if (mode === "mock" && !deadline) deadline = Date.now() + 20 * 60 * 1000;
       if (!enabled) {
         main.innerHTML = '<h1>네트워크관리사 2급 전용 연습실</h1><a href="#exams">시험 선택</a>';
         return;
       }
-      main.innerHTML = `<div class="emu-page"><header class="emu-app-header"><div><span>브라우저 실기 연습 · 자체 모형</span><h1>${mode === "launcher" ? "실기 프로그램" : mode === "windows" ? "Windows 실습용 에뮬레이터" : mode === "mock" ? "라우터 모의고사" : "Router Emulator"}</h1></div><div>${mode !== "launcher" ? routeButton("launcher", "프로그램 선택") + `<button type="button" data-emu-sheet>문제지 띄우기 ▣</button>` : ""}<button type="button" data-emu-reset>${resetPending ? "정말 초기화" : "실습 초기화"}</button>${resetPending ? '<button type="button" data-emu-cancel-reset>취소</button>' : ""}</div></header>${resetPending ? '<p role="alert">현재 가상 장비와 답안이 초기화됩니다. 개인 학습 기록은 유지합니다. 다시 눌러 확인하세요.</p>' : ""}${mode === "launcher" ? launcher() : mode === "windows" ? windowsView() : routerView()}<footer class="emu-taskbar"><span>▦</span><span>Windows 10 스타일 · 실제 OS는 변경되지 않습니다.</span><a href="#lab/cable">UTP 제작</a></footer></div>`;
+      main.innerHTML = `<div class="emu-page"><header class="emu-app-header"><div><span>브라우저 실기 연습 · 자체 모형</span><h1>${mode === "launcher" ? "실기 프로그램" : mode === "windows" ? "Windows 실습용 에뮬레이터" : mode === "fullmock" ? "18문항 종합 모의고사" : mode === "mock" ? "라우터 모의고사" : "Router Emulator"}</h1></div><div>${mode !== "launcher" ? routeButton("launcher", "프로그램 선택") + `<button type="button" data-emu-sheet>문제지 띄우기 ▣</button>` : ""}<button type="button" data-emu-reset>${resetPending ? "정말 초기화" : "실습 초기화"}</button>${resetPending ? '<button type="button" data-emu-cancel-reset>취소</button>' : ""}</div></header>${resetPending ? '<p role="alert">현재 가상 장비와 답안이 초기화됩니다. 개인 학습 기록은 유지합니다. 다시 눌러 확인하세요.</p>' : ""}${mode === "launcher" ? launcher() : mode === "windows" ? windowsView() : mode === "fullmock" ? `<div class="full-mock-host">${fullMock.render()}</div>` : routerView()}<footer class="emu-taskbar"><span>▦</span><span>Windows 10 스타일 · 실제 OS는 변경되지 않습니다.</span><a href="#lab/cable">UTP 제작</a></footer></div>`;
+      if (mode === "fullmock") fullMock.mount(main.querySelector(".full-mock-host"));
       const popup = main.querySelector?.(".win-entry-dialog, .dns-subdialog, .server-dialog");
       popup?.querySelector?.("input:not(:disabled), button")?.focus?.({ preventScroll: true });
       if (mode === "launcher") questionSheet.close();
       else questionSheet.update(questionInfo());
       startTimer();
     }
+    function questionOptions() {
+      if (mode === "fullmock") return fullMock.questionInfo().options;
+      if (mode === "mock")
+        return data.router
+          .slice(0, 3)
+          .map((task, i) => ({ id: `mock:${i}`, label: `${i + 1}. ${task.title}` }));
+      return [
+        ...["network", "dns", "dhcp", "ftp", "web", "users", "policy", "services"].map((id) => ({
+          id: `windows:${id}`,
+          label: `Windows · ${exercises.describe(id).title}`,
+        })),
+        ...data.router.map((task, i) => ({
+          id: `router:${i}`,
+          label: `라우터 ${i + 1}. ${task.title}`,
+        })),
+      ];
+    }
+    function navigateQuestion(id) {
+      if (!questionOptions().some((option) => option.id === id)) return;
+      const [kind, value] = id.split(":");
+      if (kind === "full") {
+        fullMock.go(+value);
+        return;
+      }
+      if (kind === "windows") {
+        mode = "windows";
+        tool = ["ftp", "web"].includes(value) ? "iis" : value;
+        if (["policy", "services"].includes(value)) policy.activate(value);
+        else if (serverTools.includes(tool)) server.selectExercise(value);
+      } else {
+        mode = kind === "mock" ? "mock" : "router";
+        taskIndex = +value;
+        selectedDevice = activeTask().device;
+      }
+      results = null;
+      render();
+    }
     function questionInfo() {
+      if (mode === "fullmock") return fullMock.questionInfo();
       if (mode !== "windows") {
         const task = activeTask();
         return {
+          options: questionOptions(),
+          selectedId: `${mode === "mock" ? "mock" : "router"}:${taskIndex}`,
           title: `문제 ${taskIndex + 1} · ROUTER ${task.device} · ${task.variant ? "변형" : "고정"}`,
           text:
             (task.variant
@@ -250,6 +302,8 @@
       const info = exercises.describe(id);
       const authored = !info.variant && root.EmulatorSolutions?.windows?.[id]?.text.split("===")[0];
       return {
+        options: questionOptions(),
+        selectedId: `windows:${id}`,
         title: `${info.title} · ${info.variant ? "변형" : "고정"}`,
         text: authored || info.lines.map((line, i) => `${i + 1}. ${line}`).join("\n\n"),
       };
@@ -259,6 +313,13 @@
         questionSheet.open(questionInfo());
         return true;
       }
+      if (
+        mode === "fullmock" &&
+        !target.dataset.emuMode &&
+        !target.hasAttribute?.("data-emu-reset") &&
+        !target.hasAttribute?.("data-emu-cancel-reset")
+      )
+        return fullMock.handleClick(target);
       if (target.dataset.emuRouterExercise && mode === "router") {
         const kind = target.dataset.emuRouterExercise;
         if (kind === "question") {
@@ -341,6 +402,7 @@
           render();
           return true;
         }
+        fullMock?.reset();
         devices = Array.from({ length: 4 }, device);
         windows.reset();
         dns.reset();
@@ -443,6 +505,7 @@
       return false;
     }
     function handleChange(event) {
+      if (mode === "fullmock") return fullMock.handleChange(event);
       if (event.target.id === "emu-task-select") {
         const next = +event.target.value;
         if (Number.isInteger(next) && data.router[next]) {
@@ -471,6 +534,7 @@
       return false;
     }
     function handleSubmit(event) {
+      if (mode === "fullmock") return fullMock.handleSubmit(event);
       if (event.target.id === "emu-router-form") {
         event.preventDefault();
         if (mode === "mock" && submitted) return true;
@@ -533,10 +597,12 @@
       return false;
     }
     const handleInput = (event) => {
+      if (mode === "fullmock") return fullMock.handleInput(event);
       if (/^(lab-|dns-|emu-command)/.test(event.target.id || "")) dirty = true;
       return mode === "windows" && tool === "dns" && dns.handleInput(event, main);
     };
     const handleContextMenu = (event) => {
+      if (mode === "fullmock") return fullMock.handleContextMenu(event);
       if (mode !== "windows") return false;
       if (serverTools.includes(tool)) {
         if (!serviceController().handleContextMenu?.(event)) return false;
@@ -544,8 +610,27 @@
       render();
       return true;
     };
-    const hasWork = () => dirty || (mode === "mock" && !submitted);
+    const hasWork = () => dirty || (mode === "mock" && !submitted) || fullMock?.hasWork();
     return {
+      openTask(spec) {
+        results = null;
+        if (spec.windowsId) {
+          mode = "windows";
+          tool = ["ftp", "web"].includes(spec.windowsId) ? "iis" : spec.windowsId;
+          if (["policy", "services"].includes(tool)) policy.activate(tool);
+          else if (serverTools.includes(tool)) server.selectExercise(spec.windowsId);
+        } else {
+          mode = "router";
+          taskIndex = spec.routerIndex;
+          selectedDevice = activeTask().device;
+        }
+        render();
+      },
+      inspect() {
+        grade();
+        return results;
+      },
+      questionInfo,
       render,
       handleClick,
       handleChange,
@@ -556,6 +641,7 @@
       unmount() {
         stopTimer();
         questionSheet.close();
+        fullMock?.unmount();
       },
     };
   }

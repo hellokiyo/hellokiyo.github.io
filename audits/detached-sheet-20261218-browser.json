@@ -1,0 +1,250 @@
+[
+  {
+    "case": "독립 문제지 연결·고정 지문 표시",
+    "title": "문제지 · 윈도우 서버 DHCP 설정 · 고정",
+    "text": "1. 범위이름 : 네트워크관리사\n\n2. 설명 : 한국정보통신자격협회\n\n3. 분배할 주소 범위 : 192.168.106.1 ~ 192.168.106.254\n\n4. 제외할 주소 범위 : 192.168.106.2 ~ 192.168.106.25\n\n5. 임대기간 : 8일\n\n6. 서브넷 마스크 : 255.255.255.0 (24bit)\n\n7. 게이트웨이 : 192.168.106.1\n\n8. 예약 IP : 192.168.106.200 / 예약이름 : Example\n\n9. 예약 MAC주소 : ff-ff-ff-ff-ff-ff / 설명 : 예약\n\n10. 모두 설정한 뒤 활성화하시오."
+  },
+  {
+    "case": "DHCP 변형",
+    "sheet": "1. 범위이름 : 연습범위64\n\n2. 설명 : 한국정보통신자격협회\n\n3. 분배할 주소 범위 : 192.168.64.10 ~ 192.168.64.240\n\n4. 제외할 주소 범위 : 192.168.64.20 ~ 192.168.64.35\n\n5. 임대기간 : 3일\n\n6. 서브넷 마스크 : 255.255.255.0 (24bit)\n\n7. 게이트웨이 : 192.168.64.1\n\n8. 예약 IP : 192.168.64.200 / 예약이름 : PC64\n\n9. 예약 MAC주소 : 02-00-00-00-00-40 / 설명 : 예약\n\n10. 모두 설정한 뒤 활성화하시오.",
+    "result": "설정 확인 · 9/9조건\n\n✓ 범위 이름·설명\n\n✓ 분배 범위\n\n✓ 제외 범위\n\n✓ 임대 기간\n\n✓ 마스크 /길이\n\n✓ 게이트웨이\n\n✓ 예약 이름·IP\n\n✓ 예약 MAC·설명\n\n✓ 범위 활성화\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "DHCP 고정",
+    "sheet": "1. 범위이름 : 네트워크관리사\n\n2. 설명 : 한국정보통신자격협회\n\n3. 분배할 주소 범위 : 192.168.106.1 ~ 192.168.106.254\n\n4. 제외할 주소 범위 : 192.168.106.2 ~ 192.168.106.25\n\n5. 임대기간 : 8일\n\n6. 서브넷 마스크 : 255.255.255.0 (24bit)\n\n7. 게이트웨이 : 192.168.106.1\n\n8. 예약 IP : 192.168.106.200 / 예약이름 : Example\n\n9. 예약 MAC주소 : ff-ff-ff-ff-ff-ff / 설명 : 예약\n\n10. 모두 설정한 뒤 활성화하시오.",
+    "result": "설정 확인 · 9/9조건\n\n✓ 범위 이름·설명\n\n✓ 분배 범위\n\n✓ 제외 범위\n\n✓ 임대 기간\n\n✓ 마스크 /길이\n\n✓ 게이트웨이\n\n✓ 예약 이름·IP\n\n✓ 예약 MAC·설명\n\n✓ 범위 활성화\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "ftp fixed",
+    "sheet": "1. FTP 사이트 이름 : ICQA\n\n2. 실제경로 : C:\\inetpub\\ftproot\n\n3. IP주소 : 192.168.100.10 / 포트 : 2121\n\n4. 액세스 허용 : 익명 사용자 (읽기 권한만)\n\n5. 액세스 거부 IP주소 : 200.115.100.0/24\n\n6. 최대 연결 수 메시지 : 최대 접속 인원수를 초과하였습니다.",
+    "result": "설정 확인 · 5/5조건\n\n✓ 사이트 이름·경로\n\n✓ 바인딩 IP·포트\n\n✓ 익명 인증·읽기만\n\n✓ 거부 IP /길이\n\n✓ 최대 연결 수 메시지\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "ftp values",
+    "sheet": "1. FTP 사이트 이름 : Practice62\n\n2. 실제경로 : C:\\inetpub\\ftproot\n\n3. IP주소 : 192.168.62.10 / 포트 : 2146\n\n4. 액세스 허용 : 익명 사용자 (읽기 권한만)\n\n5. 액세스 거부 IP주소 : 198.51.62.0/24\n\n6. 최대 연결 수 메시지 : 최대 접속 인원수를 초과하였습니다.",
+    "result": "설정 확인 · 5/5조건\n\n✓ 사이트 이름·경로\n\n✓ 바인딩 IP·포트\n\n✓ 익명 인증·읽기만\n\n✓ 거부 IP /길이\n\n✓ 최대 연결 수 메시지\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "web fixed",
+    "sheet": "1. 웹사이트 이름 : ICQA\n\n2. 실제 경로 : C:\\inetpub\\ftproot\n\n3. 웹사이트 IP 주소 : 192.168.100.10\n\n4. 포트 : 80\n\n5. 호스트 이름 : http://www.icqa.or.kr\n\n6. 액세스 허용 IP 주소 : 192.168.100.0/24",
+    "result": "설정 확인 · 4/4조건\n\n✓ 사이트 이름·경로\n\n✓ 바인딩 IP·포트\n\n✓ 호스트 이름\n\n✓ 허용 IP /길이\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "web values",
+    "sheet": "1. 웹사이트 이름 : Practice80\n\n2. 실제 경로 : C:\\inetpub\\ftproot\n\n3. 웹사이트 IP 주소 : 192.168.80.10\n\n4. 포트 : 8063\n\n5. 호스트 이름 : http://www.practice80.example\n\n6. 액세스 허용 IP 주소 : 192.168.80.0/24",
+    "result": "설정 확인 · 4/4조건\n\n✓ 사이트 이름·경로\n\n✓ 바인딩 IP·포트\n\n✓ 호스트 이름\n\n✓ 허용 IP /길이\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "사용자 fixed",
+    "sheet": "1. ID : ICQA\n\n2. Password : 제공된 연습 암호 (새 사용자 창에서 확인)\n\n3. 전체 이름 : 전체관리자\n\n4. 설명 : 한국정보통신자격협회\n\n5. 사용자가 암호를 변경할 수 없음\n\n6. 암호 사용 기간 제한 없음\n\n7. 소속그룹 : Administrators\n\n8. 홈 폴더 로컬경로 : C:\\icqa",
+    "result": "설정 확인 · 7/7조건\n\n✓ ID·연습 암호\n\n✓ 전체 이름·설명\n\n✓ 암호 변경 불가\n\n✓ 암호 기간 제한 없음\n\n✓ 소속 그룹\n\n✓ 로컬 경로\n\n✓ 계정 사용 가능\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "사용자 values",
+    "sheet": "1. ID : User90\n\n2. Password : 제공된 연습 암호 (새 사용자 창에서 확인)\n\n3. 전체 이름 : 연습관리자90\n\n4. 설명 : 한국정보통신자격협회\n\n5. 사용자가 암호를 변경할 수 없음\n\n6. 암호 사용 기간 제한 없음\n\n7. 소속그룹 : Administrators\n\n8. 홈 폴더 로컬경로 : C:\\practice90",
+    "result": "설정 확인 · 7/7조건\n\n✓ ID·연습 암호\n\n✓ 전체 이름·설명\n\n✓ 암호 변경 불가\n\n✓ 암호 기간 제한 없음\n\n✓ 소속 그룹\n\n✓ 로컬 경로\n\n✓ 계정 사용 가능\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "정책 fixed",
+    "sheet": "1. 패스워드는 최소 10일에서 최대 20일 사용\n\n2. 로그온 3번 실패 시 30분간 계정 잠금\n\n3. 계정 잠금 수를 원래대로 설정하는 시간 : 30분 (연습 보충 조건)",
+    "result": "설정 확인 · 5/5조건\n\n✓ 최소 암호 사용 기간 · 10 일\n\n✓ 최대 암호 사용 기간 · 20 일\n\n✓ 계정 잠금 임계값 · 3 번의 잘못된 로그온 시도\n\n✓ 계정 잠금 기간 · 30 분\n\n✓ 다음 시간 후 계정 잠금 수를 원래대로 설정 · 30 분\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "정책 values",
+    "sheet": "1. 패스워드는 최소 6일에서 최대 45일 사용\n\n2. 로그온 8번 실패 시 60분간 계정 잠금\n\n3. 계정 잠금 수를 원래대로 설정하는 시간 : 60분 (연습 보충 조건)",
+    "result": "설정 확인 · 5/5조건\n\n✓ 최소 암호 사용 기간 · 6 일\n\n✓ 최대 암호 사용 기간 · 45 일\n\n✓ 계정 잠금 임계값 · 8 번의 잘못된 로그온 시도\n\n✓ 계정 잠금 기간 · 60 분\n\n✓ 다음 시간 후 계정 잠금 수를 원래대로 설정 · 60 분\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "서비스 fixed",
+    "sheet": "1. 원격 사용자가 Telnet을 이용하여 파일을 삭제하여 왔으나 정책이 변경되어 원격 사용자가 더 이상 로그온 할 필요가 없어졌다.\n\n2. 해당 기능을 중지시키고, 다시 시작할 수 없게 설정하시오.\n\n3. 구형 문제 재현입니다. 현재 Windows에 Telnet 서버가 있다고 가정하지 않습니다.",
+    "result": "설정 확인 · 2/2조건\n\n✓ Telnet 중지\n\n✓ Telnet 시작 유형 · 사용 안 함\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "서비스 values",
+    "sheet": "1. Windows Time 서비스를 더 이상 사용하지 않는 테스트 서버입니다.\n\n2. 서비스를 중지하고, 시작 유형을 ‘사용 안 함’으로 설정하시오.\n\n3. 자체 제작 예제입니다. 실제 PC의 서비스를 끄라는 안내가 아닙니다.",
+    "result": "설정 확인 · 2/2조건\n\n✓ Windows Time 중지\n\n✓ Windows Time 시작 유형 · 사용 안 함\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "TCP/IP fixed",
+    "sheet": "문제 1) 네트워크 환경에 <제시문제>와 같이 ip주소와 서브넷마스크를 추가하시오.\n\n- IP Address : 10101100.00010000.10010110.01110011\n- Subnet Mask : 22bit\n\n<추가 설정사항>\n- Default Gateway : 192.169.100.254\n- DNS Servers : 200.100.100.200\n- 추가 Gateway : 192.168.100.253\n- 보조 DNS Servers : 201.100.100.201\n\n",
+    "result": "설정 확인 · 6/6조건\n\n✓ ip · 172.16.150.115\n\n✓ mask · 255.255.252.0\n\n✓ gateway · 192.169.100.254\n\n✓ dns · 200.100.100.200\n\n✓ gateway2 · 192.168.100.253\n\n✓ dns2 · 201.100.100.201\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "TCP/IP values",
+    "sheet": "1. IP 주소 : 192.168.24.100\n\n2. 서브넷 마스크 : 255.255.255.0\n\n3. 기본 게이트웨이 : 192.168.24.1\n\n4. DNS : 203.0.113.53\n\n5. 추가 게이트웨이 : 192.168.24.2\n\n6. 보조 DNS : 203.0.113.54",
+    "result": "설정 확인 · 6/6조건\n\n✓ ip · 192.168.24.100\n\n✓ mask · 255.255.255.0\n\n✓ gateway · 192.168.24.1\n\n✓ dns · 203.0.113.53\n\n✓ gateway2 · 192.168.24.2\n\n✓ dns2 · 203.0.113.54\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "TCP/IP 변형 보조 DNS 고의 오답",
+    "result": "설정 확인 · 5/6조건\n\n✓ ip · 192.168.24.100\n\n✓ mask · 255.255.255.0\n\n✓ gateway · 192.168.24.1\n\n✓ dns · 203.0.113.53\n\n✓ gateway2 · 192.168.24.2\n\n× dns2 · 203.0.113.54\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "DNS fixed",
+    "sheet": "문제1 )관리도구에 <제시문제>와 같이 DNS 서버를 설정하시오. @IN SOA ns.icqa.or.kr admin.icqa.or.kr(\n10 ; Serial\n15분 ; Resfresh\n10분 ; Retry\n1일 ; Expire\n1시간 ); Minimum\n\n\nwww IN A 192.168.100.20\nftp IN CNAME www\n\n",
+    "result": "설정 확인 · 4/4조건\n\n✓ 정방향 영역 icqa.or.kr\n\n✓ SOA · 서버·책임자·일련번호·시간\n\n✓ www A 192.168.100.20\n\n✓ ftp CNAME www.icqa.or.kr\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "DNS values",
+    "sheet": "1. 정방향 영역 : practice84.example\n\n2. SOA 주 서버 : ns.practice84.example / 책임자 : admin.practice84.example\n\n3. 일련번호 : 84\n\n4. 새로 고침 : 6분 / 다시 시도 : 6분\n\n5. 만료 : 1일 / 최소 TTL : 1시간\n\n6. www A : 192.168.84.20\n\n7. ftp CNAME : www.practice84.example",
+    "result": "설정 확인 · 4/4조건\n\n✓ 정방향 영역 practice84.example\n\n✓ SOA · 서버·책임자·일련번호·시간\n\n✓ www A 192.168.84.20\n\n✓ ftp CNAME www.practice84.example\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 1 fixed",
+    "sheet": "문제1) ROUTER 1의 FastEthernet 0/0dml IP를 192.168.0.100/24로 설정하시오.\n(완료된 설정은 startup-config에 저장하시오.)\n\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 4/4조건\n\n✓ IP·서브넷 마스크 · copy running-config startup-config로 저장\n\n✓ IP·서브넷 마스크 · FastEthernet0/0 · IP 주소\n\n✓ IP·서브넷 마스크 · FastEthernet0/0 · 서브넷 마스크\n\n✓ IP·서브넷 마스크 · FastEthernet0/0 · 포트 활성화\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 2 fixed",
+    "sheet": "문제 1)ROUTER2의 Serial 2/0의 대역폭을 2048로 설정하시오. \n(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)\n⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기\n\nROUTER 2에서 작업하기\n\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 2/2조건\n\n✓ 대역폭 · copy running-config startup-config로 저장\n\n✓ 대역폭 · Serial2/0 · 대역폭\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 3 fixed",
+    "sheet": "문제2) ROUTER1의 Serial 2/0의 클럭 속도를 72K로 설정하시오.\n(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)\n⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기\n\n\nROUTER 1에서 작업하기\n\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 2/2조건\n\n✓ 클럭 속도 · copy running-config startup-config로 저장\n\n✓ 클럭 속도 · Serial2/0 · 클럭 속도\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 4 fixed",
+    "sheet": "문제1) FastEthernet 0/0의 Description을 설정하시오.\nDescription : ICQA\n(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)\n⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기\n\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 2/2조건\n\n✓ 인터페이스 주석 · copy running-config startup-config로 저장\n\n✓ 인터페이스 주석 · FastEthernet0/0 · 주석\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 5 fixed",
+    "sheet": "문제 1) ROUTER1의 Serial 2/0을 사용가능하게 IP 주소를 192.168.0.101/24와 두번째 IP 192.168.0.102/24로 설정하고 활성화 하시오.\n(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)\n⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기\n\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 5/5조건\n\n✓ 보조 IP · copy running-config startup-config로 저장\n\n✓ 보조 IP · Serial2/0 · IP 주소\n\n✓ 보조 IP · Serial2/0 · 서브넷 마스크\n\n✓ 보조 IP · Serial2/0 · 포트 활성화\n\n✓ 보조 IP · Serial2/0 · 보조 IP\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 6 fixed",
+    "sheet": "문제1) ROUTER1 Telnet에 접근하는 Password를 [연습값 가림]로 설정하고 로그인 하시오.\n(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)\n⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기\n(로그인을 하라는 말이 없어도 텔넷 패스워드 설정하는 문제는 무조건 로그인을 해야하는 문제입니다. 웬만하면 로그인과 활성화는 설정하신다고해서 오답처리가 되지 않으니 애매하다 싶으면 그냥 설정하시기 바랍니다.)\n\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 3/3조건\n\n✓ Telnet 암호·로그인 · copy running-config startup-config로 저장\n\n✓ Telnet 암호·로그인 · 0 4 · 연습 암호\n\n✓ Telnet 암호·로그인 · 0 4 · 로그인\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 7 fixed",
+    "sheet": "문제 1) 텔넷 연결 후 3분 50초 동안 입력이 없으면 세션이 자동 종료되도록 설정하시오.\n(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)\n⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기\n(로그인을 하라는 말이 없어도 텔넷 패스워드 설정하는 문제는 무조건 로그인을 해야하는 문제입니다. 웬만하면 로그인과 활성화는 설정하신다고해서 오답처리가 되지 않으니 애매하다 싶으면 그냥 설정하시기 바랍니다.)\n\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 2/2조건\n\n✓ 자동 종료 · copy running-config startup-config로 저장\n\n✓ 자동 종료 · 0 4 · 자동 종료\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 8 fixed",
+    "sheet": "문제 1 ) ROUTER1 console 0의 패스워드를 [연습값 가림]로 설정하고 로그인하시오. \n(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)\n⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기\n(로그인을 하라는 말이 없어도 텔넷 패스워드 설정하는 문제는 무조건 로그인을 해야하는 문제입니다. 웬만하면 로그인과 활성화는 설정하신다고해서 오답처리가 되지 않으니 애매하다 싶으면 그냥 설정하시기 바랍니다.)\n\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 3/3조건\n\n✓ 콘솔 암호·로그인 · copy running-config startup-config로 저장\n\n✓ 콘솔 암호·로그인 · console 0 · 연습 암호\n\n✓ 콘솔 암호·로그인 · console 0 · 로그인\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 9 fixed",
+    "sheet": "문제1) ROUTER1 Serial 2/0을 활성화 시키시오.\n(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)\n⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기\n(로그인을 하라는 말이 없어도 텔넷 패스워드 설정하는 문제는 무조건 로그인을 해야하는 문제입니다. 웬만하면 로그인과 활성화는 설정하신다고해서 오답처리가 되지 않으니 애매하다 싶으면 그냥 설정하시기 바랍니다.)\n\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 2/2조건\n\n✓ 포트 활성화 · copy running-config startup-config로 저장\n\n✓ 포트 활성화 · Serial2/0 · 포트 활성화\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 10 fixed",
+    "sheet": "문제1) Hostname을 network2로 변경하고 console 0의 password를 [연습값 가림]로 변경 후 로그인하시오.\n(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)\n⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기\n(로그인을 하라는 말이 없어도 텔넷 패스워드 설정하는 문제는 무조건 로그인을 해야하는 문제입니다. 웬만하면 로그인과 활성화는 설정하신다고해서 오답처리가 되지 않으니 애매하다 싶으면 그냥 설정하시기 바랍니다.)\n\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 4/4조건\n\n✓ 호스트 이름·콘솔 · copy running-config startup-config로 저장\n\n✓ 호스트 이름·콘솔 · 호스트 이름\n\n✓ 호스트 이름·콘솔 · console 0 · 연습 암호\n\n✓ 호스트 이름·콘솔 · console 0 · 로그인\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 11 fixed",
+    "sheet": "문제1) 인터페이스 정보를 확인하고 저장하시오.\n(완료된 설정은 'Router#copy running-config startup-config 를 사용하여 startup-config에 저장하고 이외 저장 명령어는 사용금지)\n⚠️저장 명령어는 모든 문제가 동일하기 때문에 설정 명령어만 숙지위주로 가기\n(로그인을 하라는 말이 없어도 텔넷 패스워드 설정하는 문제는 무조건 로그인을 해야하는 문제입니다. 웬만하면 로그인과 활성화는 설정하신다고해서 오답처리가 되지 않으니 애매하다 싶으면 그냥 설정하시기 바랍니다.)\n\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 2/2조건\n\n✓ 인터페이스 정보 · copy running-config startup-config로 저장\n\n✓ 인터페이스 정보 · 정보 확인 명령\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 12 fixed",
+    "sheet": "문제2) 접속한 사용자 정보를 확인하고 저장하시오.\n\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 2/2조건\n\n✓ 접속 사용자 · copy running-config startup-config로 저장\n\n✓ 접속 사용자 · 정보 확인 명령\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 13 fixed",
+    "sheet": "문제3) 라우팅 테이블 정보를 확인하고 저장하시오\n\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 2/2조건\n\n✓ 라우팅 테이블 · copy running-config startup-config로 저장\n\n✓ 라우팅 테이블 · 정보 확인 명령\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 14 fixed",
+    "sheet": "문제4) 플래쉬 내용을 확인하고 저장하시오.\n\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 2/2조건\n\n✓ 플래시 목록 · copy running-config startup-config로 저장\n\n✓ 플래시 목록 · 정보 확인 명령\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 15 fixed",
+    "sheet": "문제5) 프로세스 정보를 확인하고 저장하시오.\n\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 2/2조건\n\n✓ 프로세스 정보 · copy running-config startup-config로 저장\n\n✓ 프로세스 정보 · 정보 확인 명령\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 16 fixed",
+    "sheet": "문제 1) 기본 게이트웨이를 설정하시오. IP : 192.168.0.10(완료된 설정은 startup-config에 저장하시오.)\n\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 2/2조건\n\n✓ 기본 게이트웨이 · copy running-config startup-config로 저장\n\n✓ 기본 게이트웨이 · 기본 게이트웨이\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 17 fixed",
+    "sheet": "문제 2) ROUTER1의 DHCP 네트워크를 192.168.100.0/24 서버이름은 'icqa'로 설정하시오.\n\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 3/3조건\n\n✓ DHCP 네트워크·서버 이름 · copy running-config startup-config로 저장\n\n✓ DHCP 네트워크·서버 이름 · DHCP pool 이름\n\n✓ DHCP 네트워크·서버 이름 · DHCP 네트워크·마스크\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 1 values",
+    "sheet": "FastEthernet0/0의 IP를 192.168.85.100/24로 설정하고 활성화하시오.\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 4/4조건\n\n✓ IP·서브넷 마스크 · copy running-config startup-config로 저장\n\n✓ IP·서브넷 마스크 · FastEthernet0/0 · IP 주소\n\n✓ IP·서브넷 마스크 · FastEthernet0/0 · 서브넷 마스크\n\n✓ IP·서브넷 마스크 · FastEthernet0/0 · 포트 활성화\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 2 values",
+    "sheet": "Serial2/0의 대역폭을 8192Kbit/s로 설정하시오.\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 2/2조건\n\n✓ 대역폭 · copy running-config startup-config로 저장\n\n✓ 대역폭 · Serial2/0 · 대역폭\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 3 values",
+    "sheet": "Serial2/0의 클럭 속도를 64Kbit/s로 설정하시오.\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 2/2조건\n\n✓ 클럭 속도 · copy running-config startup-config로 저장\n\n✓ 클럭 속도 · Serial2/0 · 클럭 속도\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 4 values",
+    "sheet": "FastEthernet0/0의 Description을 Lab58로 설정하시오. 대소문자를 구분합니다.\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 2/2조건\n\n✓ 인터페이스 주석 · copy running-config startup-config로 저장\n\n✓ 인터페이스 주석 · FastEthernet0/0 · 주석\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 5 values",
+    "sheet": "Serial2/0의 기본 IP를 192.168.74.101/24, 보조 IP를 192.168.74.102/24로 설정하고 활성화하시오.\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 5/5조건\n\n✓ 보조 IP · copy running-config startup-config로 저장\n\n✓ 보조 IP · Serial2/0 · IP 주소\n\n✓ 보조 IP · Serial2/0 · 서브넷 마스크\n\n✓ 보조 IP · Serial2/0 · 포트 활성화\n\n✓ 보조 IP · Serial2/0 · 보조 IP\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 6 values",
+    "sheet": "VTY 0~4의 연습용 암호를 [연습값 가림]로 설정하고 login을 적용하시오.\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 3/3조건\n\n✓ Telnet 암호·로그인 · copy running-config startup-config로 저장\n\n✓ Telnet 암호·로그인 · 0 4 · 연습 암호\n\n✓ Telnet 암호·로그인 · 0 4 · 로그인\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 7 values",
+    "sheet": "VTY 0~4에서 입력이 9분 21초 동안 없으면 자동 종료되도록 설정하시오.\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 2/2조건\n\n✓ 자동 종료 · copy running-config startup-config로 저장\n\n✓ 자동 종료 · 0 4 · 자동 종료\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 8 values",
+    "sheet": "console 0의 연습용 암호를 [연습값 가림]로 설정하고 login을 적용하시오.\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 3/3조건\n\n✓ 콘솔 암호·로그인 · copy running-config startup-config로 저장\n\n✓ 콘솔 암호·로그인 · console 0 · 연습 암호\n\n✓ 콘솔 암호·로그인 · console 0 · 로그인\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 9 values",
+    "sheet": "FastEthernet0/0을 활성화하시오.\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 2/2조건\n\n✓ 포트 활성화 · copy running-config startup-config로 저장\n\n✓ 포트 활성화 · FastEthernet0/0 · 포트 활성화\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 10 values",
+    "sheet": "Hostname을 Router86로, console 0의 연습용 암호를 [연습값 가림]로 설정하고 login을 적용하시오.\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 4/4조건\n\n✓ 호스트 이름·콘솔 · copy running-config startup-config로 저장\n\n✓ 호스트 이름·콘솔 · 호스트 이름\n\n✓ 호스트 이름·콘솔 · console 0 · 연습 암호\n\n✓ 호스트 이름·콘솔 · console 0 · 로그인\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 16 values",
+    "sheet": "기본 게이트웨이를 192.168.36.10으로 설정하고 startup-config에 저장하시오.\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 2/2조건\n\n✓ 기본 게이트웨이 · copy running-config startup-config로 저장\n\n✓ 기본 게이트웨이 · 기본 게이트웨이\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "라우터 17 values",
+    "sheet": "ROUTER1의 DHCP 네트워크를 192.168.22.0/24, 서버이름(pool 이름)을 'pool22'로 설정하고 startup-config에 저장하시오.\n\n완료된 설정은 startup-config에 저장하시오.",
+    "result": "설정 확인 · 3/3조건\n\n✓ DHCP 네트워크·서버 이름 · copy running-config startup-config로 저장\n\n✓ DHCP 네트워크·서버 이름 · DHCP pool 이름\n\n✓ DHCP 네트워크·서버 이름 · DHCP 네트워크·마스크\n\n자체 예제 조건 확인입니다. 공식 시험 점수가 아닙니다."
+  },
+  {
+    "case": "종합18문항80분 직접풀이·제출",
+    "result": "자체 환산 100.0 / 100점\n\n공식 시험 점수·합격 보장이 아닙니다. 번호를 눌러 문항별 결과를 확인하세요.\n\n정답 · 6.5/6.5점\n\n✓ T568B 핀1~8 순서",
+    "correctedNetwork": "자체 환산 100.0 / 100점\n\n공식 시험 점수·합격 보장이 아닙니다. 번호를 눌러 문항별 결과를 확인하세요.\n\n정답 · 5.5/5.5점\n\n✓ ip · 172.16.150.115\n\n✓ mask · 255.255.252.0\n\n✓ gateway · 192.168.100.254\n\n✓ dns · 200.100.100.200\n\n✓ gateway2 · 192.168.100.253\n\n✓ dns2 · 201.100.100.201",
+    "retainedWires": true
+  },
+  {
+    "case": "분리창 직접 선택·이전·다음",
+    "result": "DHCP→FTP(다음)→DHCP(이전), router:16 직접 선택 확인"
+  },
+  {
+    "case": "종합시험 제출 잠금",
+    "result": "full-answer-gate의 inert 속성 확인, 제출 후 문항 이동 확인"
+  }
+]

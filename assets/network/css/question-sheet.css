@@ -1,0 +1,66 @@
+body {
+  margin: 24px;
+  color: #222;
+  background: #fff;
+  font:
+    15px/1.8 "Malgun Gothic",
+    system-ui,
+    sans-serif;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #bbb;
+  padding-bottom: 12px;
+}
+button {
+  background: #f8f8f8;
+  color: #222;
+  border: 1px solid #aaa;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+button:hover {
+  color: #fff;
+  background: #0078d4;
+}
+h1 {
+  font-size: 18px;
+}
+pre {
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#sheet-status {
+  color: #626262;
+  font-size: 12px;
+}
+@media print {
+  header button,
+  #sheet-status {
+    display: none;
+  }
+}
+nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+nav label {
+  flex: 1;
+  min-width: 160px;
+}
+nav select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 5px;
+}
+@media print {
+  nav {
+    display: none;
+  }
+}

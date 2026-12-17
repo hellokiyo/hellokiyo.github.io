@@ -77,6 +77,7 @@ test("모의고사는 첫 화면부터20분이며 시간 만료·이탈 시 타�
     EmulatorExercises: { create: () => ({}) },
     EmulatorQuestionSheet: { create: () => ({ update() {}, close() {} }) },
     EmulatorPolicy: { create: () => ({}) },
+    FullPracticalMock: { create: () => ({ unmount() {} }) },
   };
   vm.runInNewContext(fs.readFileSync("assets/network/pages/emulator-page.js", "utf8"), {
     window,

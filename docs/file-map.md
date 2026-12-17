@@ -181,3 +181,9 @@
 - `assets/network/ui/emulator-policy.js`: 정책·서비스 모형/초안/검사.
 - `assets/network/ui/emulator-question-sheet.js`: 떠 있는 문제지 DOM·이동·분리창·정리.
 - `tests/test-emulator-server.cjs`·`tests/test-emulator-policy.cjs`: 취소/적용 경계·변형 정합성·라우터 저장 검증.
+
+### v55 추가
+
+- `assets/network/ui/question-sheet.html`·`question-sheet.js`·`assets/network/css/question-sheet.css`: 분리 문제지와 직접 탐색.
+- `assets/network/pages/full-practical-mock.js`:18문항·80분·독립 실습 인스턴스·상태보존·전체채점.
+- `tests/test-question-sheet.cjs`·`tests/test-full-practical-mock.cjs`: 메시지 경계와 타이머/제출/재시작.

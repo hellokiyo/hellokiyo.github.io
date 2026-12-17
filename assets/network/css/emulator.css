@@ -975,7 +975,8 @@
   flex-wrap: wrap;
   margin-top: 5px;
 }
-.emu-floating-sheet button {
+.emu-floating-sheet button,
+.emu-floating-sheet a {
   cursor: pointer;
   border: 1px solid #aebac5;
   background: #fff;
@@ -983,7 +984,8 @@
   font: inherit;
   padding: 3px 7px;
 }
-.emu-floating-sheet button:hover {
+.emu-floating-sheet button:hover,
+.emu-floating-sheet a:hover {
   color: white;
   background: #0078d4;
 }
@@ -1007,6 +1009,102 @@
 }
 .emu-floating-sheet header:focus-visible {
   outline: 2px solid #0078d4;
+}
+.emu-sheet-navigation {
+  display: flex;
+  align-items: end;
+  gap: 5px;
+  padding: 8px;
+}
+.emu-sheet-navigation label {
+  min-width: 0;
+  flex: 1;
+  font-size: 11px;
+}
+.emu-sheet-navigation select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 5px;
+  color: #222;
+  background: #fff;
+}
+.full-mock-host {
+  padding: 16px;
+}
+.full-mock-intro {
+  max-width: 720px;
+  margin: 20px auto;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #b9c9d6;
+}
+.full-mock > header,
+.full-mock > footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+}
+.full-mock > nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 10px 0;
+}
+.full-mock > nav button[aria-current="step"] {
+  background: #0078d4;
+  color: #fff;
+}
+.full-question-slot {
+  background: #fff;
+  padding: 12px;
+  border: 1px solid #bdc9d4;
+}
+.full-practice-question .emu-app-header,
+.full-practice-question .emu-taskbar,
+.full-practice-question .emu-tool-picker,
+.full-practice-question .emu-exercise-controls,
+.full-practice-question .emu-task-select,
+.full-practice-question .emu-exam-tabs,
+.full-practice-question .emu-authored-help,
+.full-practice-question .emu-actions {
+  display: none;
+}
+.full-practice-question [data-emu-exercise],
+.full-practice-question [data-server-action="close-window"],
+.full-practice-question [data-dns-action="close"],
+.full-practice-question [data-policy-action="close"] {
+  display: none;
+}
+.full-practice-question .emu-windows-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.full-practice-question .emu-page {
+  border: 0;
+}
+.full-wire-palette,
+.full-wire-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 12px 0;
+}
+.full-wire-palette span {
+  cursor: grab;
+  padding: 8px;
+  border: 1px solid #aab7c0;
+  background: #f2f6f9;
+}
+.full-wire-slots label {
+  width: 90px;
+}
+.full-wire-slots select,
+.full-short-answer {
+  display: block;
+  max-width: 100%;
+  padding: 8px;
 }
 @media (max-width: 1100px) {
   .emu-problem-side {

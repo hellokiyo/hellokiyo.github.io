@@ -216,3 +216,7 @@ LabWindows의 applied/pending/draft/advanced는 상위적용/프로토콜/고급
 ## 2026-12-18 실습 확장
 
 Windows 고정/변형 목표와 지문은 EmulatorExercises가 소유한다. DHCP/IIS/사용자는 EmulatorServer, 정책/서비스는 EmulatorPolicy가 임시 상태를 소유하고 조립부가 공통 채점 출력만 담당한다. EmulatorQuestionSheet는 문제 텍스트와 DOM 수명만 소유한다. [실습 책임과 남은 부채](emulator-workspace.md).
+
+### v55 종합시험의 재사용 경계
+
+FullPracticalMock은 독립 EmulatorPage의 openTask/inspect/questionInfo API로 조작·채점을 재사용하며 시간·문항별배점·제출잠금은 직접 소유한다. 분리창은 동일출처 opener 메시지만 표시하고 허용ID만 이동 요청한다. 개인 기록 저장 규칙은 변경하지 않았다.
