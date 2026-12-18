@@ -25,8 +25,8 @@
     items = R.catalog(D, Q);
   try {
     const old = localStorage.getItem(KEY);
-    if (old && !localStorage.getItem(KEY + ":before-adaptive"))
-      localStorage.setItem(KEY + ":before-adaptive", old);
+    if (old && !localStorage.getItem(KEY + ":before-original-v57"))
+      localStorage.setItem(KEY + ":before-original-v57", old);
   } catch {}
   const $ = (selector, root = document) => root.querySelector(selector);
   const { escapeHTML: esc, empty } = window.PageUI;

@@ -303,7 +303,7 @@
         const url = source(record);
         if (record.local) previewUrl = url;
         if (ext === "pdf")
-          content.innerHTML = `<iframe class="materials-pdf-preview" src="${escape(url)}" title="${escape(record.title)} PDF 미리보기"></iframe><p class="fine-print">PDF가 표시되지 않으면 원본 내려받기로 확인하세요.</p>`;
+          content.innerHTML = `<iframe class="materials-pdf-preview" sandbox="allow-downloads" referrerpolicy="no-referrer" src="${escape(url)}" title="${escape(record.title)} PDF 미리보기"></iframe><p class="fine-print">PDF가 표시되지 않으면 신뢰할 수 있는 원본인지 확인한 뒤 내려받아 보세요.</p>`;
         else
           content.innerHTML = `<img class="materials-image-preview" src="${escape(url)}" alt="${escape(record.title)}">`;
       }

@@ -1,0 +1,22 @@
+{
+  "scope": "localhost HTTP preview, not production",
+  "mainCsp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'",
+  "detachedConnected": "문제지를 새 창으로 분리했습니다. 문제를 바꾸면 함께 갱신됩니다.",
+  "childHeading": "2/18 · 라우터 · 접속 사용자",
+  "mainErrors": [],
+  "childErrors": [
+    {
+      "level": "error",
+      "message": "Electron sandboxed_renderer.bundle.js script failed to run",
+      "timestamp": "2026-12-18T07:34:51.709Z",
+      "url": "node:electron/js2c/sandbox_bundle"
+    },
+    {
+      "level": "error",
+      "message": "TypeError: object null is not iterable (cannot read property Symbol(Symbol.iterator))\n    at Object.invokeSync (node:electron/js2c/sandbox_bundle:2:48649)\n    at node:electron/js2c/sandbox_bundle:2:152935\n    at node:electron/js2c/sandbox_bundle:2:153988\n    at ___electron_webpack_init__ (node:electron/js2c/sandbox_bundle:2:153992)\n    at node:electron/js2c/sandbox_bundle:2:154115",
+      "timestamp": "2026-12-18T07:34:51.709Z",
+      "url": "node:electron/js2c/sandbox_bundle"
+    }
+  ],
+  "fileProtocolCheck": "Blocked by browser tool URL policy; no alternate route attempted"
+}

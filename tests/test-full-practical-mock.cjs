@@ -18,10 +18,15 @@ function fixture() {
     document: { createElement: node },
     EmulatorExercises: { create: () => ({ describe: (id) => ({ title: id }) }) },
   };
+  vm.runInNewContext(fs.readFileSync("assets/network/data/mock-stations.js", "utf8"), { window });
   vm.runInNewContext(fs.readFileSync("assets/network/pages/full-practical-mock.js", "utf8"), {
     window,
     setInterval: (fn) => ((tick = fn), 1),
     clearInterval: () => cleared++,
+  });
+  vm.runInNewContext(fs.readFileSync("assets/network/data/mock-variants.js", "utf8"), { window });
+  vm.runInNewContext(fs.readFileSync("assets/network/data/emulator-exercises.js", "utf8"), {
+    window,
   });
   const practice = {
     openTask() {},
@@ -107,4 +112,75 @@ test("제출 후 문항 이동은 가능하고 새 시험은 제출·타이머�
   assert.match(f.full.render(), /80:00/);
   f.full.unmount();
   assert.ok(f.cleared > 0);
+});
+
+test("순서형 시험에서 이전 단계 잠금과 분리 문제지 이동 제한 및 시간 초과 처리", () => {
+  const f = fixture();
+  f.click("staged");
+  f.full.mount(f.host);
+  assert.match(f.full.render(), /10:00/);
+  f.full.go(3);
+  assert.match(f.full.questionInfo().title, /^1\/18/);
+  f.click("submit");
+  f.click("cancel");
+  assert.equal(f.full.questionInfo().options.length, 1);
+  f.click("submit");
+  f.click("confirm");
+  f.full.mount(f.host);
+  assert.equal(f.full.questionInfo().options.length, 14);
+  f.full.go(0);
+  assert.match(f.full.questionInfo().title, /^2\/18/);
+  f.click("open");
+  f.click("save");
+  assert.match(f.full.render(), /50:00/);
+  f.setNow(3001001);
+  f.tick();
+  assert.equal(f.full.questionInfo().options.length, 3);
+  assert.match(f.full.render(), /20:00/);
+  f.setNow(4201001);
+  f.tick();
+  assert.equal(f.full.questionInfo().options.length, 18);
+  assert.equal(f.full.hasWork(), false);
+});
+
+test("단답형은 위치와 항목 표기를 구분하고 누락·중복·추가 답안을 거절한다", () => {
+  const window = {};
+  vm.runInNewContext(fs.readFileSync("assets/network/data/mock-stations.js", "utf8"), { window });
+  const stations = window.MockStations.create();
+  function accepts(layout, value) {
+    const item = stations.find((station) => station.layout === layout);
+    item.node = { querySelectorAll: () => [{ value }] };
+    return window.MockStations.inspect(item).every((check) => check.ok);
+  }
+  assert.ok(accepts("route", "B: 서버, A: 라우터"));
+  assert.ok(accepts("route", "게이트웨이, 원격 서버"));
+  assert.ok(!accepts("route", "서버, 라우터"));
+  assert.ok(!accepts("route", "A: 라우터, A: 서버"));
+  assert.ok(!accepts("route", "라우터, 서버, 서버"));
+  assert.ok(!accepts("route", "라우터"));
+  assert.ok(accepts("command", "ARP  -g"));
+  assert.ok(!accepts("linux", "-USER, -type, -name"));
+});
+
+test("모든 순서형 문항에 기본 포함 여섯 구성이 있고 장비와 채점 목표가 일치한다", () => {
+  const window = {};
+  for (const name of ["mock-stations", "mock-variants", "emulator-exercises"]) {
+    vm.runInNewContext(fs.readFileSync("assets/network/data/" + name + ".js", "utf8"), { window });
+  }
+  const data = require("../assets/network/data/emulator-tasks.js");
+  const seen = Array.from({ length: 18 }, () => new Set());
+  for (let version = 0; version <= 5; version++) {
+    const items = [{}, ...window.MockStations.create(), {}, {}, {}];
+    window.MockVariants.prepare(items, data, version);
+    items.forEach((item, index) => {
+      seen[index].add(item.prompt);
+      if (item.target)
+        assert.deepEqual(
+          Object.values(item.target),
+          Array.from(item.fields, (field) => field.answer),
+        );
+      if (item.task) assert.ok(item.prompt.includes("ROUTER " + item.task.device));
+    });
+  }
+  seen.forEach((set, index) => assert.equal(set.size, 6, "문항 " + (index + 1)));
 });

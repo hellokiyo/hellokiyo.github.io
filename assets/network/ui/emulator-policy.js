@@ -3,7 +3,26 @@
 (function (root) {
   "use strict";
   function create({ esc, exercises }) {
+    const descriptions={
+      "Bluetooth Support Service":"Bluetooth 장치 검색 및 연결",
+      "DHCP Client":"주소 임대 및 갱신",
+      "DNS Client":"도메인 이름 확인 결과 캐시",
+      "Fax":"팩스 송수신",
+      "Print Spooler":"인쇄 대기열과 작업 관리",
+      "Remote Registry":"원격 레지스트리 편집",
+      "Server":"파일과 프린터 공유",
+      "Task Scheduler":"예약 작업 관리",
+      "Telnet":"구형 원격 터미널 서비스",
+      "Windows Audio":"오디오 장치 관리",
+      "Windows Search":"파일의 검색 색인 관리",
+      "Windows Time":"시스템 시각 동기화",
+      "Windows Update":"업데이트 검색 및 설치",
+      "Workstation":"공유 리소스 연결"
+    };
     const defaults = () => ({
+      auditLogin:false,auditAccount:false,auditObject:false, hideLast:false, secureAttention:false, blankPassword:true, blockGuest:false, allowBackup:true,
+      administrator: "Administrator",
+      guest: true,
       minAge: 0,
       maxAge: 42,
       threshold: 0,
@@ -15,6 +34,11 @@
       reversible: false,
     });
     const definitions = {
+      auditLogin:["로그온 이벤트 감사 · 성공"],auditAccount:["계정 관리 감사 · 성공"],auditObject:["개체 액세스 감사 · 성공"],
+      hideLast:["대화형 로그온 · 마지막 사용자 이름 표시 안 함"],secureAttention:["대화형 로그온 · Ctrl+Alt+Del 필요 없음"],blankPassword:["계정 · 빈 암호의 로컬 계정은 콘솔 로그온만 허용"],
+      blockGuest:["Guest · 로컬 로그온 거부"],allowBackup:["Backup Operators · 파일 및 디렉터리 백업"],
+      administrator: ["계정 · Administrator 계정 이름 바꾸기"],
+      guest: ["계정 · Guest 계정 상태"],
       minAge: ["최소 암호 사용 기간", "일", 0, 998],
       maxAge: ["최대 암호 사용 기간", "일", 0, 999],
       threshold: ["계정 잠금 임계값", "번의 잘못된 로그온 시도", 0, 999],
@@ -25,7 +49,7 @@
       complex: ["암호는 복잡성을 만족해야 함"],
       reversible: ["해독 가능한 암호화를 사용하여 암호 저장"],
     };
-    let policy = defaults(),
+    let serviceTab="general", policy = defaults(),
       services = {},
       tool = "policy",
       node = "password",
@@ -46,6 +70,7 @@
       error = "";
     }
     function valueText(id) {
+      if (id === "administrator") return policy[id];
       if (["duration", "reset"].includes(id) && policy.threshold === 0) return "적용할 수 없음";
       return typeof policy[id] === "boolean"
         ? policy[id]
@@ -57,9 +82,11 @@
       const t = exercises.get("services"),
         current = service(t.service);
       const keys =
-        node === "password"
-          ? ["complex", "history", "maxAge", "minLength", "minAge", "reversible"]
-          : ["threshold", "duration", "reset"];
+        node==="audit"?["auditLogin","auditAccount","auditObject"]:node==="rights"?["blockGuest","allowBackup"]:node === "security"
+          ? ["administrator", "guest","blankPassword","hideLast","secureAttention"]
+          : node === "password"
+            ? ["complex", "history", "maxAge", "minLength", "minAge", "reversible"]
+            : ["threshold", "duration", "reset"];
       const rows = keys
         .map(
           (id) =>
@@ -70,26 +97,21 @@
       let content =
         tool === "policy"
           ? `<table><thead><tr><th>정책</th><th>보안 설정</th></tr></thead><tbody>${rows}</tbody></table>`
-          : `<p>${t.legacy ? "구형 Telnet 서버 문제 재현" : "현재 서비스 이름을 이용한 자체 예제"}</p><button type="button" data-emu-exercise="values">현재 서비스 예제로 바꾸기 · 답안 초기화</button><table><thead><tr><th>이름</th><th>설명</th><th>상태</th><th>시작 유형</th></tr></thead><tbody>${[
-              "Telnet",
-              "Print Spooler",
-              "Remote Registry",
-              "Windows Time",
-            ]
-              .map((name) => {
+          : `<table><thead><tr><th>이름</th><th>설명</th><th>상태</th><th>시작 유형</th></tr></thead><tbody>${Object.keys(descriptions).map((name) => {
                 const s = service(name);
-                return `<tr><td>${btn("service-edit", esc(name), name)}</td><td>${name === "Telnet" ? "구형 원격 터미널 서비스 (모형)" : "실습용 가상 서비스"}</td><td>${s.running ? "실행 중" : "중지됨"}</td><td>${{ automatic: "자동", manual: "수동", disabled: "사용 안 함" }[s.startup]}</td></tr>`;
+                return `<tr><td>${btn("service-edit", esc(name), name)}</td><td>${descriptions[name]}</td><td>${s.running ? "실행 중" : "중지됨"}</td><td>${{ automatic: "자동", manual: "수동", disabled: "사용 안 함" }[s.startup]}</td></tr>`;
               })
               .join(
                 "",
-              )}</tbody></table><p>중지는 현재 실행만 멈춥니다. ‘사용 안 함’은 다음 시작을 막습니다. 두 조건을 따로 확인하세요.</p>`;
+              )}</tbody></table>`;
       const body =
         dialog === "property"
-          ? `<p>로컬 보안 설정</p><h3>${esc(definitions[key][0])} 속성</h3>${typeof draft.value === "boolean" ? `<label><input type="checkbox" id="policy-value" ${draft.value ? "checked" : ""}> 사용</label>` : `<label>설정 값 <input id="policy-value" type="number" value="${draft.value}" min="${definitions[key][2]}" max="${definitions[key][3]}"> ${definitions[key][1]}</label>`}<p>${key === "maxAge" ? "0은 암호 만료 없음입니다. 양수일 때 최소 사용 기간보다 커야 합니다." : key === "threshold" ? "0은 계정을 잠그지 않음입니다. 0에서 양수로 바꾸면 관련 시간 설정을 제안합니다." : key === "duration" ? "0은 관리자가 잠금을 해제할 때까지 유지합니다." : "문제의 조건을 확인하고 적용하세요."}</p>`
+          ? `<p>로컬 보안 설정</p><h3>${esc(definitions[key][0])} 속성</h3>${key === "administrator" ? `<label>새 계정 이름 <input id="policy-value" maxlength="20" value="${esc(draft.value)}"></label>` : typeof draft.value === "boolean" ? `<label><input type="checkbox" id="policy-value" ${draft.value ? "checked" : ""}> 사용</label>` : `<label>설정 값 <input id="policy-value" type="number" value="${draft.value}" min="${definitions[key][2]}" max="${definitions[key][3]}"> ${definitions[key][1]}</label>`}<p>${key === "maxAge" ? "0은 암호 만료 없음입니다. 양수일 때 최소 사용 기간보다 커야 합니다." : key === "threshold" ? "0은 계정을 잠그지 않음입니다. 0에서 양수로 바꾸면 관련 시간 설정을 제안합니다." : key === "duration" ? "0은 관리자가 잠금을 해제할 때까지 유지합니다." : "문제의 조건을 확인하고 적용하세요."}</p>`
           : dialog === "suggest"
             ? `<h3>제안 값 변경</h3><p>계정 잠금 임계값을 ${draft.value}번으로 바꾸므로 관련 시간 설정을 제안합니다. 다음 확인에서 임계값과 함께 적용됩니다.</p><p>계정 잠금 기간 : 30분<br>잠금 수 초기화 : 30분</p>`
             : dialog === "service"
-              ? `<div class="server-tabs">일반</div><p>서비스 이름 : ${esc(key)}</p><p>표시 이름 : ${esc(key)}</p><p>실행 파일 경로 : 가상 실습 · 실제 프로그램 없음</p><label class="emu-field">시작 유형<select id="policy-startup">${[
+              ? `<div class="server-tabs">${btn("service-tab","일반","general")}${btn("service-tab","로그온","logon")}${btn("service-tab","복구","recovery")}${btn("service-tab","종속성","dependencies")}</div>
+              <div ${serviceTab==="general"?"":"hidden"}><p>서비스 이름 : ${esc(key)}</p><p>표시 이름 : ${esc(key)}</p><p>실행 파일 경로 : 가상 실습 · 실제 프로그램 없음</p><label class="emu-field">시작 유형<select id="policy-startup">${[
                   ["automatic", "자동"],
                   ["manual", "수동"],
                   ["disabled", "사용 안 함"],
@@ -100,13 +122,19 @@
                   )
                   .join(
                     "",
-                  )}</select></label><p>서비스 상태 : ${service(key).running ? "실행 중" : "중지됨"}</p>${btn("start", "시작(S)", "", service(key).running || service(key).startup === "disabled")}${btn("stop", "중지(T)", "", !service(key).running)}<p>중지/시작은 즉시 반영됩니다. 시작 유형은 확인 또는 적용할 때 반영됩니다.</p>`
+                  )}</select></label><p>서비스 상태 : ${service(key).running ? "실행 중" : "중지됨"}</p>${btn("start", "시작(S)", "", service(key).running || service(key).startup === "disabled")}${btn("stop", "중지(T)", "", !service(key).running)}<p>중지/시작은 즉시 반영됩니다. 시작 유형은 확인 또는 적용할 때 반영됩니다.</p></div>
+              <div ${serviceTab==="logon"?"":"hidden"}>로그온 계정<select id="service-logon">${["로컬 시스템","로컬 서비스","네트워크 서비스"].map(v=>`<option ${draft.logon===v?"selected":""}>${v}</option>`).join("")}</select></div>
+              <div ${serviceTab==="recovery"?"":"hidden"}>${["첫째","둘째","후속"].map((v,i)=>`<label class="emu-field">${v} 실패<select id="recovery-${i}">${["동작 없음","서비스 다시 시작"].map(action=>`<option ${draft.recovery?.[i]===action?"selected":""}>${action}</option>`).join("")}</select></label>`).join("")}</div>
+              <div ${serviceTab==="dependencies"?"":"hidden"}>종속 관계 · 연습 장비<p>${key==="Print Spooler"?"Remote Procedure Call (RPC)":"별도 종속 서비스가 등록되지 않았습니다."}</p></div>`
               : "";
-      return `<section class="emu-mmc server-mmc"><div ${dialog ? "inert" : ""}><header class="emu-title"><span>${title}</span>${btn("close", "×")}</header><div class="emu-menubar">파일(F)　동작(A)　보기(V)　도움말(H)</div><div class="emu-mmc-content"><nav>${tool === "policy" ? `🔒 보안 설정<br>└ 계정 정책${btn("node", "　암호 정책", "password")}${btn("node", "　계정 잠금 정책", "lockout")}<p>　로컬 정책<br>　감사 정책<br>　사용자 권한 할당<br>　보안 옵션</p><small>이 예제는 계정 정책만 편집합니다.</small>` : "서비스(로컬)"}</nav><div class="emu-records server-content">${content}</div></div></div>${dialog ? `<section class="emu-modal server-dialog" role="dialog" aria-modal="true" aria-label="${dialog === "service" ? esc(key) + " 속성" : dialog === "suggest" ? "제안 값 변경" : esc(definitions[key][0])}"><header class="emu-title"><span>${dialog === "service" ? esc(key) + " 속성" : dialog === "suggest" ? "제안 값 변경" : esc(definitions[key][0])}</span>${btn("cancel", "×")}</header><form id="policy-form" method="dialog"><div class="emu-modal-body">${body}<p id="policy-error" role="alert">${esc(error)}</p></div><div class="emu-dialog-actions"><button type="submit">확인</button>${dialog === "suggest" ? "" : btn("apply", "적용(A)")}${btn("cancel", "취소")}</div></form></section>` : ""}</section>`;
+      return `<section class="emu-mmc server-mmc"><div ${dialog ? "inert" : ""}><header class="emu-title"><span>${title}</span>${btn("close", "×")}</header><div class="emu-menubar">파일(F)　동작(A)　보기(V)　도움말(H)</div><div class="emu-mmc-content"><nav>${tool === "policy" ? `🔒 보안 설정<br>└ 계정 정책${btn("node", "　암호 정책", "password")}${btn("node", "　계정 잠금 정책", "lockout")}<p>　로컬 정책<br>${btn("node","　감사 정책","audit")}${btn("node","　사용자 권한 할당","rights")}${btn("node", "　보안 옵션", "security")}</p>` : "서비스(로컬)"}</nav><div class="emu-records server-content">${content}</div></div></div>${dialog ? `<section class="emu-modal server-dialog" role="dialog" aria-modal="true" aria-label="${dialog === "service" ? esc(key) + " 속성" : dialog === "suggest" ? "제안 값 변경" : esc(definitions[key][0])}"><header class="emu-title"><span>${dialog === "service" ? esc(key) + " 속성" : dialog === "suggest" ? "제안 값 변경" : esc(definitions[key][0])}</span>${btn("cancel", "×")}</header><form id="policy-form" method="dialog"><div class="emu-modal-body">${body}<p id="policy-error" role="alert">${esc(error)}</p></div><div class="emu-dialog-actions"><button type="submit">확인</button>${dialog === "suggest" ? "" : btn("apply", "적용(A)")}${btn("cancel", "취소")}</div></form></section>` : ""}</section>`;
     }
     function capture(main) {
-      if (dialog === "service")
+      if (dialog === "service"){
         draft.startup = main.querySelector("#policy-startup")?.value || draft.startup;
+        draft.logon=main.querySelector("#service-logon")?.value;
+        draft.recovery=[0,1,2].map(i=>main.querySelector("#recovery-"+i)?.value);
+      }
       else if (dialog === "property") {
         const input = main.querySelector("#policy-value");
         if (input) draft.value = input.type === "checkbox" ? input.checked : input.value;
@@ -128,7 +156,12 @@
       if (dialog === "service") {
         if (!["automatic", "manual", "disabled"].includes(draft.startup))
           return fail("시작 유형을 선택하세요.", main);
-        service(key).startup = draft.startup;
+        Object.assign(service(key),{startup:draft.startup,logon:draft.logon,recovery:draft.recovery});
+      } else if (key === "administrator") {
+        const name = draft.value.trim();
+        if (!name || name.toLowerCase() === "guest")
+          return fail("다른 계정 이름을 입력하세요.", main);
+        policy.administrator = name;
       } else {
         const def = definitions[key],
           numeric = typeof policy[key] !== "boolean";
@@ -170,7 +203,11 @@
         dialog = "property";
         suggestion = false;
         error = "";
-      } else if (action === "service-edit") {
+      }else if(action==="service-tab")serviceTab=value;
+      else if(action==="service-stop")service(value).running=false;
+      else if(action==="service-start"&&service(value).startup!=="disabled")service(value).running=true;
+      else if (action === "service-edit") {
+        serviceTab="general";
         key = value;
         draft = { ...service(value) };
         dialog = "service";
@@ -193,6 +230,11 @@
     }
     function inspect() {
       const t = exercises.get(tool);
+      if (tool === "policy" && t.administrator)
+        return [
+          { label: "관리자 계정 이름", ok: policy.administrator === t.administrator },
+          { label: "Guest 비활성화", ok: policy.guest === false },
+        ];
       return tool === "policy"
         ? ["minAge", "maxAge", "threshold", "duration", "reset"].map((id) => ({
             label: `${definitions[id][0]} · ${t[id]} ${definitions[id][1]}`,

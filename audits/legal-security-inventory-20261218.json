@@ -1,0 +1,100 @@
+{
+  "scope": "local workspace only; not deployed headers, Git history, malware scan or legal clearance",
+  "files": 1348,
+  "secretCandidates": [],
+  "credentialFilenameCandidates": [],
+  "runtimeNetworkSites": [
+    {
+      "file": "assets/network/pages/materials-page.js",
+      "line": 274,
+      "code": ": await fetch(new URL(record.url, document.baseURI)).then((r) => {"
+    }
+  ],
+  "dynamicExecutionCandidates": [],
+  "externalEntryScripts": [],
+  "questionBanks": {
+    "pc": {
+      "papers": 14,
+      "questions": 700,
+      "duplicateIds": 0,
+      "repeatedQuestionTextAndOptions": 65,
+      "invalidAnswerIndices": 0,
+      "emptyQuestions": 0,
+      "missingImages": 0,
+      "answerOnly": 700,
+      "explicitLicenseFields": 0,
+      "authorMentionInExplanation": 0,
+      "replacementCharacters": 0
+    },
+    "linux-master-2": {
+      "papers": 9,
+      "questions": 720,
+      "duplicateIds": 0,
+      "repeatedQuestionTextAndOptions": 14,
+      "invalidAnswerIndices": 0,
+      "emptyQuestions": 0,
+      "missingImages": 0,
+      "answerOnly": 480,
+      "explicitLicenseFields": 0,
+      "authorMentionInExplanation": 228,
+      "replacementCharacters": 0
+    },
+    "information-processing-engineer": {
+      "papers": 7,
+      "questions": 700,
+      "duplicateIds": 0,
+      "repeatedQuestionTextAndOptions": 1,
+      "invalidAnswerIndices": 0,
+      "emptyQuestions": 0,
+      "missingImages": 0,
+      "answerOnly": 100,
+      "explicitLicenseFields": 0,
+      "authorMentionInExplanation": 599,
+      "replacementCharacters": 0
+    },
+    "network": {
+      "papers": 17,
+      "questions": 850,
+      "duplicateIds": 0,
+      "repeatedQuestionTextAndOptions": 212,
+      "invalidAnswerIndices": 0,
+      "emptyQuestions": 0,
+      "missingImages": 0,
+      "answerOnly": 0,
+      "explicitLicenseFields": 0,
+      "authorMentionInExplanation": 0,
+      "replacementCharacters": 0
+    }
+  },
+  "folderExposureCandidates": {
+    "docs/development": {
+      "files": 28,
+      "bytes": 223482
+    },
+    "docs/test": {
+      "files": 69,
+      "bytes": 12560384
+    },
+    "work": {
+      "files": 77,
+      "bytes": 3169046
+    },
+    "audits": {
+      "files": 195,
+      "bytes": 7770998
+    },
+    "materials": {
+      "files": 19,
+      "bytes": 5093872
+    },
+    "assets/network/papers": {
+      "files": 739,
+      "bytes": 3005596
+    }
+  },
+  "binaryExecutables": [],
+  "entryHashes": {
+    "index.html": "709303d35e8877a2a505ad1324e34de755770b887dd47edf1429db4928c8dbcf",
+    "sw.js": "c9ca2e2ea940640fb4dd02de696d63733edd706823527aa78cf56a3137f38b4a"
+  }
+}

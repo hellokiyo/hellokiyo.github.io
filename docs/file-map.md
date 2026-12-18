@@ -187,3 +187,6 @@
 - `assets/network/ui/question-sheet.html`·`question-sheet.js`·`assets/network/css/question-sheet.css`: 분리 문제지와 직접 탐색.
 - `assets/network/pages/full-practical-mock.js`:18문항·80분·독립 실습 인스턴스·상태보존·전체채점.
 - `tests/test-question-sheet.cjs`·`tests/test-full-practical-mock.cjs`: 메시지 경계와 타이머/제출/재시작.
+
+
+- `assets/network/data/mock-variants.js` — 순서형 18문항의 변형과 추첨, 채점 목표 구성

@@ -67,7 +67,7 @@
         : state.session
           ? "풀던 문제 이어서"
           : P
-            ? "최신 기출 풀기"
+            ? "최신 연습 풀기"
             : "기초 문제 풀기";
       const nextLink = practical
         ? "#practical"
@@ -78,11 +78,11 @@
             : "#quiz";
       const latest = P ? A.get(P.id) : null;
       const progress = practical
-        ? "Windows 설정 · 라우터 15유형 · 모의고사"
+        ? "Windows 설정 · 라우터 17유형 · 모의고사"
         : state.session
           ? `${state.session.index + 1} / ${state.session.ids.length}문항 진행 중`
           : latest
-            ? `${latest.year}년 ${latest.label || `${latest.round}회`} · 최신 기출 ${P.questions.length}문항`
+            ? `${latest.year}년 ${latest.label || `${latest.round}회`} · 최신 연습 ${P.questions.length}문항`
             : `오늘 복습 ${summary.due}개 · 오답 ${W.count(state)}개`;
       const rows = practical
         ? [
@@ -93,7 +93,7 @@
             ["practicalnotes", "book", "실기 풀이 사전", "조건·설정 찾기"],
           ]
         : [
-            ["quiz", "check", P ? "기출문제·문제풀이" : "문제풀이", "회차·맞춤 연습"],
+            ["quiz", "check", P ? "모의고사·문제풀이" : "문제풀이", "회차·맞춤 연습"],
             ["daily", "calendar", "오늘의 학습", `오늘 복습 ${summary.due}개`],
             ["wrong", "retry", "오답노트", `${W.count(state)}개`],
             ["game", "bolt", "산성비", "키워드 게임"],

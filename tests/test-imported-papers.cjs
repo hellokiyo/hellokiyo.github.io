@@ -14,7 +14,7 @@ const cases = [
   ["information-processing-engineer", 7, 700],
 ];
 
-test("제공 HWP 회차는 중복 없이 원문 번호·보기·그림·정답 근거를 보존한다", () => {
+test("자체 회차는 외부 파일 없이 고유 번호와 해설을 갖는다", () => {
   const ids = new Set();
   for (const [id, count, questions] of cases) {
     const papers = Papers.get(id);
@@ -22,10 +22,10 @@ test("제공 HWP 회차는 중복 없이 원문 번호·보기·그림·정답 �
     assert.equal(papers.flatMap((p) => p.questions).length, questions);
     const archive = Archive.create(papers[0], papers.slice(1));
     assert.equal(archive.papers.length, count);
-    assert.equal(archive.get(papers[0].id).original, papers[0].original);
+    assert.ok(!archive.get(papers[0].id).original);
     for (const paper of papers) {
-      assert.ok(fs.existsSync(paper.original));
-      assert.ok(fs.existsSync(paper.source));
+      assert.ok(!paper.original);
+      assert.ok(!paper.source);
       assert.equal(paper.questions.length, paper.expectedCount);
       paper.questions.forEach((q, index) => {
         assert.equal(q.number, index + 1);
@@ -76,10 +76,11 @@ test("80·100문항 회차의 저장 왕복은 답안·회차·기출 오답을 
   }
 });
 
-test("제공 해설집의 복수 정답은 두 보기 모두 채점·오답 연결에서 정답이다", () => {
+test("별도 테스트 문항의 복수 정답은 두 보기 모두 채점·오답 연결에서 정답이다", () => {
   const papers = Papers.get("linux-master-2");
-  const paper = papers.find((p) => p.date === "2021-03-13");
-  const q = paper.questions[40];
+  const paper = papers[0];
+  const q = { ...paper.questions[40], answer: 2, acceptedAnswers: [2, 3] };
+  paper.questions[40] = q;
   assert.ok(R.isCorrect(q, 2));
   assert.ok(R.isCorrect(q, 3));
   assert.ok(!R.isCorrect(q, 1));

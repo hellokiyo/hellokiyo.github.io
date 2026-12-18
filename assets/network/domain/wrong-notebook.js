@@ -7,7 +7,7 @@
     game: "산성비",
     keywords: "키워드 암기",
     practice: "자체 문제풀이",
-    past: "기출문제",
+    past: "회차 연습",
     legacy: "이전 기록",
   };
   function clean(raw, ids, legacy = []) {

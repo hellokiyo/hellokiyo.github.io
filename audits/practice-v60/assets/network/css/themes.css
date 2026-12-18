@@ -1,0 +1,408 @@
+.theme-picker {
+  margin: 22px 0 8px;
+  padding: 0;
+  border: 0;
+}
+.theme-picker legend {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+.theme-picker > p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.theme-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  background: var(--paper, #fff);
+  font-size: 12px;
+  color: var(--ink);
+  min-height: 85px;
+}
+.theme-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.theme-option:has(input:checked) {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+.theme-option:has(input:focus-visible) {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+.theme-swatch {
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  border: 1px solid #0002;
+  display: block;
+}
+.swatch-system {
+  background: linear-gradient(90deg, #fff 50%, #202326 50%);
+}
+.swatch-light {
+  background: #fff;
+}
+.swatch-dark {
+  background: #202326;
+}
+.swatch-warm {
+  background: #eee1c9;
+}
+.swatch-sage {
+  background: #dce9d2;
+}
+.theme-option input:checked ~ span:last-child:after {
+  content: " ✓";
+  font-size: 11px;
+}
+.theme-status {
+  font-size: 12px;
+  color: var(--green);
+  margin: 10px 0;
+  line-height: 1.7;
+}
+:root[data-theme="warm"] {
+  --bg: #f6f0e5;
+  --paper: #fffcf5;
+  --ink: #453d32;
+  --muted: #746958;
+  --green: #675735;
+  --line: #e2d8c5;
+  --green-light: #ede5d3;
+}
+:root[data-theme="sage"] {
+  --bg: #eef4e9;
+  --paper: #f9fcf6;
+  --ink: #2d3e2c;
+  --muted: #60745c;
+  --green: #3e6645;
+  --line: #d5e1cc;
+  --green-light: #e0ebd5;
+}
+html:is([data-theme="warm"], [data-theme="sage"])
+  :is(
+    .sidebar,
+    .topbar,
+    .panel,
+    .flash-card,
+    .command-card,
+    .reader,
+    .mode-card,
+    .question-box,
+    .question-map,
+    .score-card,
+    .review-item,
+    .material-card,
+    .materials-dropzone,
+    .materials-dashboard-link,
+    .session-banner,
+    .exam-summary,
+    .study-launch a,
+    .routine-panel,
+    .home-resume,
+    .home-dday,
+    dialog
+  ) {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+html:is([data-theme="warm"], [data-theme="sage"])
+  :is(
+    input,
+    select,
+    textarea,
+    .answer:not(.selected):not(.correct):not(.incorrect),
+    .button.secondary,
+    .map-button,
+    .search-input
+  ) {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+html:is([data-theme="warm"], [data-theme="sage"])
+  :is(
+    .explanation,
+    .daily-launch,
+    .keyword-example,
+    .example-body,
+    .example-feedback,
+    .reader pre,
+    .command-card pre,
+    #pwa-banner
+  ) {
+  background: var(--green-light);
+  color: var(--ink);
+}
+html:is([data-theme="warm"], [data-theme="sage"])
+  :is(
+    .home-greeting p,
+    .home-dday span,
+    .home-library-grid small,
+    .home-section-heading > span,
+    .home-pulse span
+  ) {
+  color: var(--muted);
+}
+html[data-theme="warm"] .home-hero {
+  background: linear-gradient(120deg, #f3ead8, #eadebf);
+  border-color: #dfd1b6;
+}
+html[data-theme="warm"] .home-hero h2 {
+  color: #51462e;
+}
+html[data-theme="warm"] .home-hero p {
+  color: #6b5f48;
+}
+html[data-theme="warm"] .tone-green {
+  background: #eee8d7;
+  border-color: #dfd5be;
+  color: #5a503a;
+}
+html[data-theme="warm"] .tone-peach {
+  background: #f5e8d9;
+  border-color: #e8d4bf;
+}
+html[data-theme="warm"] .tone-lilac {
+  background: #eee7ec;
+  border-color: #e1d4dd;
+}
+html[data-theme="warm"] .tone-blue {
+  background: #e9edea;
+  border-color: #d6dfd7;
+}
+html[data-theme="sage"] .home-hero {
+  background: linear-gradient(120deg, #e7f0dd, #dcebd0);
+  border-color: #ccdcbf;
+}
+:root[data-theme="dark"] {
+  --bg: #151719;
+  --paper: #202326;
+  --ink: #eceded;
+  --muted: #b8bfc1;
+  --green: #a5c69c;
+  --line: #42484a;
+  --green-light: #303c32;
+}
+html[data-theme="dark"]
+  :is(
+    .sidebar,
+    .topbar,
+    .panel,
+    .flash-card,
+    .command-card,
+    .reader,
+    .mode-card,
+    .question-box,
+    .question-map,
+    .score-card,
+    .review-item,
+    .material-card,
+    .materials-dropzone,
+    .materials-dashboard-link,
+    .session-banner,
+    .exam-summary,
+    .study-launch a,
+    .routine-panel,
+    .home-resume,
+    .home-dday,
+    dialog
+  ) {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+html[data-theme="dark"]
+  :is(
+    input,
+    select,
+    textarea,
+    .answer:not(.selected):not(.correct):not(.incorrect),
+    .button.secondary,
+    .map-button,
+    .search-input
+  ) {
+  background: #292d30;
+  color: var(--ink);
+  border-color: #50585b;
+}
+html[data-theme="dark"] .theme-option {
+  background: var(--paper);
+}
+html[data-theme="dark"] .mobile-nav {
+  background: rgba(32, 35, 38, 0.97) !important;
+  border-color: var(--line) !important;
+}
+@media (max-width: 1024px) {
+  html:is([data-theme="warm"], [data-theme="sage"]) nav.mobile-nav {
+    background: var(--paper);
+    border-color: var(--line);
+  }
+  html:is([data-theme="warm"], [data-theme="sage"]) nav.mobile-nav a.active {
+    color: var(--green);
+  }
+  html:is([data-theme="warm"], [data-theme="sage"]) .sidebar nav a {
+    background: var(--paper);
+  }
+  html:is([data-theme="warm"], [data-theme="sage"]) nav.mobile-nav a.active .mobile-tab-icon {
+    background: var(--green-light);
+  }
+}
+@media (max-width: 360px) {
+  .theme-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Windows 10 데스크톱/설정의 색과 각진 컨트롤. 실제 OS 기능은 실행하지 않습니다. */
+.swatch-windows10 {
+  background: linear-gradient(135deg, #0078d4 50%, #f0f0f0 50%);
+  border-radius: 0;
+}
+:root[data-theme="windows10"] {
+  --bg: #f0f0f0;
+  --paper: #fff;
+  --ink: #1b1b1b;
+  --muted: #595959;
+  --green: #0067b8;
+  --green-light: #e5f1fb;
+  --line: #b8b8b8;
+  --lime: #d9eafa;
+  --radius: 0px;
+  font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+}
+:root[data-theme="windows10"] :is(button, input, select, textarea) {
+  font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+}
+:root[data-theme="windows10"]
+  :is(
+    .panel,
+    .question-box,
+    .button,
+    .filter,
+    .theme-option,
+    .study-stage-switch button,
+    .practical-step-controls,
+    .practical-phase,
+    .practical-window,
+    .practical-flow li,
+    .practical-preview,
+    .preview-apply,
+    .lab-quick-help,
+    .home-study-card,
+    .practical-next-links a,
+    dialog
+  ) {
+  border-radius: 0;
+  box-shadow: none;
+}
+:root[data-theme="windows10"] .sidebar {
+  background: #f3f3f3;
+  border-right: 1px solid #a0a0a0;
+}
+:root[data-theme="windows10"] #navigation a {
+  border-radius: 0;
+  border-left: 3px solid transparent;
+}
+:root[data-theme="windows10"] #navigation a.active {
+  border-left-color: #0078d4;
+  background: #e5e5e5;
+  color: #111;
+}
+:root[data-theme="windows10"] :is(.button.secondary, .filter, .lab-apps button) {
+  background: #e1e1e1;
+  border: 1px solid #adadad;
+  color: #111;
+}
+:root[data-theme="windows10"]
+  :is(.button.secondary, .filter, .lab-apps button):not(:disabled):hover {
+  background: #e5f1fb;
+  border-color: #0078d4;
+}
+:root[data-theme="windows10"] :is(.button.primary, .lab-apps button.active) {
+  background: #0078d4;
+  color: white;
+  border: 1px solid #0078d4;
+}
+:root[data-theme="windows10"] .button.primary:not(:disabled):hover {
+  background: #005a9e;
+}
+:root[data-theme="windows10"]
+  :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea) {
+  border: 1px solid #7a7a7a;
+  border-radius: 0;
+  background: #fff;
+  color: #111;
+}
+:root[data-theme="windows10"] :is(input, select, textarea):focus {
+  outline: 2px solid #0078d4;
+  outline-offset: 0;
+}
+:root[data-theme="windows10"] :is(.win-dialog, .win-workspace, .practical-window) {
+  background: #f0f0f0;
+  border: 1px solid #707070;
+  border-radius: 0;
+}
+:root[data-theme="windows10"] .win-dialog {
+  box-shadow: 0 8px 22px #0003;
+}
+:root[data-theme="windows10"] :is(.win-title, .practical-window-title, .preview-bar) {
+  background: #fff;
+  color: #111;
+  border-bottom: 1px solid #d5d5d5;
+}
+:root[data-theme="windows10"] .win-title button:hover {
+  background: #e81123;
+  color: white;
+}
+:root[data-theme="windows10"] :is(.win-actions button, .win-apply, .win-cancel) {
+  background: #e1e1e1;
+  color: #111;
+  border: 1px solid #adadad;
+  border-radius: 0;
+}
+:root[data-theme="windows10"] .mobile-nav {
+  background: #f2f2f2;
+  border: 1px solid #a0a0a0;
+  border-radius: 0;
+  box-shadow: none;
+}
+:root[data-theme="windows10"] .mobile-nav a {
+  border-radius: 0;
+}
+:root[data-theme="windows10"]
+  :is(.home-hero, .home-dday, .home-pulse, .home-tile-icon, .practical-choice-icon) {
+  border-radius: 0;
+}
+
+:root[data-theme="windows10"] :is(.home-hero h2, .home-hero h1) {
+  color: var(--ink);
+}
+:root[data-theme="windows10"] :is(.hero-chip, .home-study-card, .home-pulse, .home-dday) {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+:root[data-theme="windows10"] :is(input[type="radio"], input[type="checkbox"]) {
+  accent-color: #0078d4;
+}

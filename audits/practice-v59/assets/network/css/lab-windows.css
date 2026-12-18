@@ -1,0 +1,411 @@
+/* Windows 속성 창을 닮은 학습 모형. 실제 OS 화면 캡처나 시스템 대화상자가 아닙니다. */
+.win-workspace,
+.win-dialog {
+  font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.win-workspace {
+  min-height: 330px;
+  border: 1px solid var(--line);
+  padding: 16px;
+}
+.win-explorer-bar {
+  padding: 10px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+.win-adapter-tile {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  margin: 16px 0;
+}
+.win-adapter-tile small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.win-network-icon {
+  font-size: 36px;
+  color: #2675bd;
+}
+.win-dialog {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  border: 1px solid #888;
+  border-radius: 3px;
+  box-shadow: 0 8px 24px #0002;
+}
+.win-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-left: 12px;
+  font-size: 13px;
+}
+.win-title button {
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  padding: 10px 16px;
+  font-size: 20px;
+  cursor: pointer;
+}
+.win-title button:hover {
+  background: #c42b1c;
+  color: white;
+}
+.win-tabs {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 12px 0;
+}
+.win-tabs span {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-bottom: none;
+}
+.win-dialog-body {
+  padding: 18px;
+  line-height: 1.7;
+}
+.win-dialog-body > p {
+  margin: 8px 0 14px;
+}
+.win-device {
+  border: 1px solid var(--line);
+  padding: 10px;
+}
+.win-components {
+  border: 1px solid #888;
+  margin: 8px 0 12px;
+  padding: 3px;
+}
+.win-components button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px;
+  border: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 12px;
+  cursor: pointer;
+}
+.win-components button.is-selected {
+  color: white;
+  background: #0067c0;
+}
+.win-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px;
+}
+.win-actions button {
+  min-width: 76px;
+  padding: 8px 14px;
+  border: 1px solid #888;
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  cursor: pointer;
+}
+.win-actions button:focus-visible {
+  outline: 2px solid #0067c0;
+  outline-offset: 2px;
+}
+.win-radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  font-size: 12px;
+}
+.win-radio input {
+  width: auto;
+  margin: 0;
+  accent-color: #0067c0;
+}
+.win-address-fields {
+  min-width: 0;
+  padding: 0 0 8px 22px;
+  margin: 0;
+  border: 0;
+}
+.win-address-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 176px;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  font-size: 12px;
+}
+.win-address {
+  display: grid;
+  grid-template-columns: 1fr 5px 1fr 5px 1fr 5px 1fr;
+  border: 1px solid #888;
+  background: var(--paper);
+  align-items: center;
+}
+.win-address input {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+  border-radius: 0;
+  text-align: center;
+  padding: 5px 0;
+  margin: 0;
+  font-size: 16px;
+  background: transparent;
+  color: var(--ink);
+}
+.win-address input:disabled {
+  color: var(--muted);
+  opacity: 0.6;
+}
+.win-address-fields:disabled {
+  opacity: 0.6;
+}
+#win-error {
+  color: #b3261e;
+  font-size: 12px;
+}
+.lab-connectors .is-drop-target {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+  background: var(--paper);
+}
+.lab-palette [draggable="true"],
+.lab-connectors [draggable="true"] {
+  cursor: grab;
+}
+.lab-palette [draggable="true"]:active,
+.lab-connectors [draggable="true"]:active {
+  cursor: grabbing;
+}
+@media (max-width: 560px) {
+  .win-dialog-body {
+    padding: 12px;
+  }
+  .win-address-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .win-address {
+    width: 100%;
+    max-width: 200px;
+  }
+  .win-address-fields {
+    padding-left: 12px;
+  }
+  .win-title {
+    font-size: 12px;
+  }
+}
+
+/* v50 연결 속성과 다중 확인 경계를 가진 고급 창. */
+.win-component-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.win-component-row > input {
+  flex-shrink: 0;
+  width: 14px;
+  margin: 3px;
+  accent-color: #0078d4;
+}
+.win-components .win-component-row button {
+  padding: 1px 3px;
+  font-size: 11px;
+  min-height: 18px;
+}
+.win-component-description {
+  min-height: 82px;
+  border: 1px solid #ddd;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.win-text-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, 55%);
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+  font-size: 12px;
+}
+.win-text-row input {
+  width: 100%;
+  min-width: 0;
+}
+.win-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  margin: 10px 0;
+}
+.win-check input {
+  width: auto;
+  margin: 0;
+}
+.win-general-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  gap: 10px;
+}
+.win-advanced-dialog {
+  position: relative;
+  background: #f0f0f0;
+}
+.win-tabs button[aria-selected="true"] {
+  background: #f0f0f0;
+  border-bottom-color: #f0f0f0;
+  font-weight: 500;
+}
+.win-tabs button {
+  padding: 3px 8px;
+  border: 1px solid #ccc;
+  background: #eee;
+  font-size: 12px;
+}
+.win-list-field {
+  border: 1px solid #d5d5d5;
+  padding: 10px;
+  min-width: 0;
+  margin: 10px 0 18px;
+}
+.win-list-field legend {
+  font-size: 12px;
+}
+.win-listbox {
+  background: white;
+  color: #111;
+  border: 1px solid #888;
+  min-height: 74px;
+  max-height: 125px;
+  overflow: auto;
+}
+.win-list-header,
+.win-listbox > button {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+  padding: 2px 5px;
+  font-size: 12px;
+  text-align: left;
+}
+.win-list-header {
+  border-bottom: 1px solid #ccc;
+}
+.win-listbox > button {
+  width: 100%;
+  border: 0;
+  background: white;
+  color: #111;
+}
+.win-listbox > button.is-selected {
+  background: #0078d4;
+  color: #fff;
+}
+.win-list-placeholder {
+  font-size: 12px;
+  background: #0078d4;
+  color: white;
+  padding: 2px 5px;
+}
+.win-list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-top: 8px;
+}
+.win-list-actions button {
+  padding: 3px 10px;
+  font-size: 11px;
+}
+.win-entry-dialog {
+  position: absolute;
+  z-index: 3;
+  top: 28%;
+  left: 5%;
+  width: 90%;
+  background: #f0f0f0;
+  border: 1px solid #aaa;
+  box-shadow: 0 10px 26px #0004;
+}
+.win-entry-dialog .win-title {
+  background: #eef4fa;
+}
+.win-entry-dialog .win-title button {
+  padding: 2px 10px;
+}
+.emu-page .win-dialog {
+  color: #111;
+  background: #f0f0f0;
+}
+.emu-page .win-components,
+.emu-page .win-device {
+  background: #fff;
+  border-color: #999;
+}
+.emu-page .win-title {
+  background: #edf3f9;
+}
+.emu-page .win-title button {
+  color: #222;
+}
+.emu-page .win-tabs {
+  border-color: #ccc;
+  padding-top: 10px;
+}
+.emu-page .win-dialog .win-dialog-body {
+  padding: 18px 22px;
+}
+.emu-page .win-address input {
+  padding: 2px 0;
+  font-size: 13px;
+}
+.emu-page .win-address-row {
+  margin: 9px 0;
+}
+@media (max-width: 600px) {
+  .win-text-row {
+    grid-template-columns: 1fr;
+  }
+  .win-entry-dialog {
+    top: 15%;
+  }
+  .win-list-actions {
+    justify-content: flex-start;
+  }
+  .emu-page .win-dialog .win-dialog-body {
+    padding: 14px;
+  }
+  .win-general-bottom {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

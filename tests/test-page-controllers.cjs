@@ -101,12 +101,12 @@ test("새 상태로 교체해도 회차 필터와 홈 메타데이터가 정상 
   const g = setup();
   g.page.filterCurrent();
   g.page.renderQuiz();
-  assert.match(g.main.innerHTML, /2025.08 개정 이후만 보기/);
+  assert.match(g.main.innerHTML, /최근 세트만 보기/);
   g.page.filterAll();
   g.page.handleChange({ target: { id: "paper-year", value: "2022" } });
   g.swap(g.deps.C.cleanState({}, g.deps.D, g.deps.Q));
   g.home.dashboard();
-  assert.match(g.main.innerHTML, /2026년 4회 · 최신 기출 50문항/);
+  assert.match(g.main.innerHTML, /2026년 4회 · 최신 연습 50문항/);
   assert.doesNotMatch(g.main.innerHTML, /undefined년/);
 });
 

@@ -29,7 +29,7 @@
       "COMMAND REFERENCE": "목적 · 명령어 · 옵션을 함께 확인하세요.",
       "CORE CONCEPTS": "시험에 필요한 개념과 계산을 정리했습니다.",
       "14-DAY STUDY PLAN": "하루 한 주제씩 완료 체크하세요.",
-      "PRACTICE MAKES PROGRESS": "수록된 기출 · 회차별 반복 풀이와 오답 복습",
+      "PRACTICE MAKES PROGRESS": "자체 모의고사 · 회차별 반복 풀이와 오답 복습",
       "REVIEW YOUR MISTAKES": "다시 맞힌 문제는 오답노트에서 제외됩니다.",
       "SESSION COMPLETE": "틀린 문제와 미응답은 오답노트에 저장됩니다.",
     };

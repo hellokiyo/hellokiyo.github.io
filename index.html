@@ -2,11 +2,16 @@
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#254f3d" />
     <meta
       name="description"
-      content="네트워크관리사 2급 실기 따라하기와 로드맵, 필기 기출 반복 풀이와 오답 복습을 한곳에서 준비하세요."
+      content="네트워크관리사 2급 실기 따라하기와 로드맵, 필기 회차 반복 풀이와 오답 복습을 한곳에서 준비하세요."
     />
     <title>합격루틴 · 네트워크관리사 2급</title>
     <link rel="icon" href="assets/network/icons/favicon.svg" type="image/svg+xml" />
@@ -78,10 +83,13 @@
     <link rel="stylesheet" href="assets/network/css/exam-workspace.css" />
     <link rel="stylesheet" href="assets/network/css/paper-sources.css" />
     <script defer src="assets/network/ui/lab-windows.js"></script>
+    <script defer src="assets/network/ui/lab-settings.js"></script>
     <script defer src="assets/network/ui/emulator-dns.js"></script>
     <script defer src="assets/network/ui/emulator-policy.js"></script>
     <script defer src="assets/network/ui/emulator-server.js"></script>
     <script defer src="assets/network/ui/emulator-question-sheet.js"></script>
+    <script defer src="assets/network/data/mock-stations.js"></script>
+    <script defer src="assets/network/data/mock-variants.js"></script>
     <script defer src="assets/network/pages/full-practical-mock.js"></script>
     <script defer src="assets/network/pages/emulator-page.js"></script>
     <script defer src="assets/network/pages/practical-lab-page.js"></script>
@@ -159,7 +167,7 @@
       >
         <span>학습 구분</span>
         <button type="button" data-study-stage="written" aria-pressed="false">
-          필기 <small>기출·오답·암기</small>
+          필기 <small>연습·오답·암기</small>
         </button>
         <button type="button" data-study-stage="practical" aria-pressed="false">
           실기 <small>설정·명령·케이블</small>
@@ -203,7 +211,7 @@
         >
       </nav>
       <footer class="footer">
-        개인 학습용 · 자체 연습과 회차별 기출을 구분해 제공합니다. <span>합격루틴 v55</span>
+        합격루틴 자체 제작 연습 · 공식 시험과 무관합니다. <span>합격루틴 v61</span>
       </footer>
     </div>
     <dialog id="settings-dialog" aria-labelledby="settings-title">

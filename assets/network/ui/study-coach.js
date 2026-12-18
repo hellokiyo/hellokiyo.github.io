@@ -76,19 +76,19 @@
     if (total >= 600 && totals.game >= 300 && totals.game / total >= 0.6)
       return {
         id: "game-balance",
-        title: "키워드는 익숙해졌나요? 기출에도 적용해 봐요.",
-        body: `최근 7일 활성 학습 시간의 ${Math.round((totals.game / total) * 100)}%가 산성비예요. 이번엔 기출 한 회차나 핵심정리를 살펴보세요.`,
+        title: "키워드는 익숙해졌나요? 회차 문제에도 적용해 봐요.",
+        body: `최근 7일 활성 학습 시간의 ${Math.round((totals.game / total) * 100)}%가 산성비예요. 이번엔 연습 한 회차나 핵심정리를 살펴보세요.`,
         reason:
-          "자료 검토에서 산성비 단서만으로 정답 근거를 확인한 문제는 2026년 200문항 중 44개(22%)였어요. 계산·명령어·긴 보기는 기출과 핵심정리로 보충해요. 실제 시험 비중이나 예상 점수가 아니에요.",
+          "과거 자료 검토에서 산성비 단서만으로 정답 근거를 확인한 문제는 2026년 200문항 중 44개(22%)였어요. 계산·명령어·긴 보기는 기출과 핵심정리로 보충해요. 실제 시험 비중이나 예상 점수가 아니에요.",
         href: "#quiz/current",
-        label: "최신 기출 풀어보기",
+        label: "최신 연습 풀어보기",
         secondary: ["#theory", "핵심정리 보기"],
       };
     if (total >= 600 && totals.past / total >= 0.65)
       return {
         id: "past-balance",
         title: "반복한 문제, 이유까지 설명할 수 있나요?",
-        body: "최근 학습이 기출에 집중되어 있어요. 헷갈린 개념을 핵심정리에서 확인해 보세요.",
+        body: "최근 학습이 회차 풀이에 집중되어 있어요. 헷갈린 개념을 핵심정리에서 확인해 보세요.",
         reason:
           "이전 기출에 핵심정리를 더했을 때, 2026년 문제의 정답 근거 충족도가 평균 76점에서 88점으로 늘었어요. 개인의 성적 상승을 뜻하지 않아요.",
         href: "#theory",
@@ -96,12 +96,12 @@
       };
     return {
       id: "start",
-      title: "기출로 확인하고, 모르는 개념만 보충해요.",
-      body: "기출을 푼 뒤 틀린 부분의 핵심정리를 찾아보세요. 산성비는 짧은 키워드 복습으로 활용해요.",
+      title: "모의고사로 확인하고, 모르는 개념만 보충해요.",
+      body: "모의고사를 푼 뒤 틀린 부분의 핵심정리를 찾아보세요. 산성비는 짧은 키워드 복습으로 활용해요.",
       reason:
         "2026년 1~4회 자료 검토에서 기출+핵심정리는 평균 88점 분량의 정답 근거를 담고 있었어요. 실제 예상 점수가 아닌 자료 범위 비교예요.",
       href: "#quiz/current",
-      label: "최신 기출 풀어보기",
+      label: "최신 연습 풀어보기",
       secondary: ["#theory", "핵심정리 보기"],
     };
   }
@@ -118,7 +118,7 @@
         })[c],
     );
   function markup(p, basicOnly = false) {
-    return `<section class="study-coach" aria-label="다음 학습 제안"><div class="coach-eyebrow">다음 공부, 이렇게 해볼까요?<button type="button" data-coach-dismiss="${p.id}" aria-label="이 제안 오늘 숨기기">×</button></div><h2>${esc(p.title)}</h2><p>${esc(p.body)}</p><div class="coach-actions"><a class="button secondary" href="${p.href}">${p.label} →</a>${p.secondary ? `<a class="text-button" href="${p.secondary[0]}">${p.secondary[1]}</a>` : ""}</div><p class="coach-reason"><b>추천 이유</b> ${esc(p.reason)}</p>${basicOnly ? "" : `<details class="coach-evidence"><summary>숫자의 근거와 계산 기준 보기</summary><p>2026년 1~4회 200문항을 수동 검토했어요. 2026년 기출을 학습 원천에서 제외하고, 충분한 정답 근거를 확인한 문항만 2점으로 환산했어요.</p><table><caption>자료 충족도 환산점 · 실제 응시 성적 아님</caption><thead><tr><th scope="col">자료</th><th scope="col">1회</th><th scope="col">2회</th><th scope="col">3회</th><th scope="col">4회</th><th scope="col">평균</th></tr></thead><tbody><tr><th scope="row">산성비</th><td>30</td><td>22</td><td>16</td><td>20</td><td>22</td></tr><tr><th scope="row">핵심정리</th><td>68</td><td>70</td><td>66</td><td>66</td><td>67.5</td></tr><tr><th scope="row">이전 기출</th><td>80</td><td>82</td><td>78</td><td>64</td><td>76</td></tr><tr><th scope="row">기출+정리</th><td>90</td><td>92</td><td>90</td><td>80</td><td>88</td></tr></tbody></table><p>산성비 44/200문항 = 22%. 전체 콘텐츠 기준이며 한 번의 이용 효과가 아니에요. 단일 검토자의 수동 판정이고, 4회차는 공식 대조 전 학습용 정답 기준이에요. 이용 비율은 이 브라우저에서 기록한 최근 7일 활성 시간이며, 새 기록부터 집계해요. 추천 기준(산성비 60%·기출 65%, 누적 10분 이상)은 서비스 운영 규칙이며 학습 효과 실험값이 아니에요.</p><a href="docs/study/study-plan-7-days.md" download>전체 31개 조합·7일 계획 내려받기 ↓</a></details>`}</section>`;
+    return `<section class="study-coach" aria-label="다음 학습 제안"><div class="coach-eyebrow">다음 공부, 이렇게 해볼까요?<button type="button" data-coach-dismiss="${p.id}" aria-label="이 제안 오늘 숨기기">×</button></div><h2>${esc(p.title)}</h2><p>${esc(p.body)}</p><div class="coach-actions"><a class="button secondary" href="${p.href}">${p.label} →</a>${p.secondary ? `<a class="text-button" href="${p.secondary[0]}">${p.secondary[1]}</a>` : ""}</div><p class="coach-reason"><b>추천 이유</b> ${esc(p.reason)}</p>${basicOnly ? "" : `<details class="coach-evidence"><summary>이전 자료의 분석 기록 보기 · 현재 모의고사와 다름</summary><p>2026년 1~4회 200문항을 수동 검토했어요. 2026년 기출을 학습 원천에서 제외하고, 충분한 정답 근거를 확인한 문항만 2점으로 환산했어요.</p><table><caption>자료 충족도 환산점 · 실제 응시 성적 아님</caption><thead><tr><th scope="col">자료</th><th scope="col">1회</th><th scope="col">2회</th><th scope="col">3회</th><th scope="col">4회</th><th scope="col">평균</th></tr></thead><tbody><tr><th scope="row">산성비</th><td>30</td><td>22</td><td>16</td><td>20</td><td>22</td></tr><tr><th scope="row">핵심정리</th><td>68</td><td>70</td><td>66</td><td>66</td><td>67.5</td></tr><tr><th scope="row">이전 기출</th><td>80</td><td>82</td><td>78</td><td>64</td><td>76</td></tr><tr><th scope="row">기출+정리</th><td>90</td><td>92</td><td>90</td><td>80</td><td>88</td></tr></tbody></table><p>산성비 44/200문항 = 22%. 전체 콘텐츠 기준이며 한 번의 이용 효과가 아니에요. 단일 검토자의 수동 판정이고, 4회차는 공식 대조 전 학습용 정답 기준이에요. 이용 비율은 이 브라우저에서 기록한 최근 7일 활성 시간이며, 새 기록부터 집계해요. 추천 기준(산성비 60%·기출 65%, 누적 10분 이상)은 서비스 운영 규칙이며 학습 효과 실험값이 아니에요.</p><a href="docs/study/study-plan-7-days.md" download>전체 31개 조합·7일 계획 내려받기 ↓</a></details>`}</section>`;
   }
   function mount({ root, getMode, getView, storageKey = KEY, basicOnly = false }) {
     let data;

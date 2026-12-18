@@ -1,3 +1,5 @@
+> [v57 변경과 검증](original-practice-v57.md) · 기존 기출 수록 관련 기록은 교체 전 기준입니다. 새 문항 ID와 원문 보관 범위는 v57 문서를 확인하세요.
+
 # 합격루틴 구조와 기술 선정 이유
 
 ## v27 기출 출처와 채점 문제의 분리
@@ -220,3 +222,6 @@ Windows 고정/변형 목표와 지문은 EmulatorExercises가 소유한다. DHC
 ### v55 종합시험의 재사용 경계
 
 FullPracticalMock은 독립 EmulatorPage의 openTask/inspect/questionInfo API로 조작·채점을 재사용하며 시간·문항별배점·제출잠금은 직접 소유한다. 분리창은 동일출처 opener 메시지만 표시하고 허용ID만 이동 요청한다. 개인 기록 저장 규칙은 변경하지 않았다.
+
+
+[순서형 문제 구성과 공유 라우터의 상태 관리](learning/router-exam.md) · v60

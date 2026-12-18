@@ -213,6 +213,36 @@ test("지원하지 않는 HTML drop은 저장하지 않고 실패 사유 표시"
   assert.ok(!f.node("#materials-results").innerHTML.includes("<script>"));
   f.unmount();
 });
+
+test("로컬 PDF 미리보기는 스크립트·동일 출처 권한 없이 샌드박스에 둔다", async () => {
+  const blob = new Blob(["%PDF-1.4\n local test"], { type: "application/pdf" });
+  const f = fixture({
+    initial: [
+      {
+        id: "pdf-preview-audit",
+        title: "연습 자료",
+        filename: "audit.pdf",
+        mime: "application/pdf",
+        size: blob.size,
+        kind: "기타",
+        addedAt: new Date().toISOString(),
+        blob,
+      },
+    ],
+  });
+  await ready(f);
+  f.root.emit("click", {
+    target: {
+      closest: () => ({ dataset: { materialAction: "preview", id: "pdf-preview-audit" } }),
+    },
+  });
+  await until(() => f.node("#materials-preview").open);
+  const markup = f.node("#materials-preview-content").innerHTML;
+  assert.match(markup, /sandbox="allow-downloads"/);
+  assert.match(markup, /referrerpolicy="no-referrer"/);
+  assert.doesNotMatch(markup, /allow-scripts|allow-same-origin/);
+  f.unmount();
+});
 test("동일 내용 파일을 다시 drop하면 해시로 중복 저장을 건너뜀", async () => {
   const f = fixture();
   await ready(f);

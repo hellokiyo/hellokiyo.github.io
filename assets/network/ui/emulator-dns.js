@@ -20,7 +20,9 @@
     ttlMinutes: "0",
     ttlSeconds: "0",
   });
+  const zoneTypes={primary:"표준 주 영역", secondary:"표준 보조 영역",stub:"스텁 영역"};
   const initialProperties = () => ({
+    type:"primary",master:"",file:"",
     paused: false,
     aging: { enabled: false, noRefresh: "7", refresh: "7" },
     dynamic: "none",
@@ -98,11 +100,12 @@
       if (wizardStep === 0)
         return "<h3>새 영역 마법사 시작</h3><p>이 마법사는 DNS 서버에 새 영역을 만드는 데 도움을 줍니다.</p><p>계속하려면 [다음]을 클릭하십시오.</p>";
       if (wizardStep === 1)
-        return '<h3>영역 형식</h3><p>만들 영역의 형식을 선택하십시오.</p><label class="win-radio"><input type="radio" name="dns-zone-type" checked>주 영역(P)</label><label class="win-radio"><input type="radio" disabled>보조 영역(S) · 현재 문제 범위 밖</label><label class="win-radio"><input type="radio" disabled>스텁 영역(U) · 현재 문제 범위 밖</label>';
+        return "<h3>영역 형식</h3>"+Object.entries(zoneTypes).map(([type,label])=>`<label class="win-radio"><input type="radio" name="dns-zone-type" value="${type}" ${wizard.type===type?"checked":""}>${label}</label>`).join("");
       if (wizardStep === 2)
         return `<h3>영역 이름</h3><p>영역 이름은 영역이 권한을 갖는 DNS 도메인의 이름입니다.</p>${input("zone", "영역 이름(Z)", wizard.name)}`;
       if (wizardStep === 3)
         return `<h3>영역 파일</h3><label class="win-radio"><input type="radio" checked>다음 이름으로 새 파일 만들기(C)</label>${input("zone-file", "파일 이름", wizard.file || wizard.name + ".dns")}<p>가상 파일 이름만 지정합니다. PC에 파일을 생성하지 않습니다.</p>`;
+      if(wizardStep===4 && wizard.type!=="primary")return "<h3>마스터 DNS 서버</h3>"+input("master","주 서버 IPv4 주소",wizard.master);
       if (wizardStep === 4)
         return `<h3>동적 업데이트</h3>${[
           ["none", "동적 업데이트 허용 안 함"],
@@ -113,16 +116,22 @@
               `<label class="win-radio"><input type="radio" name="dns-dynamic" value="${id}" ${wizard.dynamic === id ? "checked" : ""}>${label}</label>`,
           )
           .join("")}<p>Active Directory 통합 영역은 이 연습에서 구성하지 않습니다.</p>`;
-      return `<h3>새 영역 마법사 완료</h3><p>영역 이름: ${esc(wizard.name)}</p><p>형식: 표준 주 영역</p><p>파일: ${esc(wizard.file || wizard.name + ".dns")}</p><p>[마침]을 클릭하면 영역이 생성됩니다.</p>`;
+      return `<h3>새 영역 마법사 완료</h3><p>영역 이름: ${esc(wizard.name)}</p><p>형식: ${zoneTypes[wizard.type]}</p><p>파일: ${esc(wizard.file || wizard.name + ".dns")}</p><p>[마침]을 클릭하면 영역이 생성됩니다.</p>`;
     }
     function captureWizard(main) {
       if (!main) return;
+      if(wizardStep===1)wizard.type=main.querySelector('input[name="dns-zone-type"]:checked')?.value||"primary";
+      if(wizardStep===4 && wizard.type!=="primary")wizard.master=main.querySelector("#dns-master")?.value.trim();
       if (wizardStep === 2) wizard.name = main.querySelector("#dns-zone")?.value.trim() || "";
       if (wizardStep === 3) wizard.file = main.querySelector("#dns-zone-file")?.value.trim() || "";
       if (wizardStep === 4)
         wizard.dynamic = main.querySelector('input[name="dns-dynamic"]:checked')?.value || "none";
     }
     function captureProperties(main) {
+      if(propertyTab==="general"&&draftProperties){
+        draftProperties.type=main.querySelector("#dns-kind")?.value||draftProperties.type;
+        draftProperties.master=main.querySelector("#dns-master")?.value.trim()||"";
+      }
       if (!main) return;
       for (const key of Object.keys(draftSoa)) {
         const field = main.querySelector(`#dns-${key}`);
@@ -139,7 +148,7 @@
     }
     function propertyBody() {
       if (propertyTab === "general")
-        return `<div class="dns-general-row"><span>상태:　${draftProperties.paused ? "일시 중지" : "실행 중"}</span>${button("pause", draftProperties.paused ? "다시 시작(U)" : "일시 중지(U)")}</div><div class="dns-general-row"><span>종류:　주</span>${button("change-type", "변경(C)…", true)}</div><div class="dns-general-row"><span>복제:　Active Directory 통합 영역이 아님</span>${button("change-replication", "변경(H)…", true)}</div><hr>${input("zone-file-display", "영역 파일 이름(Z)", zone + ".dns", "text", true)}<label class="emu-field">동적 업데이트(N)<select id="dns-dynamic-setting"><option value="none" ${draftProperties.dynamic === "none" ? "selected" : ""}>없음</option><option value="nonsecure" ${draftProperties.dynamic === "nonsecure" ? "selected" : ""}>보안되지 않은 및 보안</option></select></label><p>보안되지 않은 동적 업데이트를 허용하면 신뢰할 수 없는 원본으로부터 업데이트를 받아들일 수 있습니다. 이 화면은 동작을 보내지 않는 연습입니다.</p><div class="dns-general-row"><span>에이징/청소 속성을 설정하려면 [에이징]을 클릭하십시오.</span>${button("aging", "에이징(G)…")}</div>`;
+        return `<div class="dns-general-row"><span>상태:　${draftProperties.paused ? "일시 중지" : "실행 중"}</span>${button("pause", draftProperties.paused ? "다시 시작(U)" : "일시 중지(U)")}</div><div class="dns-general-row"><label>종류 <select id="dns-kind">${Object.entries(zoneTypes).map(([id,name])=>`<option value="${id}" ${id===draftProperties.type?"selected":""}>${name}</option>`).join("")}</select></label></div><div class="dns-general-row"><span>복제:　Active Directory 통합 영역이 아님</span>${button("change-replication", "변경(H)…", true)}</div><hr>${input("zone-file-display", "영역 파일 이름(Z)", draftProperties.file,"text",true)}${input("master","마스터 서버 (보조·스텁)",draftProperties.master)}<label class="emu-field">동적 업데이트(N)<select id="dns-dynamic-setting"><option value="none" ${draftProperties.dynamic === "none" ? "selected" : ""}>없음</option><option value="nonsecure" ${draftProperties.dynamic === "nonsecure" ? "selected" : ""}>보안되지 않은 및 보안</option></select></label><p>보안되지 않은 동적 업데이트를 허용하면 신뢰할 수 없는 원본으로부터 업데이트를 받아들일 수 있습니다. 이 화면은 동작을 보내지 않는 연습입니다.</p><div class="dns-general-row"><span>에이징/청소 속성을 설정하려면 [에이징]을 클릭하십시오.</span>${button("aging", "에이징(G)…")}</div>`;
       if (propertyTab === "soa")
         return `<div class="dns-edit-row">${input("serial", "일련번호(S)", draftSoa.serial, "number")}${button("increment", "증가(N)")}</div><div class="dns-edit-row">${input("primary", "주 서버(P)", draftSoa.primary)}${button("lookup-primary", "찾아보기(B)…")}</div><div class="dns-edit-row">${input("admin", "책임자(R)", draftSoa.admin)}${button("lookup-admin", "찾아보기(O)…")}</div>${[
           ["refresh", "새로 고침 간격(E)"],
@@ -181,6 +190,75 @@
           "",
         )}<ul>${draftProperties.transferServers.map((ip) => `<li>${esc(ip)}</li>`).join("")}</ul>${input("transfer-ip", "서버 IP 주소")}${button("add-transfer", "추가(A)")}<p>허용 대상의 설정 연습이며 실제 영역 전송은 발생하지 않습니다.</p>`;
     }
+    const recordTypes={
+      a:["새 호스트(A)…","IPv4 주소"],aaaa:["새 호스트(AAAA)…","IPv6 주소"],
+      cname:["새 별칭(CNAME)…","대상 호스트 FQDN"],mx:["새 메일 교환기(MX)…","메일 서버 FQDN"],
+      txt:["새 텍스트(TXT)…","텍스트"],srv:["새 서비스 위치(SRV)…","대상 호스트 FQDN"],
+      ptr:["새 포인터(PTR)…","호스트 FQDN"],forwarder:["새 조건부 전달자…","전달할 DNS 서버 IPv4"]
+    };
+    let editing=-1, recordMenu=-1;
+    const collection=()=>selected==="reverse"?"ptr":selected==="conditional"?"forwarder":"zone";
+    function recordForm(){
+      const record=records[editing]||{};
+      const nameLabel=dialog==="ptr"?"호스트 IPv4 주소":dialog==="srv"?"서비스와 프로토콜 (예: _sip._tcp)":dialog==="forwarder"?"DNS 도메인":"이름 (비우면 부모 영역)";
+      const host=["a","aaaa"].includes(dialog);
+      return input("name",nameLabel,record.name)+
+        (collection()==="zone"?input("fqdn","정규화된 도메인 이름", [record.name,zone].filter(Boolean).join("."),"text",true):"")+
+        input(host?"ip":"target",recordTypes[dialog][1],record.value)+
+        (["mx","srv"].includes(dialog)?input("priority","우선 순위",record.priority??"10","number"):"")+
+        (dialog==="srv"?input("weight","가중치",record.weight??"0","number")+input("port","포트",record.port??"","number"):"")+
+        (dialog==="a"?check("ptr","연결된 PTR 레코드 만들기",record.ptr):"");
+    }
+    function saveRecord(main,read){
+      const name=read("name"),type=dialog.toUpperCase(),value=read(["a","aaaa"].includes(dialog)?"ip":"target");
+      const record={name,type,value};
+      if(dialog==="ptr"?!engine.validIp(name):dialog==="forwarder"?!fqdn(name):dialog==="srv"?!/^_[a-z0-9-]+\._(tcp|udp)$/i.test(name):name&&!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(name))return "이름을 확인하세요.";
+      if(["a","forwarder"].includes(dialog)&&!engine.validIp(value))return "올바른 IPv4 주소를 입력하세요.";
+      if(dialog==="aaaa"){
+        if(!/^[a-f\d:]+$/i.test(value)||!value.includes(":"))return "IPv6 주소를 확인하세요.";
+        try{new URL("http://["+value+"]/");}catch{return "IPv6 주소를 확인하세요.";}
+      }
+      if(dialog==="txt"&&!value)return "텍스트를 입력하세요.";
+      if(["mx","cname","srv","ptr"].includes(dialog)){
+        if(!fqdn(value))return "대상 호스트의 전체 도메인 이름을 확인하세요.";
+        record.value=value.replace(/\.$/,"");
+      }
+      if(dialog==="cname"&&(!name||record.value.toLowerCase()===name.toLowerCase()+"."+zone))return "다른 호스트를 가리키는 별칭을 입력하세요.";
+      for(const key of dialog==="srv"?["priority","weight","port"]:dialog==="mx"?["priority"]:[]){
+        const number=read(key);
+        if(!/^\d+$/.test(number)||+number>65535)return "0~65535 범위의 정수를 입력하세요.";
+        record[key]=number;
+      }
+      if(records.some((other,index)=>index!==editing&&other.name.toLowerCase()===name.toLowerCase()&&(other.type===type||([type,other.type].includes("CNAME")&&![type,other.type].includes("FORWARDER")))))return "이미 사용 중인 이름입니다. 기존 레코드의 속성을 열어 수정하세요.";
+      if(dialog==="a"){
+        record.ptr=!!main.querySelector("#dns-ptr")?.checked;
+        if(record.ptr){
+          const pointer={name:value,type:"PTR",value:[name,zone].filter(Boolean).join(".")};
+          const found=records.find(r=>r.type==="PTR"&&r.name===value);
+          if(found&&found.value!==pointer.value)return "같은 주소의 PTR이 있습니다. 역방향 조회 영역에서 확인하세요.";
+          if(!found)records.push(pointer);
+        }
+      }
+      if(editing<0)records.push(record);else records[editing]=record;
+      notice=editing<0?"레코드를 추가했습니다.":"변경을 적용했습니다.";
+      dialog="";editing=-1;
+      return "";
+    }
+    function recordRows(){
+      return records.map((record,index)=>{
+        const category=record.type==="PTR"?"ptr":record.type==="FORWARDER"?"forwarder":"zone";
+        if(category!==collection())return "";
+        const data=[record.priority,record.weight,record.port,record.value].filter(v=>v!==undefined).join(" ");
+        return `<tr data-record="${index}"><td>${button("edit-"+index,esc(record.name||"(상위 폴더와 같음)"))}</td><td>${record.type}</td><td>${esc(data)}</td></tr>`;
+      }).join("");
+    }
+    function menuItems(){
+      if(recordMenu>=0 && !(selected==="zone" && properties.type!=="primary"))return button("edit-"+recordMenu,"속성(R)…")+button("delete-record","삭제(D)…");
+      if(selected==="zone" && properties.type!=="primary")return button("properties","속성(R)…")+button("delete-zone","영역 삭제…");
+      if(selected==="forward")return button("zone","새 영역(Z)…");
+      const kinds=selected==="zone"?["a","aaaa","cname","mx","txt","srv"]:[collection()];
+      return kinds.map(kind=>button(kind,recordTypes[kind][0])).join("")+(selected==="zone"?button("properties","속성(R)")+button("delete-zone","영역 삭제…"):"");
+    }
     function form() {
       if (!dialog) return "";
       const heading =
@@ -188,17 +266,8 @@
           ? "새 영역 마법사"
           : dialog === "properties"
             ? zone + " 속성"
-            : dialog === "a"
-              ? "새 호스트"
-              : "새 리소스 레코드";
-      let body =
-        dialog === "zone"
-          ? wizardBody()
-          : dialog === "properties"
-            ? propertyBody()
-            : dialog === "a"
-              ? `${input("name", "이름(입력하지 않으면 부모 도메인 이름 사용)(N)")}<label class="emu-field">FQDN(정규화된 도메인 이름)<input id="dns-fqdn" value="${esc(zone)}" readonly></label>${input("ip", "IP 주소(P)")}${check("ptr", "연결된 PTR(포인터) 레코드 만들기(C) · 정방향만 검사", false)}`
-              : `${input("name", "별칭 이름(입력하지 않으면 부모 도메인 사용)(S)")}<label class="emu-field">FQDN(정규화된 도메인 이름)<input id="dns-fqdn" value="${esc(zone)}" readonly></label>${input("target", "대상 호스트의 FQDN(정규화된 도메인 이름)(F)")}`;
+            : dialog.startsWith("delete-")?"삭제 확인":recordTypes[dialog][0].replace("…","");
+      const body=dialog==="zone"?wizardBody():dialog==="properties"?propertyBody():dialog.startsWith("delete-")?"<p>"+esc(dialog==="delete-zone"?zone+" 영역과 정방향 레코드를 삭제할까요?":records[editing].name+" 레코드를 삭제할까요?")+"</p>":recordForm();
       const tabs =
         dialog === "properties"
           ? `<div class="win-tabs dns-property-tabs" role="tablist">${Object.entries(titles)
@@ -227,13 +296,14 @@
       return `<section class="dns-subdialog" role="dialog" aria-modal="true" aria-label="${name}">${title(name, "cancel-sub")}<div class="emu-modal-body">${body}<p id="dns-sub-error" role="alert"></p></div><footer class="emu-dialog-actions">${subdialog.kind === "help" ? "" : button("confirm-sub", "확인")}${button("cancel-sub", subdialog.kind === "help" ? "닫기" : "취소")}</footer></section>`;
     }
     function render() {
-      return `<div class="emu-mmc ${maximized ? "is-maximized" : ""}">${title("DNS 관리자", "close")}<div class="dns-main-content" ${minimized ? "hidden" : ""}><div class="emu-menubar">파일(F)　${button("menu", "동작(A)")}　보기(V)　도움말(H)</div><div class="emu-mmc-actions">${button("zone", "새 영역…")}${button("properties", "속성", !zone)}${button("a", "새 호스트(A)…", !zone)}${button("cname", "새 별칭(CNAME)…", !zone)}</div><div class="emu-mmc-content"><nav aria-label="DNS 트리"><div>▣ DNS</div><div>⊟ ICQAServer</div><button type="button" data-dns-node="forward" data-dns-select="forward" class="${selected === "forward" ? "is-selected" : ""}">⊟ 📁 정방향 조회 영역</button>${zone ? `<button type="button" data-dns-node="zone" data-dns-select="zone" class="${selected === "zone" ? "is-selected" : ""}">　▣ ${esc(zone)}</button>` : ""}<div>　📁 역방향 조회 영역</div><div>　📁 조건부 전달자</div></nav><div class="emu-records">${selected === "forward" ? (zone ? `<table><thead><tr><th>이름</th><th>종류</th><th>상태</th></tr></thead><tbody><tr><td><button type="button" data-dns-select="zone">▣ ${esc(zone)}</button></td><td>표준 주 영역</td><td>${properties.paused ? "일시 중지" : "실행 중"}</td></tr></tbody></table>` : '<div class="dns-add-area"><h3>ⓘ　새 영역 추가</h3><p>DNS 네임스페이스를 영역으로 분할할 수 있습니다.</p><p>왼쪽 정방향 조회 영역에서 마우스 오른쪽 버튼 → 새 영역을 선택하세요.</p></div>') : `<table><thead><tr><th>이름</th><th>종류</th><th>데이터</th></tr></thead><tbody><tr><td><button type="button" data-dns-action="soa">(상위 폴더와 같음)</button></td><td>SOA(권한 시작)</td><td>[${esc(soa.serial)}], ${esc(soa.primary)}</td></tr><tr><td>(상위 폴더와 같음)</td><td>NS(이름 서버)</td><td>${esc(properties.servers[0])}</td></tr>${records.map((r) => `<tr><td>${esc(r.name)}</td><td>${r.type}</td><td>${esc(r.value)}</td></tr>`).join("")}</tbody></table>`}<p role="status">${esc(notice)}</p></div></div>${context ? `<div class="dns-context" role="menu">${selected === "forward" ? button("zone", "새 영역(Z)…") : button("a", "새 호스트(A)…") + button("cname", "새 별칭(CNAME)…") + button("properties", "속성(R)")}${button("context-view", "보기(V)　▶", true)}${button("refresh", "새로 고침(F)")}${button("main-help", "도움말(H)")}${button("dismiss", "닫기")}</div>` : ""}${mainHelp ? `<aside class="dns-main-help" role="status"><h3>DNS 관리자 도움말</h3><p>정방향 조회 영역을 우클릭해 새 영역을 만들고, 생성한 영역을 선택해 속성·새 호스트·별칭을 설정합니다. 현재 모형은 로컬 상태만 바꿉니다.</p>${button("close-main-help", "닫기")}</aside>` : ""}${form()}</div></div>`;
+      return `<div class="emu-mmc ${maximized ? "is-maximized" : ""}">${title("DNS 관리자", "close")}<div class="dns-main-content" ${minimized ? "hidden" : ""}><div class="emu-menubar">파일(F)　${button("menu", "동작(A)")}　보기(V)　도움말(H)</div><div class="emu-mmc-actions">${button("menu","작업 메뉴 ▾")}${button("refresh","새로 고침")}${button("main-help","도움말")}</div><div class="emu-mmc-content"><nav aria-label="DNS 트리"><div>▣ DNS</div><div>⊟ ICQAServer</div><button type="button" data-dns-node="forward" data-dns-select="forward" class="${selected === "forward" ? "is-selected" : ""}">⊟ 📁 정방향 조회 영역</button>${zone ? `<button type="button" data-dns-node="zone" data-dns-select="zone" class="${selected === "zone" ? "is-selected" : ""}">　▣ ${esc(zone)}</button>` : ""}<button type="button" data-dns-node="reverse" data-dns-select="reverse" class="${selected==="reverse"?"is-selected":""}">　📁 역방향 조회 영역</button><button type="button" data-dns-node="conditional" data-dns-select="conditional" class="${selected==="conditional"?"is-selected":""}">　📁 조건부 전달자</button></nav><div class="emu-records" data-dns-area="${selected}">${selected === "forward" ? (zone ? `<table><thead><tr><th>이름</th><th>종류</th><th>상태</th></tr></thead><tbody><tr><td><button type="button" data-dns-area="zone" data-dns-select="zone">▣ ${esc(zone)}</button></td><td>${zoneTypes[properties.type]}</td><td>${properties.paused ? "일시 중지" : "실행 중"}</td></tr></tbody></table>` : '<div class="dns-add-area"><p>등록된 영역이 없습니다.</p></div>') : `<table><thead><tr><th>이름</th><th>종류</th><th>데이터</th></tr></thead><tbody>${selected==="zone"?`<tr><td>${button("soa","(상위 폴더와 같음)")}</td><td>SOA(권한 시작)</td><td>[${esc(soa.serial)}], ${esc(soa.primary)}</td></tr>${properties.servers.map(server=>`<tr><td>${button("ns","(상위 폴더와 같음)")}</td><td>NS(이름 서버)</td><td>${esc(server)}</td></tr>`).join("")}`:""}${recordRows()}</tbody></table>`}<p role="status">${esc(notice)}</p></div></div>${context ? `<div class="dns-context" role="menu">${menuItems()}${button("refresh", "새로 고침(F)")}${button("main-help", "도움말(H)")}${button("dismiss", "닫기")}</div>` : ""}${mainHelp ? `<aside class="dns-main-help" role="status"><h3>DNS 관리자 도움말</h3><p>트리나 목록에서 우클릭하거나 작업 메뉴를 여세요. 레코드 이름을 누르면 속성이 열립니다. 이 실습에서는 정방향 영역 하나와 간단한 역방향 주소 목록을 관리합니다.</p>${button("close-main-help", "닫기")}</aside>` : ""}${form()}</div></div>`;
     }
     function handleContextMenu(event) {
-      const node = event.target.closest?.("[data-dns-node]");
+      const node = event.target.closest?.("[data-dns-node],[data-dns-area]");
       if (!node) return false;
       event.preventDefault();
-      selected = node.dataset.dnsNode;
+      selected = node.dataset.dnsNode||node.dataset.dnsArea;
+      recordMenu=Number(event.target.closest?.("[data-record]")?.dataset?.record??-1);
       context = true;
       return true;
     }
@@ -289,7 +359,7 @@
         return true;
       }
       if (target.dataset.dnsSelect) {
-        selected = target.dataset.dnsSelect;
+        recordMenu=-1;selected = target.dataset.dnsSelect;
         context = false;
         return true;
       }
@@ -324,6 +394,12 @@
         context = false;
         return "close";
       }
+      if(selected==="zone"&&properties.type!=="primary"&&action.startsWith("edit-")){notice="보조 및 스텁 영역은 읽기 전용입니다.";return true;}
+      if(action.startsWith("edit-") || action.startsWith("delete-")){
+        editing=action.startsWith("edit-")?Number(action.slice(5)):recordMenu;
+        dialog=action.startsWith("edit-")?records[editing].type.toLowerCase():action;
+        context=false;recordMenu=-1;return true;
+      }
       if (action === "cancel") {
         subdialog = null;
         dialog = "";
@@ -331,17 +407,17 @@
         draftProperties = null;
       } else if (action === "zone") startWizard();
       else if (action === "menu") {
-        context = !context;
+        recordMenu=-1;context = !context;
         return true;
       } else if (action === "dismiss" || action === "refresh") context = false;
       else if (action === "wizard-back") {
         captureWizard(main);
         wizardStep = Math.max(0, wizardStep - 1);
-      } else if (action === "properties" || action === "soa") {
+      } else if (action === "properties" || action === "soa" || action==="ns") {
         if (!zone) return true;
         draftSoa = clone(soa);
         draftProperties = clone(properties);
-        propertyTab = action === "soa" ? "soa" : "general";
+        propertyTab = action==="properties"?"general":action;
         dialog = "properties";
       } else if (action === "pause") {
         captureProperties(main);
@@ -367,13 +443,14 @@
           return "error";
         }
         if (!draftProperties[key].includes(value)) draftProperties[key].push(value);
-      } else if (["a", "cname"].includes(action) && zone) dialog = action;
+      } else if(Object.hasOwn(recordTypes,action)){editing=-1;dialog=action;}
       else return false;
       context = false;
       return true;
     }
     function saveProperties(main, close) {
       captureProperties(main);
+      if(draftProperties.type!=="primary" && !engine.validIp(draftProperties.master)){main.querySelector("#dns-error").textContent="보조·스텁 영역에는 마스터 서버 IPv4 주소가 필요합니다.";return "error";}
       const numeric = Object.keys(draftSoa).filter((key) => !["primary", "admin"].includes(key));
       if (
         !/^[a-z0-9.-]+$/i.test(draftSoa.primary) ||
@@ -403,42 +480,26 @@
       let error = "";
       if (dialog === "zone") {
         captureWizard(main);
-        if (wizardStep === 2 && !fqdn(wizard.name))
+        if(wizardStep===4 && wizard.type!=="primary" && !engine.validIp(wizard.master||""))error="주 서버의 IPv4 주소를 확인하세요.";
+        else if (wizardStep === 2 && !fqdn(wizard.name))
           error = "icqa.or.kr처럼 올바른 영역 이름을 입력하세요.";
-        else if (wizardStep === 2 && zone && zone !== wizard.name)
-          error = "다른 영역을 만들려면 초기화 후 다시 시작하세요.";
+        else if (wizardStep === 2 && zone)
+          error = "기존 영역이 있습니다. 필요하면 영역 메뉴에서 삭제하세요.";
         else if (wizardStep < 5) {
           wizardStep++;
           return "render";
         } else {
           zone = wizard.name.toLowerCase().replace(/\.$/, "");
           properties.dynamic = wizard.dynamic;
+          properties.type=wizard.type;properties.file=wizard.file||zone+".dns";properties.master=wizard.master||"";
           selected = "forward";
           notice = "영역이 생성되었습니다. 트리에서 영역을 선택하세요.";
           dialog = "";
         }
       } else if (dialog === "properties") return saveProperties(main, true);
-      else {
-        const name = read("name"),
-          value = read(dialog === "a" ? "ip" : "target");
-        if (name && !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(name))
-          error = "이름을 확인하세요.";
-        else if (dialog === "a" && !engine.validIp(value)) error = "올바른 IPv4 주소를 입력하세요.";
-        else if (dialog === "cname" && !fqdn(value))
-          error = "대상은 www.icqa.or.kr처럼 FQDN으로 입력하세요.";
-        else if (records.some((r) => r.name.toLowerCase() === name.toLowerCase()))
-          error = "같은 이름의 레코드가 있습니다.";
-        else {
-          records.push({
-            name,
-            type: dialog === "a" ? "A" : "CNAME",
-            value: value.replace(/\.$/, ""),
-          });
-          dialog = "";
-          selected = "zone";
-          notice = "레코드를 추가했습니다.";
-        }
-      }
+      else if(dialog==="delete-record"){records.splice(editing,1);dialog="";notice="레코드를 삭제했습니다.";}
+      else if(dialog==="delete-zone"){records=records.filter(r=>["PTR","FORWARDER"].includes(r.type));zone="";soa=initialSoa();properties=initialProperties();selected="forward";dialog="";notice="영역을 삭제했습니다.";}
+      else error=saveRecord(main,read);
       if (error) {
         main.querySelector("#dns-error").textContent = error;
         return "error";
@@ -454,8 +515,33 @@
     }
     function inspect() {
       const target = getTarget();
+      if (target.host) {
+        const matches = (text, expected) => text.replace(/\.$/, "").toLowerCase() === expected;
+        return [
+          { label: "정방향 영역", ok: zone === target.zone && properties.type==="primary" && !properties.paused },
+          {
+            label: "SOA 주 서버와 일련번호",
+            ok: matches(soa.primary, target.primary) && +soa.serial === +target.serial,
+          },
+          {
+            label: "호스트 A",
+            ok: records.some(
+              (r) => r.type === "A" && matches(r.name, target.host) && r.value === target.address,
+            ),
+          },
+          {
+            label: "별칭 CNAME",
+            ok: records.some(
+              (r) =>
+                r.type === "CNAME" &&
+                matches(r.name, target.alias) &&
+                matches(r.value, target.destination),
+            ),
+          },
+        ];
+      }
       return [
-        { label: `정방향 영역 ${target.zone}`, ok: zone === target.zone },
+        { label: `정방향 영역 ${target.zone}`, ok: zone === target.zone && properties.type==="primary" && !properties.paused },
         {
           label: "SOA · 서버·책임자·일련번호·시간",
           ok:
@@ -484,7 +570,7 @@
       minimized = false;
       maximized = false;
       subdialog = null;
-      zone = "";
+      editing=recordMenu=-1;zone = "";
       records = [];
       dialog = "";
       notice = "";

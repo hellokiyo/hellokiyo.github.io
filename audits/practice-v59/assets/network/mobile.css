@@ -1,0 +1,5 @@
+/* 호환 진입점. 실제 페이지는 index.html에서 동일 순서의 모듈 CSS를 로드합니다. */
+@import url("css/daily-pwa.css");
+@import url("css/navigation-layout.css");
+@import url("css/keyword-disclosure.css");
+@import url("css/paper-library.css");

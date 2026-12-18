@@ -1,0 +1,24 @@
+.latest-paper {
+  margin-bottom: 24px;
+  border-left: 4px solid var(--green, #254f3d);
+}
+.latest-paper h2 {
+  font-size: 21px;
+  margin: 12px 0;
+}
+.latest-paper p {
+  line-height: 1.7;
+}
+.latest-paper .score-actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+/* 원본 코드·다중 행 보기·제공 해설의 줄바꿈을 보존합니다. */
+.answer,
+.explanation p,
+.review-detail > p,
+.daily-question h2 {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

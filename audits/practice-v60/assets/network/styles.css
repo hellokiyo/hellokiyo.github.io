@@ -1,0 +1,10 @@
+/* 호환 진입점. 실제 페이지는 index.html에서 동일 순서의 모듈 CSS를 로드합니다. */
+@import url("css/foundation.css");
+@import url("css/reference.css");
+@import url("css/assessment.css");
+@import url("css/progress-dialogs.css");
+@import url("css/responsive.css");
+@import url("css/study-layout.css");
+@import url("css/keyword-examples.css");
+@import url("css/materials.css");
+@import url("css/latest-paper.css");

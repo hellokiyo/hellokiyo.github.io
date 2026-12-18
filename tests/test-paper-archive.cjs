@@ -14,25 +14,22 @@ const w = context.window,
   core = require("../assets/network/domain/core.js");
 test("최근 5개 연도·최신 회차 우선·개정 경계 및 누락 회차를 명시한다", () => {
   assert.deepEqual(Array.from(A.years), [2026, 2025, 2024, 2023, 2022]);
-  assert.equal(A.papers[0].id, "nw2-2026-04-a");
+  assert.equal(A.papers[0].id, "own-network-2026-04");
   assert.equal(A.papers.length, 17);
   assert.equal(A.papers.flatMap((p) => p.questions).length, 850);
   assert.equal(A.filter("2026").length, 4);
   assert.equal(A.filter("2025").length, 4);
   assert.equal(A.filter("all", true).length, 6);
   assert.equal(A.filter("2024", true).length, 0);
-  assert.ok(A.get("nw2-2025-02").previousStandard);
-  assert.ok(!A.get("nw2-2025-03").previousStandard);
-  assert.equal(w.PENDING_PAPERS.length, 3);
-  assert.ok(
-    w.PENDING_PAPERS.every((p) => /20240825|20230820|20220227/.test(p.title.replace(/\D/g, ""))),
-  );
+  assert.ok(A.get("own-network-2025-02").previousStandard);
+  assert.ok(!A.get("own-network-2025-03").previousStandard);
+  assert.equal(w.PENDING_PAPERS.length, 0);
 });
 test("모든 회차의 50문항·보기·정답·원본·그림·ID 무결성", () => {
   assert.equal(new Set(Q.map((q) => q.id)).size, Q.length);
   for (const p of A.papers) {
     assert.equal(p.questions.length, 50, p.id);
-    assert.ok(fs.existsSync(p.original));
+    assert.ok(!p.original && !p.source);
     assert.deepEqual(
       Array.from(p.questions, (q) => q.number),
       Array.from({ length: 50 }, (_, i) => i + 1),
@@ -46,26 +43,18 @@ test("모든 회차의 50문항·보기·정답·원본·그림·ID 무결성", 
       for (const im of q.images || []) assert.ok(fs.existsSync(im), im);
     }
   }
-  const audit = JSON.parse(fs.readFileSync("audits/paper-import.json", "utf8"));
-  assert.equal(audit.length, 16);
-  for (const row of audit) {
-    assert.equal(row.questions, 50);
-    assert.equal(row.answerTableMatched, true);
-    assert.equal(
-      crypto.createHash("sha256").update(fs.readFileSync(row.sourceFile)).digest("hex"),
-      row.sha256,
-    );
-  }
-  const cached = JSON.parse(
-    fs.readFileSync("sw.js", "utf8").match(/const PAPER_FILES=(\[[^;]+\]);/)[1],
+  assert.doesNotMatch(
+    fs.readFileSync("sw.js", "utf8"),
+    /materials\/papers|assets\/network\/papers|\.hwp/,
   );
-  for (const p of w.PAST_PAPERS) {
-    assert.ok(cached.includes(p.original));
-    for (const q of p.questions) for (const im of q.images) assert.ok(cached.includes(im));
-  }
+  assert.ok(
+    A.papers.every((p) =>
+      p.questions.every((q) => q.sourceKind === "self-authored" && !q.images.length),
+    ),
+  );
 });
 test("이전 회차의 답안·오답·결과·회차명이 재실행·내보내기 후 유지된다", () => {
-  const p = A.get("nw2-2025-03"),
+  const p = A.get("own-network-2025-03"),
     ids = Array.from(p.questions, (q) => q.id),
     id = ids[23],
     s = {
